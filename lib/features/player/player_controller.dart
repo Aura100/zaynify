@@ -470,11 +470,18 @@ class ZaynifyPlayerController extends ChangeNotifier {
     _position = Duration(milliseconds: clampedMs);
     notifyListeners();
 
-    final sampleTarget = Duration(seconds: _position.inSeconds % 16);
     try {
-      await _justAudio?.seek(sampleTarget);
+      final jaDur = _justAudio?.duration;
+      final jaTarget = (jaDur != null && jaDur.inMilliseconds > 0)
+          ? Duration(milliseconds: _position.inMilliseconds % jaDur.inMilliseconds)
+          : _position;
+      await _justAudio?.seek(jaTarget);
     } catch (_) {}
-    _desktopAudio.seek(sampleTarget);
+    final gstDur = _desktopAudio.queryDuration();
+    final gstTarget = (gstDur != null && gstDur.inMilliseconds > 0)
+        ? Duration(milliseconds: _position.inMilliseconds % gstDur.inMilliseconds)
+        : _position;
+    _desktopAudio.seek(gstTarget);
     if (hasNativeVideoTexture) {
       try {
         final vDur = _videoController!.value.duration;

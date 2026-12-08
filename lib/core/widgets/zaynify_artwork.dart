@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import '../theme/tidal_colors.dart';
+import '../theme/zaynify_colors.dart';
 
 /// Renders local bundled assets or remote HTTPS artwork seamlessly with a sleek
 /// gradient vinyl/geometric fallback so no broken image ever appears.
-class TidalArtwork extends StatelessWidget {
+class ZaynifyArtwork extends StatelessWidget {
   final String imageUrl;
   final double? width;
   final double? height;
@@ -13,14 +13,14 @@ class TidalArtwork extends StatelessWidget {
   final IconData fallbackIcon;
   final BoxFit fit;
 
-  const TidalArtwork({
+  const ZaynifyArtwork({
     super.key,
     required this.imageUrl,
     this.width,
     this.height,
     this.borderRadius = 6,
     this.circular = false,
-    this.accentColor = TidalColors.cyan,
+    this.accentColor = ZaynifyColors.cyan,
     this.fallbackIcon = Icons.album_rounded,
     this.fit = BoxFit.cover,
   });
@@ -35,15 +35,15 @@ class TidalArtwork extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             accentColor.withValues(alpha: 0.42),
-            TidalColors.surfaceElevated,
-            TidalColors.pureBlack,
+            ZaynifyColors.surfaceElevated,
+            ZaynifyColors.pureBlack,
           ],
         ),
       ),
       alignment: Alignment.center,
       child: Icon(
         fallbackIcon,
-        color: TidalColors.textPrimary.withValues(alpha: 0.7),
+        color: ZaynifyColors.textPrimary.withValues(alpha: 0.7),
         size: ((width ?? height ?? 56) * 0.38).clamp(16.0, 48.0),
       ),
     );

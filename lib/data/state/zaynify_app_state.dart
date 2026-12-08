@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/tidal_models.dart';
-import '../seed/tidal_seed_catalog.dart';
+import '../models/zaynify_models.dart';
+import '../seed/zaynify_seed_catalog.dart';
 import '../services/firebase_bridge.dart';
 
-enum TidalSection {
+enum ZaynifySection {
   home,
   explore,
   videos,
@@ -17,15 +17,15 @@ enum TidalSection {
   settings,
 }
 
-enum TidalSidePanelTab { queue, lyrics, credits }
+enum ZaynifySidePanelTab { queue, lyrics, credits }
 
-class TidalRoute {
-  final TidalSection section;
+class ZaynifyRoute {
+  final ZaynifySection section;
   final String? entityId;
   final String? title;
   final int collectionTabIndex;
 
-  const TidalRoute({
+  const ZaynifyRoute({
     required this.section,
     this.entityId,
     this.title,
@@ -34,7 +34,7 @@ class TidalRoute {
 
   @override
   bool operator ==(Object other) =>
-      other is TidalRoute &&
+      other is ZaynifyRoute &&
       other.section == section &&
       other.entityId == entityId &&
       other.collectionTabIndex == collectionTabIndex;
@@ -43,34 +43,34 @@ class TidalRoute {
   int get hashCode => Object.hash(section, entityId, collectionTabIndex);
 }
 
-/// Central reactive application state for TIDAL across all 6 platforms.
+/// Central reactive application state for Zaynify across all 6 platforms.
 /// Coordinates catalog lookups, navigation history (`<` `>`), search,
 /// favorites, custom playlist CRUD, user auth/onboarding, and Firebase sync.
-class TidalAppState extends ChangeNotifier {
-  final TidalFirebaseBridge firebase = TidalFirebaseBridge();
+class ZaynifyAppState extends ChangeNotifier {
+  final ZaynifyFirebaseBridge firebase = ZaynifyFirebaseBridge();
   SharedPreferences? _prefs;
 
   // Auth & Profile
   bool _showAuthScreen = false;
   bool _showArtistOnboarding = false;
-  TidalUserProfile _profile = const TidalUserProfile(
-    uid: 'tidal_listener_local',
-    displayName: 'TIDAL HiRes Listener',
-    email: 'listener@tidal.app',
+  ZaynifyUserProfile _profile = const ZaynifyUserProfile(
+    uid: 'zaynify_listener_local',
+    displayName: 'Zaynify HiRes Listener',
+    email: 'listener@zaynify.app',
     isGuest: true,
     onboarded: true,
     likedArtistIds: ['artist_kael', 'artist_aria', 'artist_cipher'],
   );
 
-  // Navigation Stack (`<` and `>` like TIDAL Desktop/Web)
-  final List<TidalRoute> _history = [
-    const TidalRoute(section: TidalSection.home),
+  // Navigation Stack (`<` and `>` like Zaynify Desktop/Web)
+  final List<ZaynifyRoute> _history = [
+    const ZaynifyRoute(section: ZaynifySection.home),
   ];
   int _historyIndex = 0;
 
   // Desktop/Tablet Docked Right Side Panel
   bool _isSidePanelOpen = false;
-  TidalSidePanelTab _sidePanelTab = TidalSidePanelTab.queue;
+  ZaynifySidePanelTab _sidePanelTab = ZaynifySidePanelTab.queue;
 
   // Global Search
   String _searchQuery = '';
@@ -91,45 +91,45 @@ class TidalAppState extends ChangeNotifier {
   };
   final Set<String> _downloadedIds = {'album_obsidian', 'pl_hires_masters'};
 
-  final List<TidalPlaylist> _userPlaylists = [];
+  final List<ZaynifyPlaylist> _userPlaylists = [];
   final List<String> _recentTrackIds = ['trk_1', 'trk_4', 'trk_10', 'trk_7'];
 
   // Getters
-  TidalUserProfile get profile => _profile;
+  ZaynifyUserProfile get profile => _profile;
   bool get showAuthScreen => _showAuthScreen;
   bool get showArtistOnboarding => _showArtistOnboarding;
   bool get isFirebaseConnected => firebase.isConnected;
 
-  TidalRoute get currentRoute => _history[_historyIndex];
+  ZaynifyRoute get currentRoute => _history[_historyIndex];
   bool get canGoBack => _historyIndex > 0;
   bool get canGoForward => _historyIndex < _history.length - 1;
 
   int get primaryTabIndex => switch (currentRoute.section) {
-        TidalSection.home => 0,
-        TidalSection.explore || TidalSection.genreDetail => 1,
-        TidalSection.videos => 2,
-        TidalSection.collection => 3,
+        ZaynifySection.home => 0,
+        ZaynifySection.explore || ZaynifySection.genreDetail => 1,
+        ZaynifySection.videos => 2,
+        ZaynifySection.collection => 3,
         _ => _lastPrimaryTabIndex,
       };
   int _lastPrimaryTabIndex = 0;
 
   bool get isSidePanelOpen => _isSidePanelOpen;
-  TidalSidePanelTab get sidePanelTab => _sidePanelTab;
+  ZaynifySidePanelTab get sidePanelTab => _sidePanelTab;
 
   String get searchQuery => _searchQuery;
   String get searchFilter => _searchFilter;
 
-  List<TidalArtist> get artists => TidalSeedCatalog.artists;
-  List<TidalAlbum> get albums => TidalSeedCatalog.albums;
-  List<TidalTrack> get tracks => TidalSeedCatalog.tracks;
-  List<TidalVideo> get videos => TidalSeedCatalog.videos;
-  List<TidalGenreCategory> get genres => TidalSeedCatalog.genres;
+  List<ZaynifyArtist> get artists => ZaynifySeedCatalog.artists;
+  List<ZaynifyAlbum> get albums => ZaynifySeedCatalog.albums;
+  List<ZaynifyTrack> get tracks => ZaynifySeedCatalog.tracks;
+  List<ZaynifyVideo> get videos => ZaynifySeedCatalog.videos;
+  List<ZaynifyGenreCategory> get genres => ZaynifySeedCatalog.genres;
 
-  List<TidalPlaylist> get editorialPlaylists => TidalSeedCatalog.playlists;
-  List<TidalPlaylist> get userPlaylists => List.unmodifiable(_userPlaylists);
-  List<TidalPlaylist> get allPlaylists => [
+  List<ZaynifyPlaylist> get editorialPlaylists => ZaynifySeedCatalog.playlists;
+  List<ZaynifyPlaylist> get userPlaylists => List.unmodifiable(_userPlaylists);
+  List<ZaynifyPlaylist> get allPlaylists => [
         ..._userPlaylists,
-        ...TidalSeedCatalog.playlists,
+        ...ZaynifySeedCatalog.playlists,
       ];
 
   Set<String> get favoriteTrackIds => Set.unmodifiable(_favoriteTrackIds);
@@ -139,22 +139,22 @@ class TidalAppState extends ChangeNotifier {
   Set<String> get favoritePlaylistIds => Set.unmodifiable(_favoritePlaylistIds);
   Set<String> get downloadedIds => Set.unmodifiable(_downloadedIds);
 
-  List<TidalTrack> get favoriteTracks =>
+  List<ZaynifyTrack> get favoriteTracks =>
       tracks.where((t) => _favoriteTrackIds.contains(t.id)).toList();
-  List<TidalAlbum> get favoriteAlbums =>
+  List<ZaynifyAlbum> get favoriteAlbums =>
       albums.where((a) => _favoriteAlbumIds.contains(a.id)).toList();
-  List<TidalArtist> get favoriteArtists =>
+  List<ZaynifyArtist> get favoriteArtists =>
       artists.where((a) => _favoriteArtistIds.contains(a.id)).toList();
-  List<TidalVideo> get favoriteVideos =>
+  List<ZaynifyVideo> get favoriteVideos =>
       videos.where((v) => _favoriteVideoIds.contains(v.id)).toList();
-  List<TidalPlaylist> get savedPlaylists => [
+  List<ZaynifyPlaylist> get savedPlaylists => [
         ..._userPlaylists,
         ...editorialPlaylists
             .where((p) => _favoritePlaylistIds.contains(p.id)),
       ];
-  List<TidalTrack> get recentTracks => _recentTrackIds
+  List<ZaynifyTrack> get recentTracks => _recentTrackIds
       .map(getTrackById)
-      .whereType<TidalTrack>()
+      .whereType<ZaynifyTrack>()
       .toList();
 
   Future<void> initialize() async {
@@ -167,7 +167,7 @@ class TidalAppState extends ChangeNotifier {
     }
     if (_userPlaylists.isEmpty) {
       _userPlaylists.add(
-        TidalPlaylist(
+        ZaynifyPlaylist(
           id: 'pl_user_late_night',
           title: 'Late Night HiRes Reference',
           subtitle: 'Created by you',
@@ -188,7 +188,7 @@ class TidalAppState extends ChangeNotifier {
         uid: fbUser.uid,
         displayName: (fbUser.displayName?.isNotEmpty ?? false)
             ? fbUser.displayName
-            : (fbUser.email?.split('@').first ?? 'TIDAL Member'),
+            : (fbUser.email?.split('@').first ?? 'Zaynify Member'),
         email: fbUser.email ?? _profile.email,
         isGuest: false,
         isFirebaseConnected: true,
@@ -238,7 +238,7 @@ class TidalAppState extends ChangeNotifier {
       for (final item in rawUserPlaylists) {
         try {
           _userPlaylists.add(
-            TidalPlaylist.fromJson(jsonDecode(item) as Map<String, dynamic>),
+            ZaynifyPlaylist.fromJson(jsonDecode(item) as Map<String, dynamic>),
           );
         } catch (_) {}
       }
@@ -273,70 +273,70 @@ class TidalAppState extends ChangeNotifier {
   }
 
   // Entity Lookups
-  TidalArtist? getArtistById(String id) {
+  ZaynifyArtist? getArtistById(String id) {
     for (final a in artists) {
       if (a.id == id) return a;
     }
     return null;
   }
 
-  TidalAlbum? getAlbumById(String id) {
+  ZaynifyAlbum? getAlbumById(String id) {
     for (final a in albums) {
       if (a.id == id) return a;
     }
     return null;
   }
 
-  TidalTrack? getTrackById(String id) {
+  ZaynifyTrack? getTrackById(String id) {
     for (final t in tracks) {
       if (t.id == id) return t;
     }
     return null;
   }
 
-  TidalVideo? getVideoById(String id) {
+  ZaynifyVideo? getVideoById(String id) {
     for (final v in videos) {
       if (v.id == id) return v;
     }
     return null;
   }
 
-  TidalPlaylist? getPlaylistById(String id) {
+  ZaynifyPlaylist? getPlaylistById(String id) {
     for (final p in allPlaylists) {
       if (p.id == id) return p;
     }
     return null;
   }
 
-  TidalGenreCategory? getGenreById(String id) {
+  ZaynifyGenreCategory? getGenreById(String id) {
     for (final g in genres) {
       if (g.id == id) return g;
     }
     return null;
   }
 
-  List<TidalTrack> tracksForAlbum(String albumId) {
+  List<ZaynifyTrack> tracksForAlbum(String albumId) {
     final album = getAlbumById(albumId);
     if (album == null) return const [];
-    return album.trackIds.map(getTrackById).whereType<TidalTrack>().toList();
+    return album.trackIds.map(getTrackById).whereType<ZaynifyTrack>().toList();
   }
 
-  List<TidalTrack> tracksForPlaylist(String playlistId) {
+  List<ZaynifyTrack> tracksForPlaylist(String playlistId) {
     final pl = getPlaylistById(playlistId);
     if (pl == null) return const [];
-    return pl.trackIds.map(getTrackById).whereType<TidalTrack>().toList();
+    return pl.trackIds.map(getTrackById).whereType<ZaynifyTrack>().toList();
   }
 
-  List<TidalTrack> tracksForArtist(String artistId) =>
+  List<ZaynifyTrack> tracksForArtist(String artistId) =>
       tracks.where((t) => t.artistId == artistId).toList();
 
-  List<TidalAlbum> albumsForArtist(String artistId) =>
+  List<ZaynifyAlbum> albumsForArtist(String artistId) =>
       albums.where((a) => a.artistId == artistId).toList();
 
-  List<TidalVideo> videosForArtist(String artistId) =>
+  List<ZaynifyVideo> videosForArtist(String artistId) =>
       videos.where((v) => v.artistId == artistId).toList();
 
-  List<TidalTrack> tracksForGenre(String genreId) {
+  List<ZaynifyTrack> tracksForGenre(String genreId) {
     return switch (genreId) {
       'cat_hires' =>
         tracks.where((t) => t.quality == AudioQualityTier.max).toList(),
@@ -359,12 +359,12 @@ class TidalAppState extends ChangeNotifier {
   }
 
   // Navigation
-  void navigateTo(TidalRoute route) {
+  void navigateTo(ZaynifyRoute route) {
     if (route == currentRoute) return;
-    if (route.section == TidalSection.home) _lastPrimaryTabIndex = 0;
-    if (route.section == TidalSection.explore) _lastPrimaryTabIndex = 1;
-    if (route.section == TidalSection.videos) _lastPrimaryTabIndex = 2;
-    if (route.section == TidalSection.collection) _lastPrimaryTabIndex = 3;
+    if (route.section == ZaynifySection.home) _lastPrimaryTabIndex = 0;
+    if (route.section == ZaynifySection.explore) _lastPrimaryTabIndex = 1;
+    if (route.section == ZaynifySection.videos) _lastPrimaryTabIndex = 2;
+    if (route.section == ZaynifySection.collection) _lastPrimaryTabIndex = 3;
 
     if (_historyIndex < _history.length - 1) {
       _history.removeRange(_historyIndex + 1, _history.length);
@@ -374,31 +374,31 @@ class TidalAppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void openHome() => navigateTo(const TidalRoute(section: TidalSection.home));
+  void openHome() => navigateTo(const ZaynifyRoute(section: ZaynifySection.home));
   void openExplore() =>
-      navigateTo(const TidalRoute(section: TidalSection.explore));
+      navigateTo(const ZaynifyRoute(section: ZaynifySection.explore));
   void openVideos() =>
-      navigateTo(const TidalRoute(section: TidalSection.videos));
+      navigateTo(const ZaynifyRoute(section: ZaynifySection.videos));
   void openCollection({int tabIndex = 0}) => navigateTo(
-        TidalRoute(
-          section: TidalSection.collection,
+        ZaynifyRoute(
+          section: ZaynifySection.collection,
           collectionTabIndex: tabIndex,
         ),
       );
   void openSettings() =>
-      navigateTo(const TidalRoute(section: TidalSection.settings));
+      navigateTo(const ZaynifyRoute(section: ZaynifySection.settings));
 
   void openArtist(String artistId) => navigateTo(
-        TidalRoute(section: TidalSection.artistDetail, entityId: artistId),
+        ZaynifyRoute(section: ZaynifySection.artistDetail, entityId: artistId),
       );
   void openAlbum(String albumId) => navigateTo(
-        TidalRoute(section: TidalSection.albumDetail, entityId: albumId),
+        ZaynifyRoute(section: ZaynifySection.albumDetail, entityId: albumId),
       );
   void openPlaylist(String playlistId) => navigateTo(
-        TidalRoute(section: TidalSection.playlistDetail, entityId: playlistId),
+        ZaynifyRoute(section: ZaynifySection.playlistDetail, entityId: playlistId),
       );
   void openGenre(String genreId) => navigateTo(
-        TidalRoute(section: TidalSection.genreDetail, entityId: genreId),
+        ZaynifyRoute(section: ZaynifySection.genreDetail, entityId: genreId),
       );
 
   void goBack() {
@@ -414,7 +414,7 @@ class TidalAppState extends ChangeNotifier {
   }
 
   // Side Panel
-  void toggleSidePanel([TidalSidePanelTab? tab]) {
+  void toggleSidePanel([ZaynifySidePanelTab? tab]) {
     if (tab != null) {
       if (_isSidePanelOpen && _sidePanelTab == tab) {
         _isSidePanelOpen = false;
@@ -438,7 +438,7 @@ class TidalAppState extends ChangeNotifier {
   void setSearchQuery(String query) {
     _searchQuery = query;
     if (query.trim().isNotEmpty &&
-        currentRoute.section != TidalSection.explore) {
+        currentRoute.section != ZaynifySection.explore) {
       openExplore();
     } else {
       notifyListeners();
@@ -540,7 +540,7 @@ class TidalAppState extends ChangeNotifier {
   }
 
   // Custom Playlist CRUD
-  TidalPlaylist createPlaylist({
+  ZaynifyPlaylist createPlaylist({
     required String title,
     String description = '',
     List<String> initialTrackIds = const [],
@@ -549,7 +549,7 @@ class TidalAppState extends ChangeNotifier {
         ? (getTrackById(initialTrackIds.first)?.coverUrl ??
             'assets/images/albums/midnight_flac.png')
         : 'assets/images/albums/midnight_flac.png';
-    final playlist = TidalPlaylist(
+    final playlist = ZaynifyPlaylist(
       id: 'pl_custom_${DateTime.now().millisecondsSinceEpoch}',
       title: title.trim().isEmpty ? 'My Playlist #${_userPlaylists.length + 1}' : title.trim(),
       subtitle: 'Created by ${_profile.displayName}',
@@ -589,7 +589,7 @@ class TidalAppState extends ChangeNotifier {
 
   void deletePlaylist(String playlistId) {
     _userPlaylists.removeWhere((p) => p.id == playlistId);
-    if (currentRoute.section == TidalSection.playlistDetail &&
+    if (currentRoute.section == ZaynifySection.playlistDetail &&
         currentRoute.entityId == playlistId) {
       openCollection(tabIndex: 0);
     } else {
@@ -708,9 +708,9 @@ class TidalAppState extends ChangeNotifier {
   Future<void> signOutToGuest() async {
     await firebase.signOut();
     _profile = _profile.copyWith(
-      uid: 'tidal_listener_local',
-      displayName: 'TIDAL HiRes Listener',
-      email: 'listener@tidal.app',
+      uid: 'zaynify_listener_local',
+      displayName: 'Zaynify HiRes Listener',
+      email: 'listener@zaynify.app',
       isGuest: true,
     );
     notifyListeners();

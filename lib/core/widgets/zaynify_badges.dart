@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import '../theme/tidal_colors.dart';
+import '../theme/zaynify_colors.dart';
 
 enum AudioQualityTier {
   low('LOW', '96 kbps AAC', '320 kbps AAC'),
@@ -15,27 +15,27 @@ enum AudioQualityTier {
   const AudioQualityTier(this.badgeLabel, this.specSummary, this.bitrateDetail);
 
   Color get accentColor => switch (this) {
-        AudioQualityTier.max => TidalColors.gold,
-        AudioQualityTier.high => TidalColors.cyan,
-        AudioQualityTier.dolbyAtmos => TidalColors.spatial,
-        AudioQualityTier.low => TidalColors.textSecondary,
+        AudioQualityTier.max => ZaynifyColors.gold,
+        AudioQualityTier.high => ZaynifyColors.cyan,
+        AudioQualityTier.dolbyAtmos => ZaynifyColors.spatial,
+        AudioQualityTier.low => ZaynifyColors.textSecondary,
       };
 
   Color get surfaceColor => switch (this) {
-        AudioQualityTier.max => TidalColors.goldSurface,
-        AudioQualityTier.high => TidalColors.cyanSurface,
-        AudioQualityTier.dolbyAtmos => TidalColors.spatialSurface,
-        AudioQualityTier.low => TidalColors.surfaceActive,
+        AudioQualityTier.max => ZaynifyColors.goldSurface,
+        AudioQualityTier.high => ZaynifyColors.cyanSurface,
+        AudioQualityTier.dolbyAtmos => ZaynifyColors.spatialSurface,
+        AudioQualityTier.low => ZaynifyColors.surfaceActive,
       };
 }
 
-/// TIDAL signature quality badge (`MAX`, `HIGH`, `LOW`, `DOLBY ATMOS`).
-class TidalQualityBadge extends StatelessWidget {
+/// Zaynify signature quality badge (`MAX`, `HIGH`, `LOW`, `DOLBY ATMOS`).
+class ZaynifyQualityBadge extends StatelessWidget {
   final AudioQualityTier tier;
   final bool compact;
   final VoidCallback? onTap;
 
-  const TidalQualityBadge({
+  const ZaynifyQualityBadge({
     super.key,
     required this.tier,
     this.compact = false,
@@ -78,22 +78,22 @@ class TidalQualityBadge extends StatelessWidget {
   }
 }
 
-/// Small explicit lyrics `[E]` indicator matching TIDAL track rows.
-class TidalExplicitBadge extends StatelessWidget {
-  const TidalExplicitBadge({super.key});
+/// Small explicit lyrics `[E]` indicator matching Zaynify track rows.
+class ZaynifyExplicitBadge extends StatelessWidget {
+  const ZaynifyExplicitBadge({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4.5, vertical: 1),
       decoration: BoxDecoration(
-        color: TidalColors.surfaceActive,
+        color: ZaynifyColors.surfaceActive,
         borderRadius: BorderRadius.circular(3),
       ),
       child: const Text(
         'E',
         style: TextStyle(
-          color: TidalColors.textSecondary,
+          color: ZaynifyColors.textSecondary,
           fontSize: 9.5,
           fontWeight: FontWeight.w800,
           height: 1.1,
@@ -104,10 +104,10 @@ class TidalExplicitBadge extends StatelessWidget {
 }
 
 /// Video `HD` or `MUSIC VIDEO` badge pill.
-class TidalVideoBadge extends StatelessWidget {
+class ZaynifyVideoBadge extends StatelessWidget {
   final String label;
 
-  const TidalVideoBadge({super.key, this.label = 'VIDEO'});
+  const ZaynifyVideoBadge({super.key, this.label = 'VIDEO'});
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +116,7 @@ class TidalVideoBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.72),
         borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: TidalColors.border, width: 0.8),
+        border: Border.all(color: ZaynifyColors.border, width: 0.8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -124,13 +124,13 @@ class TidalVideoBadge extends StatelessWidget {
           const Icon(
             Icons.videocam_rounded,
             size: 11,
-            color: TidalColors.cyan,
+            color: ZaynifyColors.cyan,
           ),
           const SizedBox(width: 3.5),
           Text(
             label,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 9.5,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.6,
@@ -142,24 +142,24 @@ class TidalVideoBadge extends StatelessWidget {
   }
 }
 
-/// Animated 3-bar TIDAL equalizer shown on the active track row.
-class TidalEqualizerBars extends StatefulWidget {
+/// Animated 3-bar Zaynify equalizer shown on the active track row.
+class ZaynifyEqualizerBars extends StatefulWidget {
   final bool isPlaying;
   final Color color;
   final double size;
 
-  const TidalEqualizerBars({
+  const ZaynifyEqualizerBars({
     super.key,
     required this.isPlaying,
-    this.color = TidalColors.cyan,
+    this.color = ZaynifyColors.cyan,
     this.size = 15,
   });
 
   @override
-  State<TidalEqualizerBars> createState() => _TidalEqualizerBarsState();
+  State<ZaynifyEqualizerBars> createState() => _ZaynifyEqualizerBarsState();
 }
 
-class _TidalEqualizerBarsState extends State<TidalEqualizerBars>
+class _ZaynifyEqualizerBarsState extends State<ZaynifyEqualizerBars>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
@@ -176,7 +176,7 @@ class _TidalEqualizerBarsState extends State<TidalEqualizerBars>
   }
 
   @override
-  void didUpdateWidget(covariant TidalEqualizerBars oldWidget) {
+  void didUpdateWidget(covariant ZaynifyEqualizerBars oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.isPlaying && !_controller.isAnimating) {
       _controller.repeat();
@@ -228,62 +228,81 @@ class _TidalEqualizerBarsState extends State<TidalEqualizerBars>
   }
 }
 
-/// Official TIDAL 4-diamond geometric brand emblem.
-class TidalLogoMark extends StatelessWidget {
+/// Original Zaynify brand mark: a rounded tile holding a stylised "Z"
+/// built from two bars and a rising diagonal, in the cyan-to-gold gradient.
+class ZaynifyLogoMark extends StatelessWidget {
   final double size;
   final Color color;
   final bool showWordmark;
 
-  const TidalLogoMark({
+  const ZaynifyLogoMark({
     super.key,
     this.size = 24,
-    this.color = TidalColors.textPrimary,
+    this.color = ZaynifyColors.textPrimary,
     this.showWordmark = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    final diamond = size * 0.27;
-    Widget gem() => Transform.rotate(
-          angle: math.pi / 4,
-          child: Container(
-            width: diamond,
-            height: diamond,
-            color: color,
-          ),
-        );
-
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          width: size * 1.35,
-          height: size * 0.9,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [gem(), gem(), gem()],
-              ),
-              SizedBox(height: size * 0.11),
-              gem(),
-            ],
-          ),
+        CustomPaint(
+          size: Size.square(size * 1.1),
+          painter: ZaynifyMarkPainter(),
         ),
         if (showWordmark) ...[
-          const SizedBox(width: 10),
+          SizedBox(width: size * 0.4),
           Text(
-            'TIDAL',
+            'ZAYNIFY',
             style: TextStyle(
               color: color,
-              fontSize: size * 0.72,
+              fontSize: size * 0.7,
               fontWeight: FontWeight.w800,
-              letterSpacing: 3.6,
+              letterSpacing: size * 0.14,
             ),
           ),
         ],
       ],
     );
   }
+}
+
+/// Paints the Zaynify "Z" mark. Also used to render the app icon.
+class ZaynifyMarkPainter extends CustomPainter {
+  const ZaynifyMarkPainter();
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final rect = Offset.zero & s;
+    final tile = RRect.fromRectAndRadius(rect, Radius.circular(s.width * 0.26));
+    canvas.drawRRect(tile, Paint()..color = const Color(0xFF0B0B0E));
+    canvas.drawRRect(
+      tile.deflate(s.width * 0.02),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s.width * 0.03
+        ..color = ZaynifyColors.border,
+    );
+    final w = s.width;
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = w * 0.115
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [ZaynifyColors.cyan, ZaynifyColors.gold],
+      ).createShader(rect);
+    final path = Path()
+      ..moveTo(w * 0.27, w * 0.29)
+      ..lineTo(w * 0.73, w * 0.29)
+      ..lineTo(w * 0.27, w * 0.71)
+      ..lineTo(w * 0.73, w * 0.71);
+    canvas.drawPath(path, stroke);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

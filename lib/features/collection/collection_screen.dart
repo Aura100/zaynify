@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 
-/// Opens TIDAL's custom playlist creation modal dialog and navigates directly
+/// Opens Zaynify's custom playlist creation modal dialog and navigates directly
 /// to the newly created playlist when submitted.
 Future<void> showCreatePlaylistDialog(
   BuildContext context,
-  TidalAppState appState,
+  ZaynifyAppState appState,
 ) async {
   await showDialog<void>(
     context: context,
@@ -23,7 +23,7 @@ Future<void> showCreatePlaylistDialog(
 }
 
 class _CreatePlaylistDialog extends StatefulWidget {
-  final TidalAppState appState;
+  final ZaynifyAppState appState;
 
   const _CreatePlaylistDialog({required this.appState});
 
@@ -54,12 +54,12 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: TidalColors.surfaceElevated,
+      backgroundColor: ZaynifyColors.surfaceElevated,
       surfaceTintColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: TidalColors.border, width: 1),
+        side: const BorderSide(color: ZaynifyColors.border, width: 1),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
@@ -75,12 +75,12 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: TidalColors.cyan.withValues(alpha: 0.14),
+                      color: ZaynifyColors.cyan.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(
                       Icons.playlist_add_rounded,
-                      color: TidalColors.cyan,
+                      color: ZaynifyColors.cyan,
                       size: 20,
                     ),
                   ),
@@ -91,7 +91,7 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: TidalColors.textPrimary,
+                        color: ZaynifyColors.textPrimary,
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                       ),
@@ -103,7 +103,7 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(
                       Icons.close_rounded,
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       size: 20,
                     ),
                   ),
@@ -113,7 +113,7 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
               const Text(
                 'TITLE',
                 style: TextStyle(
-                  color: TidalColors.textTertiary,
+                  color: ZaynifyColors.textTertiary,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.0,
@@ -125,25 +125,25 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                 autofocus: true,
                 textInputAction: TextInputAction.next,
                 style: const TextStyle(
-                  color: TidalColors.textPrimary,
+                  color: ZaynifyColors.textPrimary,
                   fontSize: 14,
                 ),
                 decoration: InputDecoration(
                   hintText: 'e.g. Late Night HiRes Reference',
-                  hintStyle: const TextStyle(color: TidalColors.textTertiary),
+                  hintStyle: const TextStyle(color: ZaynifyColors.textTertiary),
                   filled: true,
-                  fillColor: TidalColors.background,
+                  fillColor: ZaynifyColors.background,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 12,
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: TidalColors.border),
+                    borderSide: const BorderSide(color: ZaynifyColors.border),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: TidalColors.cyan),
+                    borderSide: const BorderSide(color: ZaynifyColors.cyan),
                   ),
                 ),
               ),
@@ -151,7 +151,7 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
               const Text(
                 'DESCRIPTION',
                 style: TextStyle(
-                  color: TidalColors.textTertiary,
+                  color: ZaynifyColors.textTertiary,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.0,
@@ -165,25 +165,25 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
                 style: const TextStyle(
-                  color: TidalColors.textPrimary,
+                  color: ZaynifyColors.textPrimary,
                   fontSize: 13.5,
                 ),
                 decoration: InputDecoration(
                   hintText: 'Add an optional note about your playlist...',
-                  hintStyle: const TextStyle(color: TidalColors.textTertiary),
+                  hintStyle: const TextStyle(color: ZaynifyColors.textTertiary),
                   filled: true,
-                  fillColor: TidalColors.background,
+                  fillColor: ZaynifyColors.background,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 12,
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: TidalColors.border),
+                    borderSide: const BorderSide(color: ZaynifyColors.border),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: TidalColors.cyan),
+                    borderSide: const BorderSide(color: ZaynifyColors.cyan),
                   ),
                 ),
               ),
@@ -196,7 +196,7 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
                     style: TextButton.styleFrom(
-                      foregroundColor: TidalColors.textSecondary,
+                      foregroundColor: ZaynifyColors.textSecondary,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 11,
@@ -210,8 +210,8 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
                   FilledButton.icon(
                     onPressed: _submit,
                     style: FilledButton.styleFrom(
-                      backgroundColor: TidalColors.cyan,
-                      foregroundColor: TidalColors.pureBlack,
+                      backgroundColor: ZaynifyColors.cyan,
+                      foregroundColor: ZaynifyColors.pureBlack,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 18,
                         vertical: 11,
@@ -238,14 +238,14 @@ class _CreatePlaylistDialogState extends State<_CreatePlaylistDialog> {
 
 enum _CollectionSort { recent, alphabetical }
 
-/// TIDAL **My Collection** library hub across Playlists, Albums, Tracks,
+/// Zaynify **My Collection** library hub across Playlists, Albums, Tracks,
 /// Videos, Artists, Downloaded offline media, and Playback History.
-class TidalCollectionScreen extends StatefulWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+class ZaynifyCollectionScreen extends StatefulWidget {
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
   final int initialTabIndex;
 
-  const TidalCollectionScreen({
+  const ZaynifyCollectionScreen({
     super.key,
     required this.appState,
     required this.player,
@@ -253,10 +253,10 @@ class TidalCollectionScreen extends StatefulWidget {
   });
 
   @override
-  State<TidalCollectionScreen> createState() => _TidalCollectionScreenState();
+  State<ZaynifyCollectionScreen> createState() => _ZaynifyCollectionScreenState();
 }
 
-class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
+class _ZaynifyCollectionScreenState extends State<ZaynifyCollectionScreen> {
   static const List<String> _tabLabels = [
     'Playlists',
     'Albums',
@@ -279,7 +279,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
   }
 
   @override
-  void didUpdateWidget(covariant TidalCollectionScreen oldWidget) {
+  void didUpdateWidget(covariant ZaynifyCollectionScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.initialTabIndex != oldWidget.initialTabIndex) {
       setState(() {
@@ -311,8 +311,8 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
         return LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(width);
-            final isCompact = width < TidalBreakpoints.compactMaxWidth;
+            final hPad = ZaynifyBreakpoints.horizontalPadding(width);
+            final isCompact = width < ZaynifyBreakpoints.compactMaxWidth;
 
             final appState = widget.appState;
             final counts = <int>[
@@ -346,7 +346,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                                 const Text(
                                   'My Collection',
                                   style: TextStyle(
-                                    color: TidalColors.textPrimary,
+                                    color: ZaynifyColors.textPrimary,
                                     fontSize: 28,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: -0.5,
@@ -356,7 +356,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                                 Text(
                                   '${appState.savedPlaylists.length} Playlists • ${appState.favoriteTracks.length} Saved Tracks • HiRes Library',
                                   style: const TextStyle(
-                                    color: TidalColors.textSecondary,
+                                    color: ZaynifyColors.textSecondary,
                                     fontSize: 12.5,
                                   ),
                                 ),
@@ -366,8 +366,8 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                               onPressed: () =>
                                   showCreatePlaylistDialog(context, appState),
                               style: FilledButton.styleFrom(
-                                backgroundColor: TidalColors.textPrimary,
-                                foregroundColor: TidalColors.pureBlack,
+                                backgroundColor: ZaynifyColors.textPrimary,
+                                foregroundColor: ZaynifyColors.pureBlack,
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 16,
                                   vertical: 11,
@@ -412,13 +412,13 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: selected
-                                            ? TidalColors.textPrimary
-                                            : TidalColors.surfaceElevated,
+                                            ? ZaynifyColors.textPrimary
+                                            : ZaynifyColors.surfaceElevated,
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
                                           color: selected
-                                              ? TidalColors.textPrimary
-                                              : TidalColors.border,
+                                              ? ZaynifyColors.textPrimary
+                                              : ZaynifyColors.border,
                                         ),
                                       ),
                                       child: Row(
@@ -428,8 +428,8 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                                             _tabLabels[i],
                                             style: TextStyle(
                                               color: selected
-                                                  ? TidalColors.pureBlack
-                                                  : TidalColors.textPrimary,
+                                                  ? ZaynifyColors.pureBlack
+                                                  : ZaynifyColors.textPrimary,
                                               fontSize: 12.5,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -442,9 +442,9 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                                             ),
                                             decoration: BoxDecoration(
                                               color: selected
-                                                  ? TidalColors.pureBlack
+                                                  ? ZaynifyColors.pureBlack
                                                       .withValues(alpha: 0.14)
-                                                  : TidalColors.surfaceActive,
+                                                  : ZaynifyColors.surfaceActive,
                                               borderRadius:
                                                   BorderRadius.circular(10),
                                             ),
@@ -452,8 +452,8 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                                               '${counts[i]}',
                                               style: TextStyle(
                                                 color: selected
-                                                    ? TidalColors.pureBlack
-                                                    : TidalColors.textSecondary,
+                                                    ? ZaynifyColors.pureBlack
+                                                    : ZaynifyColors.textSecondary,
                                                 fontSize: 10.5,
                                                 fontWeight: FontWeight.w800,
                                               ),
@@ -518,19 +518,19 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
         controller: _filterController,
         onChanged: (v) => setState(() => _filterQuery = v),
         style: const TextStyle(
-          color: TidalColors.textPrimary,
+          color: ZaynifyColors.textPrimary,
           fontSize: 13,
         ),
         decoration: InputDecoration(
           hintText: 'Filter ${_tabLabels[_activeTab].toLowerCase()}...',
           hintStyle: const TextStyle(
-            color: TidalColors.textTertiary,
+            color: ZaynifyColors.textTertiary,
             fontSize: 13,
           ),
           prefixIcon: const Icon(
             Icons.search_rounded,
             size: 18,
-            color: TidalColors.textSecondary,
+            color: ZaynifyColors.textSecondary,
           ),
           suffixIcon: _filterQuery.isEmpty
               ? null
@@ -544,19 +544,19 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                   icon: const Icon(
                     Icons.close_rounded,
                     size: 16,
-                    color: TidalColors.textSecondary,
+                    color: ZaynifyColors.textSecondary,
                   ),
                 ),
           filled: true,
-          fillColor: TidalColors.surfaceElevated,
+          fillColor: ZaynifyColors.surfaceElevated,
           contentPadding: const EdgeInsets.symmetric(horizontal: 12),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: TidalColors.border),
+            borderSide: const BorderSide(color: ZaynifyColors.border),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: TidalColors.cyan),
+            borderSide: const BorderSide(color: ZaynifyColors.cyan),
           ),
         ),
       ),
@@ -567,9 +567,9 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: TidalColors.surfaceElevated,
+        color: ZaynifyColors.surfaceElevated,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: TidalColors.border),
+        border: Border.all(color: ZaynifyColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -599,7 +599,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
           sourceTracks: widget.appState.favoriteTracks,
           emptyTitle: 'No saved tracks yet',
           emptySubtitle:
-              'Tap the heart icon on any track across TIDAL to build your HiRes favorites.',
+              'Tap the heart icon on any track across Zaynify to build your HiRes favorites.',
         ),
       3 => _buildVideosSlivers(width, hPad),
       4 => _buildArtistsSlivers(width, hPad),
@@ -639,7 +639,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                   ? 'No playlists match "$_filterQuery"'
                   : 'Create your first playlist',
               subtitle:
-                  'Curate personal 24-bit reference mixes or save editorial TIDAL playlists.',
+                  'Curate personal 24-bit reference mixes or save editorial Zaynify playlists.',
               actionLabel: '+ Create Playlist',
               onAction: () => showCreatePlaylistDialog(context, appState),
             ),
@@ -649,7 +649,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
     }
 
     final cols =
-        TidalBreakpoints.gridColumnsForWidth(width - hPad * 2, minTileWidth: 180);
+        ZaynifyBreakpoints.gridColumnsForWidth(width - hPad * 2, minTileWidth: 180);
 
     return [
       SliverPadding(
@@ -742,7 +742,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
     }
 
     final cols =
-        TidalBreakpoints.gridColumnsForWidth(width - hPad * 2, minTileWidth: 180);
+        ZaynifyBreakpoints.gridColumnsForWidth(width - hPad * 2, minTileWidth: 180);
 
     return [
       SliverPadding(
@@ -789,7 +789,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
   List<Widget> _buildTracksSlivers(
     double width,
     double hPad, {
-    required List<TidalTrack> sourceTracks,
+    required List<ZaynifyTrack> sourceTracks,
     required String emptyTitle,
     required String emptySubtitle,
     bool isHistory = false,
@@ -828,7 +828,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
       ];
     }
 
-    final showAlbumCol = width >= TidalBreakpoints.mediumMaxWidth;
+    final showAlbumCol = width >= ZaynifyBreakpoints.mediumMaxWidth;
 
     return [
       SliverPadding(
@@ -845,8 +845,8 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                   contextQueue: items,
                 ),
                 style: FilledButton.styleFrom(
-                  backgroundColor: TidalColors.cyan,
-                  foregroundColor: TidalColors.pureBlack,
+                  backgroundColor: ZaynifyColors.cyan,
+                  foregroundColor: ZaynifyColors.pureBlack,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 10,
@@ -866,15 +866,15 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
               ),
               OutlinedButton.icon(
                 onPressed: () {
-                  final shuffled = List<TidalTrack>.from(items)..shuffle();
+                  final shuffled = List<ZaynifyTrack>.from(items)..shuffle();
                   widget.player.playTrack(
                     shuffled.first,
                     contextQueue: shuffled,
                   );
                 },
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: TidalColors.textPrimary,
-                  side: const BorderSide(color: TidalColors.border),
+                  foregroundColor: ZaynifyColors.textPrimary,
+                  side: const BorderSide(color: ZaynifyColors.border),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 10,
@@ -1026,7 +1026,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
     }
 
     final cols =
-        TidalBreakpoints.gridColumnsForWidth(width - hPad * 2, minTileWidth: 165);
+        ZaynifyBreakpoints.gridColumnsForWidth(width - hPad * 2, minTileWidth: 165);
 
     return [
       SliverPadding(
@@ -1113,17 +1113,17 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: TidalColors.surfaceElevated,
+              color: ZaynifyColors.surfaceElevated,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: TidalColors.cyan.withValues(alpha: 0.3),
+                color: ZaynifyColors.cyan.withValues(alpha: 0.3),
               ),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.offline_pin_rounded,
-                  color: TidalColors.cyan,
+                  color: ZaynifyColors.cyan,
                   size: 20,
                 ),
                 const SizedBox(width: 10),
@@ -1131,7 +1131,7 @@ class _TidalCollectionScreenState extends State<TidalCollectionScreen> {
                   child: Text(
                     'Offline HiRes Cache Active • ${downloadedIds.length} items ready without network',
                     style: const TextStyle(
-                      color: TidalColors.textPrimary,
+                      color: ZaynifyColors.textPrimary,
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1217,15 +1217,15 @@ class _SortChipButton extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: selected ? TidalColors.surfaceActive : Colors.transparent,
+            color: selected ? ZaynifyColors.surfaceActive : Colors.transparent,
             borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
             label,
             style: TextStyle(
               color: selected
-                  ? TidalColors.textPrimary
-                  : TidalColors.textSecondary,
+                  ? ZaynifyColors.textPrimary
+                  : ZaynifyColors.textSecondary,
               fontSize: 12,
               fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             ),
@@ -1284,7 +1284,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  TidalArtwork(
+                  ZaynifyArtwork(
                     imageUrl: imageUrl,
                     borderRadius: 8,
                     accentColor: accentColor,
@@ -1293,7 +1293,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
                     Positioned(
                       top: 8,
                       left: 8,
-                      child: TidalQualityBadge(
+                      child: ZaynifyQualityBadge(
                         tier: qualityBadge!,
                         compact: true,
                       ),
@@ -1303,9 +1303,9 @@ class _CollectionMediaGridCard extends StatelessWidget {
                       right: 8,
                       bottom: 8,
                       child: Material(
-                        color: TidalColors.pureBlack.withValues(alpha: 0.82),
+                        color: ZaynifyColors.pureBlack.withValues(alpha: 0.82),
                         shape: const CircleBorder(
-                          side: BorderSide(color: TidalColors.border),
+                          side: BorderSide(color: ZaynifyColors.border),
                         ),
                         child: InkWell(
                           customBorder: const CircleBorder(),
@@ -1314,7 +1314,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
                             padding: EdgeInsets.all(8),
                             child: Icon(
                               Icons.play_arrow_rounded,
-                              color: TidalColors.cyan,
+                              color: ZaynifyColors.cyan,
                               size: 20,
                             ),
                           ),
@@ -1333,7 +1333,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: TidalColors.textPrimary,
+                      color: ZaynifyColors.textPrimary,
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                     ),
@@ -1341,7 +1341,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
                 ),
                 if (explicit) ...[
                   const SizedBox(width: 4),
-                  const TidalExplicitBadge(),
+                  const ZaynifyExplicitBadge(),
                 ],
               ],
             ),
@@ -1356,7 +1356,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                         fontSize: 11.5,
                       ),
                     ),
@@ -1377,8 +1377,8 @@ class _CollectionMediaGridCard extends StatelessWidget {
                           : Icons.download_outlined,
                       size: 15,
                       color: isDownloaded
-                          ? TidalColors.cyan
-                          : TidalColors.textTertiary,
+                          ? ZaynifyColors.cyan
+                          : ZaynifyColors.textTertiary,
                     ),
                   ),
                 ),
@@ -1397,10 +1397,10 @@ class _CollectionMediaGridCard extends StatelessWidget {
                               : Icons.favorite_border_rounded),
                       size: 15,
                       color: favoriteIcon != null
-                          ? TidalColors.textSecondary
+                          ? ZaynifyColors.textSecondary
                           : (isFavorite
-                              ? TidalColors.cyan
-                              : TidalColors.textTertiary),
+                              ? ZaynifyColors.cyan
+                              : ZaynifyColors.textTertiary),
                     ),
                   ),
                 ),
@@ -1415,7 +1415,7 @@ class _CollectionMediaGridCard extends StatelessWidget {
 
 class _CollectionTrackRow extends StatelessWidget {
   final int index;
-  final TidalTrack track;
+  final ZaynifyTrack track;
   final bool isCurrent;
   final bool isPlaying;
   final bool isFavorite;
@@ -1448,7 +1448,7 @@ class _CollectionTrackRow extends StatelessWidget {
         return InkWell(
           onTap: onPlay,
           borderRadius: BorderRadius.circular(8),
-          hoverColor: TidalColors.surfaceHover,
+          hoverColor: ZaynifyColors.surfaceHover,
           child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: ultraCompact ? 6 : 10,
@@ -1456,7 +1456,7 @@ class _CollectionTrackRow extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: isCurrent
-                  ? TidalColors.cyan.withValues(alpha: 0.07)
+                  ? ZaynifyColors.cyan.withValues(alpha: 0.07)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(8),
             ),
@@ -1467,15 +1467,15 @@ class _CollectionTrackRow extends StatelessWidget {
                     width: 24,
                     child: Center(
                       child: isCurrent
-                          ? TidalEqualizerBars(
+                          ? ZaynifyEqualizerBars(
                               isPlaying: isPlaying,
-                              color: TidalColors.cyan,
+                              color: ZaynifyColors.cyan,
                               size: 14,
                             )
                           : Text(
                               '$index',
                               style: const TextStyle(
-                                color: TidalColors.textTertiary,
+                                color: ZaynifyColors.textTertiary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -1487,7 +1487,7 @@ class _CollectionTrackRow extends StatelessWidget {
                 Stack(
                   alignment: Alignment.center,
                   children: [
-                    TidalArtwork(
+                    ZaynifyArtwork(
                       imageUrl: track.coverUrl,
                       width: 42,
                       height: 42,
@@ -1503,9 +1503,9 @@ class _CollectionTrackRow extends StatelessWidget {
                           borderRadius: BorderRadius.circular(5),
                         ),
                         alignment: Alignment.center,
-                        child: TidalEqualizerBars(
+                        child: ZaynifyEqualizerBars(
                           isPlaying: isPlaying,
-                          color: TidalColors.cyan,
+                          color: ZaynifyColors.cyan,
                           size: 14,
                         ),
                       ),
@@ -1526,8 +1526,8 @@ class _CollectionTrackRow extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: isCurrent
-                                    ? TidalColors.cyan
-                                    : TidalColors.textPrimary,
+                                    ? ZaynifyColors.cyan
+                                    : ZaynifyColors.textPrimary,
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1535,7 +1535,7 @@ class _CollectionTrackRow extends StatelessWidget {
                           ),
                           if (track.explicit) ...[
                             const SizedBox(width: 5),
-                            const TidalExplicitBadge(),
+                            const ZaynifyExplicitBadge(),
                           ],
                         ],
                       ),
@@ -1547,7 +1547,7 @@ class _CollectionTrackRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.textSecondary,
+                            color: ZaynifyColors.textSecondary,
                             fontSize: 12,
                           ),
                         ),
@@ -1566,7 +1566,7 @@ class _CollectionTrackRow extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 12.5,
                         ),
                       ),
@@ -1575,13 +1575,13 @@ class _CollectionTrackRow extends StatelessWidget {
                 ],
                 if (!ultraCompact) ...[
                   const SizedBox(width: 8),
-                  TidalQualityBadge(tier: track.quality, compact: true),
+                  ZaynifyQualityBadge(tier: track.quality, compact: true),
                 ],
                 const SizedBox(width: 8),
                 Text(
-                  TidalFormatters.duration(track.duration),
+                  ZaynifyFormatters.duration(track.duration),
                   style: const TextStyle(
-                    color: TidalColors.textTertiary,
+                    color: ZaynifyColors.textTertiary,
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1597,7 +1597,7 @@ class _CollectionTrackRow extends StatelessWidget {
                     icon: const Icon(
                       Icons.playlist_add_rounded,
                       size: 18,
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                     ),
                   ),
                 ),
@@ -1614,8 +1614,8 @@ class _CollectionTrackRow extends StatelessWidget {
                           : Icons.favorite_border_rounded,
                       size: 17,
                       color: isFavorite
-                          ? TidalColors.cyan
-                          : TidalColors.textTertiary,
+                          ? ZaynifyColors.cyan
+                          : ZaynifyColors.textTertiary,
                     ),
                   ),
                 ),
@@ -1629,7 +1629,7 @@ class _CollectionTrackRow extends StatelessWidget {
 }
 
 class _CollectionVideoCard extends StatelessWidget {
-  final TidalVideo video;
+  final ZaynifyVideo video;
   final bool isFavorite;
   final VoidCallback onPlay;
   final VoidCallback onTapArtist;
@@ -1656,7 +1656,7 @@ class _CollectionVideoCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  TidalArtwork(
+                  ZaynifyArtwork(
                     imageUrl: video.thumbnailUrl,
                     borderRadius: 10,
                     accentColor: video.accentColor,
@@ -1665,7 +1665,7 @@ class _CollectionVideoCard extends StatelessWidget {
                   Positioned(
                     top: 8,
                     left: 8,
-                    child: TidalVideoBadge(label: video.resolutionLabel),
+                    child: ZaynifyVideoBadge(label: video.resolutionLabel),
                   ),
                   Positioned(
                     bottom: 8,
@@ -1680,9 +1680,9 @@ class _CollectionVideoCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        TidalFormatters.duration(video.duration),
+                        ZaynifyFormatters.duration(video.duration),
                         style: const TextStyle(
-                          color: TidalColors.textPrimary,
+                          color: ZaynifyColors.textPrimary,
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1697,12 +1697,12 @@ class _CollectionVideoCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: Colors.black.withValues(alpha: 0.65),
                         border: Border.all(
-                          color: TidalColors.cyan.withValues(alpha: 0.6),
+                          color: ZaynifyColors.cyan.withValues(alpha: 0.6),
                         ),
                       ),
                       child: const Icon(
                         Icons.play_arrow_rounded,
-                        color: TidalColors.cyan,
+                        color: ZaynifyColors.cyan,
                         size: 24,
                       ),
                     ),
@@ -1722,7 +1722,7 @@ class _CollectionVideoCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: TidalColors.textPrimary,
+                          color: ZaynifyColors.textPrimary,
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1735,7 +1735,7 @@ class _CollectionVideoCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.textSecondary,
+                            color: ZaynifyColors.textSecondary,
                             fontSize: 11.5,
                           ),
                         ),
@@ -1753,8 +1753,8 @@ class _CollectionVideoCard extends StatelessWidget {
                         : Icons.favorite_border_rounded,
                     size: 18,
                     color: isFavorite
-                        ? TidalColors.cyan
-                        : TidalColors.textTertiary,
+                        ? ZaynifyColors.cyan
+                        : ZaynifyColors.textTertiary,
                   ),
                 ),
               ],
@@ -1767,7 +1767,7 @@ class _CollectionVideoCard extends StatelessWidget {
 }
 
 class _CollectionArtistCard extends StatelessWidget {
-  final TidalArtist artist;
+  final ZaynifyArtist artist;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onToggleFavorite;
@@ -1788,16 +1788,16 @@ class _CollectionArtistCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: TidalColors.surfaceElevated,
+            color: ZaynifyColors.surfaceElevated,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: TidalColors.borderSubtle),
+            border: Border.all(color: ZaynifyColors.borderSubtle),
           ),
           child: Column(
             children: [
               Expanded(
                 child: AspectRatio(
                   aspectRatio: 1,
-                  child: TidalArtwork(
+                  child: ZaynifyArtwork(
                     imageUrl: artist.heroImageUrl,
                     circular: true,
                     accentColor: artist.accentColor,
@@ -1816,7 +1816,7 @@ class _CollectionArtistCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        color: TidalColors.textPrimary,
+                        color: ZaynifyColors.textPrimary,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
                       ),
@@ -1826,7 +1826,7 @@ class _CollectionArtistCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     const Icon(
                       Icons.verified_rounded,
-                      color: TidalColors.cyan,
+                      color: ZaynifyColors.cyan,
                       size: 14,
                     ),
                   ],
@@ -1834,11 +1834,11 @@ class _CollectionArtistCard extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                '${TidalFormatters.compactNumber(artist.monthlyListeners)} listeners',
+                '${ZaynifyFormatters.compactNumber(artist.monthlyListeners)} listeners',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: TidalColors.textTertiary,
+                  color: ZaynifyColors.textTertiary,
                   fontSize: 11,
                 ),
               ),
@@ -1849,8 +1849,8 @@ class _CollectionArtistCard extends StatelessWidget {
                   onPressed: onToggleFavorite,
                   style: TextButton.styleFrom(
                     foregroundColor: isFavorite
-                        ? TidalColors.cyan
-                        : TidalColors.textSecondary,
+                        ? ZaynifyColors.cyan
+                        : ZaynifyColors.textSecondary,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1912,13 +1912,13 @@ class _DownloadedEntityTile extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: TidalColors.surfaceElevated,
+                color: ZaynifyColors.surfaceElevated,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: TidalColors.borderSubtle),
+                border: Border.all(color: ZaynifyColors.borderSubtle),
               ),
               child: Row(
                 children: [
-                  TidalArtwork(
+                  ZaynifyArtwork(
                     imageUrl: imageUrl,
                     width: 46,
                     height: 46,
@@ -1935,7 +1935,7 @@ class _DownloadedEntityTile extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.textPrimary,
+                            color: ZaynifyColors.textPrimary,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -1946,7 +1946,7 @@ class _DownloadedEntityTile extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.textSecondary,
+                            color: ZaynifyColors.textSecondary,
                             fontSize: 12,
                           ),
                         ),
@@ -1955,7 +1955,7 @@ class _DownloadedEntityTile extends StatelessWidget {
                   ),
                   if (showBadgeInline) ...[
                     const SizedBox(width: 8),
-                    TidalQualityBadge(tier: quality, compact: true),
+                    ZaynifyQualityBadge(tier: quality, compact: true),
                   ],
                   const SizedBox(width: 4),
                   SizedBox(
@@ -1967,7 +1967,7 @@ class _DownloadedEntityTile extends StatelessWidget {
                       onPressed: onPlay,
                       icon: const Icon(
                         Icons.play_circle_fill_rounded,
-                        color: TidalColors.cyan,
+                        color: ZaynifyColors.cyan,
                         size: 23,
                       ),
                     ),
@@ -1981,7 +1981,7 @@ class _DownloadedEntityTile extends StatelessWidget {
                       onPressed: onRemoveDownload,
                       icon: const Icon(
                         Icons.download_done_rounded,
-                        color: TidalColors.cyan,
+                        color: ZaynifyColors.cyan,
                         size: 18,
                       ),
                     ),
@@ -2016,9 +2016,9 @@ class _CollectionEmptyCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: TidalColors.surfaceElevated,
+        color: ZaynifyColors.surfaceElevated,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: TidalColors.border),
+        border: Border.all(color: ZaynifyColors.border),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -2028,16 +2028,16 @@ class _CollectionEmptyCard extends StatelessWidget {
             height: 52,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: TidalColors.cyan.withValues(alpha: 0.12),
+              color: ZaynifyColors.cyan.withValues(alpha: 0.12),
             ),
-            child: Icon(icon, color: TidalColors.cyan, size: 26),
+            child: Icon(icon, color: ZaynifyColors.cyan, size: 26),
           ),
           const SizedBox(height: 14),
           Text(
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 17,
               fontWeight: FontWeight.w800,
             ),
@@ -2049,7 +2049,7 @@ class _CollectionEmptyCard extends StatelessWidget {
               subtitle,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: TidalColors.textSecondary,
+                color: ZaynifyColors.textSecondary,
                 fontSize: 13,
                 height: 1.4,
               ),
@@ -2059,8 +2059,8 @@ class _CollectionEmptyCard extends StatelessWidget {
           FilledButton(
             onPressed: onAction,
             style: FilledButton.styleFrom(
-              backgroundColor: TidalColors.cyan,
-              foregroundColor: TidalColors.pureBlack,
+              backgroundColor: ZaynifyColors.cyan,
+              foregroundColor: ZaynifyColors.pureBlack,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),

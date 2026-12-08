@@ -155,7 +155,7 @@ class NativeDesktopAudioDriver {
     }
     final data = await rootBundle.load(assetOrUrl);
     final safeName = assetOrUrl.replaceAll('/', '_');
-    final file = File('${Directory.systemTemp.path}/tidal_$safeName');
+    final file = File('${Directory.systemTemp.path}/zaynify_$safeName');
     await file.writeAsBytes(
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       flush: true,

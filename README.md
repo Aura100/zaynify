@@ -1,6 +1,6 @@
-# TIDAL — Multi-Platform HiRes Music & HD Video App (Flutter)
+# Zaynify
 
-A 1:1 TIDAL-inspired cross-platform music and video streaming application built with **Flutter 3.50** (`Dart 3.14`) for **Android, iOS, macOS, Windows, Linux, and Web**.
+A 1:1 Zaynify-inspired cross-platform music and video streaming application built with **Flutter 3.50** (`Dart 3.14`) for **Android, iOS, macOS, Windows, Linux, and Web**.
 
 ## Design & Brand Kit
 - **Canva Brand & UI System Presentation**: https://canva.link/95fvjvfh73wx9lw
@@ -10,7 +10,7 @@ A 1:1 TIDAL-inspired cross-platform music and video streaming application built 
 - **3-Tier Responsive Shell**:
   - **Mobile (`< 640px`)**: Floating glass mini-player (swipe horizontally to skip tracks) + 4-tab bottom navigation (`Home`, `Explore`, `Videos`, `Collection`) + immersive fullscreen Now Playing sheet.
   - **Tablet (`640px – 1039px`)**: Collapsible Navigation Rail + persistent bottom transport bar + slide-over Queue/Lyrics/Credits drawer.
-  - **Desktop & Web (`>= 1040px`)**: Left TIDAL Sidebar with pinned & user playlists, `<` / `>` navigation history, global search bar, optional docked right-hand panel (`Queue`, `Time-Synced Lyrics`, `Studio Credits`), and 3-zone persistent bottom player bar.
+  - **Desktop & Web (`>= 1040px`)**: Left Zaynify Sidebar with pinned & user playlists, `<` / `>` navigation history, global search bar, optional docked right-hand panel (`Queue`, `Time-Synced Lyrics`, `Studio Credits`), and 3-zone persistent bottom player bar.
 - **Unified Audio & HD Video Engine**:
   - Seamless **`Audio | Video` pill toggle** on tracks with music videos while preserving playback progress.
   - `just_audio` + `video_player` across Android, iOS, macOS, and Web, plus a zero-header `libgstreamer-1.0.so.0` Dart FFI hardware audio engine and 60fps Cinema Stage visualizer on Linux Desktop.

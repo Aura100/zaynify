@@ -2,28 +2,28 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 
-/// Full-screen TIDAL Sign In / Create Account glassmorphic modal overlay.
+/// Full-screen Zaynify Sign In / Create Account glassmorphic modal overlay.
 /// Rendered when `appState.showAuthScreen` is true.
-class TidalAuthOverlay extends StatefulWidget {
-  final TidalAppState appState;
+class ZaynifyAuthOverlay extends StatefulWidget {
+  final ZaynifyAppState appState;
 
-  const TidalAuthOverlay({
+  const ZaynifyAuthOverlay({
     super.key,
     required this.appState,
   });
 
   @override
-  State<TidalAuthOverlay> createState() => _TidalAuthOverlayState();
+  State<ZaynifyAuthOverlay> createState() => _ZaynifyAuthOverlayState();
 }
 
-class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
+class _ZaynifyAuthOverlayState extends State<ZaynifyAuthOverlay> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -80,7 +80,7 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                   child: Container(
-                    color: TidalColors.pureBlack.withValues(alpha: 0.84),
+                    color: ZaynifyColors.pureBlack.withValues(alpha: 0.84),
                   ),
                 ),
               ),
@@ -96,10 +96,10 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                       child: Container(
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: TidalColors.surface,
+                          color: ZaynifyColors.surface,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: TidalColors.border,
+                            color: ZaynifyColors.border,
                             width: 1,
                           ),
                           boxShadow: [
@@ -114,13 +114,13 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // Top Row: TIDAL Emblem + Close
+                            // Top Row: Zaynify Emblem + Close
                             Row(
                               children: [
                                 const Expanded(
                                   child: Align(
                                     alignment: Alignment.centerLeft,
-                                    child: TidalLogoMark(size: 24),
+                                    child: ZaynifyLogoMark(size: 24),
                                   ),
                                 ),
                                 IconButton(
@@ -129,7 +129,7 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                   onPressed: widget.appState.closeAuthOverlays,
                                   icon: const Icon(
                                     Icons.close_rounded,
-                                    color: TidalColors.textSecondary,
+                                    color: ZaynifyColors.textSecondary,
                                     size: 20,
                                   ),
                                 ),
@@ -145,15 +145,15 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                               ),
                               decoration: BoxDecoration(
                                 color: isFirebaseLive
-                                    ? TidalColors.success
+                                    ? ZaynifyColors.success
                                         .withValues(alpha: 0.12)
-                                    : TidalColors.cyan.withValues(alpha: 0.10),
+                                    : ZaynifyColors.cyan.withValues(alpha: 0.10),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
                                   color: isFirebaseLive
-                                      ? TidalColors.success
+                                      ? ZaynifyColors.success
                                           .withValues(alpha: 0.4)
-                                      : TidalColors.cyan
+                                      : ZaynifyColors.cyan
                                           .withValues(alpha: 0.35),
                                 ),
                               ),
@@ -165,8 +165,8 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                         : Icons.bolt_rounded,
                                     size: 15,
                                     color: isFirebaseLive
-                                        ? TidalColors.success
-                                        : TidalColors.cyan,
+                                        ? ZaynifyColors.success
+                                        : ZaynifyColors.cyan,
                                   ),
                                   const SizedBox(width: 8),
                                   Expanded(
@@ -176,8 +176,8 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                           : 'Local Instant Account Mode • Offline-Ready Sync',
                                       style: TextStyle(
                                         color: isFirebaseLive
-                                            ? TidalColors.success
-                                            : TidalColors.cyan,
+                                            ? ZaynifyColors.success
+                                            : ZaynifyColors.cyan,
                                         fontSize: 11.5,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -192,9 +192,9 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                             Container(
                               padding: const EdgeInsets.all(3),
                               decoration: BoxDecoration(
-                                color: TidalColors.background,
+                                color: ZaynifyColors.background,
                                 borderRadius: BorderRadius.circular(9),
-                                border: Border.all(color: TidalColors.border),
+                                border: Border.all(color: ZaynifyColors.border),
                               ),
                               child: Row(
                                 children: [
@@ -226,7 +226,7 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                 controller: _nameController,
                                 textInputAction: TextInputAction.next,
                                 style: const TextStyle(
-                                  color: TidalColors.textPrimary,
+                                  color: ZaynifyColors.textPrimary,
                                   fontSize: 14,
                                 ),
                                 decoration: _inputDecoration(
@@ -244,11 +244,11 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.next,
                               style: const TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: 14,
                               ),
                               decoration: _inputDecoration(
-                                hint: 'you@tidal.app',
+                                hint: 'you@zaynify.app',
                                 icon: Icons.alternate_email_rounded,
                               ),
                             ),
@@ -262,7 +262,7 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                               textInputAction: TextInputAction.done,
                               onSubmitted: (_) => _handleSubmit(),
                               style: const TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: 14,
                               ),
                               decoration: _inputDecoration(
@@ -280,7 +280,7 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                         ? Icons.visibility_outlined
                                         : Icons.visibility_off_outlined,
                                     size: 18,
-                                    color: TidalColors.textSecondary,
+                                    color: ZaynifyColors.textSecondary,
                                   ),
                                 ),
                               ),
@@ -294,18 +294,18 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                   vertical: 9,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: TidalColors.danger
+                                  color: ZaynifyColors.danger
                                       .withValues(alpha: 0.14),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: TidalColors.danger
+                                    color: ZaynifyColors.danger
                                         .withValues(alpha: 0.45),
                                   ),
                                 ),
                                 child: Text(
                                   _errorMessage!,
                                   style: const TextStyle(
-                                    color: TidalColors.danger,
+                                    color: ZaynifyColors.danger,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -317,8 +317,8 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                             FilledButton(
                               onPressed: _submitting ? null : _handleSubmit,
                               style: FilledButton.styleFrom(
-                                backgroundColor: TidalColors.cyan,
-                                foregroundColor: TidalColors.pureBlack,
+                                backgroundColor: ZaynifyColors.cyan,
+                                foregroundColor: ZaynifyColors.pureBlack,
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 14),
                                 shape: RoundedRectangleBorder(
@@ -331,13 +331,13 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                                       height: 18,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2.2,
-                                        color: TidalColors.pureBlack,
+                                        color: ZaynifyColors.pureBlack,
                                       ),
                                     )
                                   : Text(
                                       _isSignUp
-                                          ? 'Create TIDAL Account'
-                                          : 'Sign In to TIDAL',
+                                          ? 'Create Zaynify Account'
+                                          : 'Sign In to Zaynify',
                                       style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w800,
@@ -348,9 +348,9 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
                             OutlinedButton(
                               onPressed: widget.appState.closeAuthOverlays,
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: TidalColors.textPrimary,
+                                foregroundColor: ZaynifyColors.textPrimary,
                                 side:
-                                    const BorderSide(color: TidalColors.border),
+                                    const BorderSide(color: ZaynifyColors.border),
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 12),
                                 shape: RoundedRectangleBorder(
@@ -388,21 +388,21 @@ class _TidalAuthOverlayState extends State<TidalAuthOverlay> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(
-        color: TidalColors.textTertiary,
+        color: ZaynifyColors.textTertiary,
         fontSize: 13.5,
       ),
-      prefixIcon: Icon(icon, size: 18, color: TidalColors.textSecondary),
+      prefixIcon: Icon(icon, size: 18, color: ZaynifyColors.textSecondary),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: TidalColors.background,
+      fillColor: ZaynifyColors.background,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: TidalColors.border),
+        borderSide: const BorderSide(color: ZaynifyColors.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: TidalColors.cyan),
+        borderSide: const BorderSide(color: ZaynifyColors.cyan),
       ),
     );
   }
@@ -431,7 +431,7 @@ class _AuthModeButton extends StatelessWidget {
             duration: const Duration(milliseconds: 160),
             padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
             decoration: BoxDecoration(
-              color: selected ? TidalColors.surfaceActive : Colors.transparent,
+              color: selected ? ZaynifyColors.surfaceActive : Colors.transparent,
               borderRadius: BorderRadius.circular(7),
             ),
             alignment: Alignment.center,
@@ -441,8 +441,8 @@ class _AuthModeButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: selected
-                    ? TidalColors.textPrimary
-                    : TidalColors.textSecondary,
+                    ? ZaynifyColors.textPrimary
+                    : ZaynifyColors.textSecondary,
                 fontSize: 12.5,
                 fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
               ),
@@ -464,7 +464,7 @@ class _AuthFieldLabel extends StatelessWidget {
     return Text(
       text,
       style: const TextStyle(
-        color: TidalColors.textTertiary,
+        color: ZaynifyColors.textTertiary,
         fontSize: 10.5,
         fontWeight: FontWeight.w800,
         letterSpacing: 1.0,
@@ -473,23 +473,23 @@ class _AuthFieldLabel extends StatelessWidget {
   }
 }
 
-/// TIDAL's signature **"Select Artists You Like"** personalization screen.
+/// Zaynify's signature **"Select Artists You Like"** personalization screen.
 /// Shown when `appState.showArtistOnboarding` is true.
-class TidalArtistOnboardingOverlay extends StatefulWidget {
-  final TidalAppState appState;
+class ZaynifyArtistOnboardingOverlay extends StatefulWidget {
+  final ZaynifyAppState appState;
 
-  const TidalArtistOnboardingOverlay({
+  const ZaynifyArtistOnboardingOverlay({
     super.key,
     required this.appState,
   });
 
   @override
-  State<TidalArtistOnboardingOverlay> createState() =>
-      _TidalArtistOnboardingOverlayState();
+  State<ZaynifyArtistOnboardingOverlay> createState() =>
+      _ZaynifyArtistOnboardingOverlayState();
 }
 
-class _TidalArtistOnboardingOverlayState
-    extends State<TidalArtistOnboardingOverlay> {
+class _ZaynifyArtistOnboardingOverlayState
+    extends State<ZaynifyArtistOnboardingOverlay> {
   late Set<String> _selectedIds;
 
   @override
@@ -527,7 +527,7 @@ class _TidalArtistOnboardingOverlayState
               BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
                 child: Container(
-                  color: TidalColors.pureBlack.withValues(alpha: 0.88),
+                  color: ZaynifyColors.pureBlack.withValues(alpha: 0.88),
                 ),
               ),
               SafeArea(
@@ -541,9 +541,9 @@ class _TidalArtistOnboardingOverlayState
                       ),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: TidalColors.surface,
+                          color: ZaynifyColors.surface,
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -560,7 +560,7 @@ class _TidalArtistOnboardingOverlayState
                                       const Expanded(
                                         child: Align(
                                           alignment: Alignment.centerLeft,
-                                          child: TidalLogoMark(size: 20),
+                                          child: ZaynifyLogoMark(size: 20),
                                         ),
                                       ),
                                       IconButton(
@@ -570,7 +570,7 @@ class _TidalArtistOnboardingOverlayState
                                             widget.appState.closeAuthOverlays,
                                         icon: const Icon(
                                           Icons.close_rounded,
-                                          color: TidalColors.textSecondary,
+                                          color: ZaynifyColors.textSecondary,
                                           size: 20,
                                         ),
                                       ),
@@ -580,7 +580,7 @@ class _TidalArtistOnboardingOverlayState
                                   const Text(
                                     'Select Artists You Like',
                                     style: TextStyle(
-                                      color: TidalColors.textPrimary,
+                                      color: ZaynifyColors.textPrimary,
                                       fontSize: 24,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: -0.4,
@@ -590,7 +590,7 @@ class _TidalArtistOnboardingOverlayState
                                   const Text(
                                     'Tap artists to calibrate your Daily Discovery, HiRes FLAC Masters, and Dolby Atmos mixes.',
                                     style: TextStyle(
-                                      color: TidalColors.textSecondary,
+                                      color: ZaynifyColors.textSecondary,
                                       fontSize: 13,
                                       height: 1.35,
                                     ),
@@ -600,7 +600,7 @@ class _TidalArtistOnboardingOverlayState
                             ),
                             const Divider(
                               height: 1,
-                              color: TidalColors.borderSubtle,
+                              color: ZaynifyColors.borderSubtle,
                             ),
 
                             // Circular Artist Grid
@@ -608,7 +608,7 @@ class _TidalArtistOnboardingOverlayState
                               child: LayoutBuilder(
                                 builder: (context, constraints) {
                                   final cols =
-                                      TidalBreakpoints.gridColumnsForWidth(
+                                      ZaynifyBreakpoints.gridColumnsForWidth(
                                     constraints.maxWidth - 36,
                                     minTileWidth: 150,
                                   ).clamp(2, 4);
@@ -640,7 +640,7 @@ class _TidalArtistOnboardingOverlayState
 
                             const Divider(
                               height: 1,
-                              color: TidalColors.borderSubtle,
+                              color: ZaynifyColors.borderSubtle,
                             ),
 
                             // Action Footer
@@ -661,21 +661,21 @@ class _TidalArtistOnboardingOverlayState
                                       vertical: 5,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: TidalColors.surfaceElevated,
+                                      color: ZaynifyColors.surfaceElevated,
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
                                         color: _selectedIds.isNotEmpty
-                                            ? TidalColors.cyan
+                                            ? ZaynifyColors.cyan
                                                 .withValues(alpha: 0.45)
-                                            : TidalColors.border,
+                                            : ZaynifyColors.border,
                                       ),
                                     ),
                                     child: Text(
                                       '${_selectedIds.length} artist${_selectedIds.length == 1 ? '' : 's'} selected',
                                       style: TextStyle(
                                         color: _selectedIds.isNotEmpty
-                                            ? TidalColors.cyan
-                                            : TidalColors.textSecondary,
+                                            ? ZaynifyColors.cyan
+                                            : ZaynifyColors.textSecondary,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -690,7 +690,7 @@ class _TidalArtistOnboardingOverlayState
                                             widget.appState.closeAuthOverlays,
                                         style: TextButton.styleFrom(
                                           foregroundColor:
-                                              TidalColors.textSecondary,
+                                              ZaynifyColors.textSecondary,
                                         ),
                                         child: const Text(
                                           'Skip',
@@ -705,9 +705,9 @@ class _TidalArtistOnboardingOverlayState
                                           _selectedIds,
                                         ),
                                         style: FilledButton.styleFrom(
-                                          backgroundColor: TidalColors.cyan,
+                                          backgroundColor: ZaynifyColors.cyan,
                                           foregroundColor:
-                                              TidalColors.pureBlack,
+                                              ZaynifyColors.pureBlack,
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 20,
                                             vertical: 12,
@@ -749,7 +749,7 @@ class _TidalArtistOnboardingOverlayState
 }
 
 class _OnboardingArtistTile extends StatelessWidget {
-  final TidalArtist artist;
+  final ZaynifyArtist artist;
   final bool selected;
   final VoidCallback onTap;
 
@@ -781,22 +781,22 @@ class _OnboardingArtistTile extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: selected
-                              ? TidalColors.cyan
-                              : TidalColors.border,
+                              ? ZaynifyColors.cyan
+                              : ZaynifyColors.border,
                           width: selected ? 2.5 : 1,
                         ),
                         boxShadow: selected
                             ? [
                                 BoxShadow(
                                   color:
-                                      TidalColors.cyan.withValues(alpha: 0.38),
+                                      ZaynifyColors.cyan.withValues(alpha: 0.38),
                                   blurRadius: 16,
                                   spreadRadius: 1,
                                 ),
                               ]
                             : null,
                       ),
-                      child: TidalArtwork(
+                      child: ZaynifyArtwork(
                         imageUrl: artist.heroImageUrl,
                         circular: true,
                         accentColor: artist.accentColor,
@@ -812,22 +812,22 @@ class _OnboardingArtistTile extends StatelessWidget {
                           height: 26,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: TidalColors.cyan,
+                            color: ZaynifyColors.cyan,
                             border: Border.all(
-                              color: TidalColors.pureBlack,
+                              color: ZaynifyColors.pureBlack,
                               width: 2,
                             ),
                             boxShadow: [
                               BoxShadow(
                                 color:
-                                    TidalColors.cyan.withValues(alpha: 0.55),
+                                    ZaynifyColors.cyan.withValues(alpha: 0.55),
                                 blurRadius: 8,
                               ),
                             ],
                           ),
                           child: const Icon(
                             Icons.check_rounded,
-                            color: TidalColors.pureBlack,
+                            color: ZaynifyColors.pureBlack,
                             size: 16,
                           ),
                         ),
@@ -844,7 +844,7 @@ class _OnboardingArtistTile extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color:
-                    selected ? TidalColors.cyan : TidalColors.textPrimary,
+                    selected ? ZaynifyColors.cyan : ZaynifyColors.textPrimary,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
@@ -853,12 +853,12 @@ class _OnboardingArtistTile extends StatelessWidget {
             Text(
               artist.genres.isNotEmpty
                   ? artist.genres.first
-                  : '${TidalFormatters.compactNumber(artist.monthlyListeners)} listeners',
+                  : '${ZaynifyFormatters.compactNumber(artist.monthlyListeners)} listeners',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: TidalColors.textTertiary,
+                color: ZaynifyColors.textTertiary,
                 fontSize: 11,
               ),
             ),

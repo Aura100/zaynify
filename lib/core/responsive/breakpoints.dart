@@ -1,22 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum TidalScreenSize { compact, medium, expanded }
+enum ZaynifyScreenSize { compact, medium, expanded }
 
 /// Cross-platform responsive layout breakpoints for Android, iOS, macOS,
 /// Windows, Linux, and Web.
-abstract final class TidalBreakpoints {
+abstract final class ZaynifyBreakpoints {
   static const double compactMaxWidth = 640;
   static const double mediumMaxWidth = 1040;
   static const double widePanelMinWidth = 1320;
 
-  static TidalScreenSize ofWidth(double width) {
-    if (width < compactMaxWidth) return TidalScreenSize.compact;
-    if (width < mediumMaxWidth) return TidalScreenSize.medium;
-    return TidalScreenSize.expanded;
+  static ZaynifyScreenSize ofWidth(double width) {
+    if (width < compactMaxWidth) return ZaynifyScreenSize.compact;
+    if (width < mediumMaxWidth) return ZaynifyScreenSize.medium;
+    return ZaynifyScreenSize.expanded;
   }
 
-  static TidalScreenSize of(BuildContext context) {
+  static ZaynifyScreenSize of(BuildContext context) {
     return ofWidth(MediaQuery.sizeOf(context).width);
   }
 

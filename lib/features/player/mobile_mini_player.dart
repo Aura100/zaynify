@@ -1,18 +1,18 @@
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
-import '../../core/theme/tidal_colors.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/theme/zaynify_colors.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/state/zaynify_app_state.dart';
 import 'player_controller.dart';
 
 /// Floating rounded dark glass mini player (`height: 64`, horizontal margin `10`)
 /// for compact mobile viewports (`< 640px`), supporting swipe-to-skip gestures.
-class TidalMobileMiniPlayer extends StatelessWidget {
-  final TidalPlayerController player;
-  final TidalAppState appState;
+class ZaynifyMobileMiniPlayer extends StatelessWidget {
+  final ZaynifyPlayerController player;
+  final ZaynifyAppState appState;
 
-  const TidalMobileMiniPlayer({
+  const ZaynifyMobileMiniPlayer({
     super.key,
     required this.player,
     required this.appState,
@@ -30,8 +30,8 @@ class TidalMobileMiniPlayer extends StatelessWidget {
         }
 
         final isVideoMode =
-            player.mode == TidalPlaybackMode.video && video != null;
-        final title = isVideoMode ? video.title : (track?.title ?? 'TIDAL');
+            player.mode == ZaynifyPlaybackMode.video && video != null;
+        final title = isVideoMode ? video.title : (track?.title ?? 'ZAYNIFY');
         final artist = isVideoMode
             ? video.artistName
             : (track?.artistName ?? '');
@@ -40,7 +40,7 @@ class TidalMobileMiniPlayer extends StatelessWidget {
             : (track?.coverUrl ?? '');
         final accent = isVideoMode
             ? video.accentColor
-            : (track?.accentColor ?? TidalColors.cyan);
+            : (track?.accentColor ?? ZaynifyColors.cyan);
         final isFav = track != null && appState.isTrackFavorite(track.id);
 
         return Padding(
@@ -63,7 +63,7 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                 child: Container(
                   height: 64,
                   decoration: BoxDecoration(
-                    color: TidalColors.glassOverlay,
+                    color: ZaynifyColors.glassOverlay,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.10),
@@ -86,8 +86,8 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                           value: player.progress,
                           backgroundColor: Colors.white.withValues(alpha: 0.08),
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            accent == TidalColors.pureBlack
-                                ? TidalColors.cyan
+                            accent == ZaynifyColors.pureBlack
+                                ? ZaynifyColors.cyan
                                 : accent,
                           ),
                         ),
@@ -97,7 +97,7 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 10),
                           child: Row(
                             children: [
-                              TidalArtwork(
+                              ZaynifyArtwork(
                                 imageUrl: coverUrl,
                                 width: 44,
                                 height: 44,
@@ -118,7 +118,7 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
-                                              color: TidalColors.textPrimary,
+                                              color: ZaynifyColors.textPrimary,
                                               fontSize: 13,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -127,7 +127,7 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                                         if (track != null &&
                                             track.explicit) ...[
                                           const SizedBox(width: 5),
-                                          const TidalExplicitBadge(),
+                                          const ZaynifyExplicitBadge(),
                                         ],
                                       ],
                                     ),
@@ -140,7 +140,7 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
-                                              color: TidalColors.textSecondary,
+                                              color: ZaynifyColors.textSecondary,
                                               fontSize: 11.5,
                                               fontWeight: FontWeight.w500,
                                             ),
@@ -148,11 +148,11 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 6),
                                         if (isVideoMode)
-                                          TidalVideoBadge(
+                                          ZaynifyVideoBadge(
                                             label: player.videoQualityLabel,
                                           )
                                         else
-                                          TidalQualityBadge(
+                                          ZaynifyQualityBadge(
                                             tier: player.effectiveQuality,
                                             compact: true,
                                           ),
@@ -167,8 +167,8 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                                     ? Icons.favorite_rounded
                                     : Icons.favorite_border_rounded,
                                 color: isFav
-                                    ? TidalColors.cyan
-                                    : TidalColors.textSecondary,
+                                    ? ZaynifyColors.cyan
+                                    : ZaynifyColors.textSecondary,
                                 onTap: track != null
                                     ? () =>
                                         appState.toggleTrackFavorite(track.id)
@@ -179,13 +179,13 @@ class TidalMobileMiniPlayer extends StatelessWidget {
                                     ? Icons.pause_rounded
                                     : Icons.play_arrow_rounded,
                                 size: 26,
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 onTap: player.togglePlayPause,
                               ),
                               _MiniActionButton(
                                 icon: Icons.skip_next_rounded,
                                 size: 23,
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 onTap: player.skipNext,
                               ),
                             ],

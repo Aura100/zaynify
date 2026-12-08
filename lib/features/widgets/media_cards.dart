@@ -1,21 +1,21 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
 
-/// Responsive hover-animated TIDAL square Album Card with floating Play button
+/// Responsive hover-animated Zaynify square Album Card with floating Play button
 /// and HiRes/Spatial quality badge.
-class TidalAlbumCard extends StatefulWidget {
-  final TidalAlbum album;
+class ZaynifyAlbumCard extends StatefulWidget {
+  final ZaynifyAlbum album;
   final VoidCallback onTap;
   final VoidCallback onPlay;
   final double width;
   final VoidCallback? onArtistTap;
 
-  const TidalAlbumCard({
+  const ZaynifyAlbumCard({
     super.key,
     required this.album,
     required this.onTap,
@@ -25,10 +25,10 @@ class TidalAlbumCard extends StatefulWidget {
   });
 
   @override
-  State<TidalAlbumCard> createState() => _TidalAlbumCardState();
+  State<ZaynifyAlbumCard> createState() => _ZaynifyAlbumCardState();
 }
 
-class _TidalAlbumCardState extends State<TidalAlbumCard> {
+class _ZaynifyAlbumCardState extends State<ZaynifyAlbumCard> {
   bool _hovered = false;
 
   @override
@@ -77,7 +77,7 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                               ),
                             ],
                           ),
-                          child: TidalArtwork(
+                          child: ZaynifyArtwork(
                             imageUrl: widget.album.coverUrl,
                             width: effectiveWidth,
                             height: coverSize,
@@ -107,7 +107,7 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                         Positioned(
                           top: 8,
                           left: 8,
-                          child: TidalQualityBadge(
+                          child: ZaynifyQualityBadge(
                             tier: widget.album.quality,
                             compact: true,
                           ),
@@ -131,7 +131,7 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                                   width: 40,
                                   height: 40,
                                   decoration: BoxDecoration(
-                                    color: TidalColors.textPrimary,
+                                    color: ZaynifyColors.textPrimary,
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
@@ -144,7 +144,7 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                                   ),
                                   child: const Icon(
                                     Icons.play_arrow_rounded,
-                                    color: TidalColors.pureBlack,
+                                    color: ZaynifyColors.pureBlack,
                                     size: 24,
                                   ),
                                 ),
@@ -165,8 +165,8 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: _hovered
-                                ? TidalColors.cyan
-                                : TidalColors.textPrimary,
+                                ? ZaynifyColors.cyan
+                                : ZaynifyColors.textPrimary,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -174,7 +174,7 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                       ),
                       if (widget.album.explicit) ...[
                         const SizedBox(width: 5),
-                        const TidalExplicitBadge(),
+                        const ZaynifyExplicitBadge(),
                       ],
                     ],
                   ),
@@ -186,7 +186,7 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -202,16 +202,16 @@ class _TidalAlbumCardState extends State<TidalAlbumCard> {
   }
 }
 
-/// Responsive hover-animated TIDAL square Playlist / Mix Card with subtle
+/// Responsive hover-animated Zaynify square Playlist / Mix Card with subtle
 /// accent bottom glow bar, `MIX` or `MAX` corner tag, title, and 2-line
 /// ellipsized subtitle.
-class TidalPlaylistCard extends StatefulWidget {
-  final TidalPlaylist playlist;
+class ZaynifyPlaylistCard extends StatefulWidget {
+  final ZaynifyPlaylist playlist;
   final VoidCallback onTap;
   final VoidCallback onPlay;
   final double width;
 
-  const TidalPlaylistCard({
+  const ZaynifyPlaylistCard({
     super.key,
     required this.playlist,
     required this.onTap,
@@ -220,10 +220,10 @@ class TidalPlaylistCard extends StatefulWidget {
   });
 
   @override
-  State<TidalPlaylistCard> createState() => _TidalPlaylistCardState();
+  State<ZaynifyPlaylistCard> createState() => _ZaynifyPlaylistCardState();
 }
 
-class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
+class _ZaynifyPlaylistCardState extends State<ZaynifyPlaylistCard> {
   bool _hovered = false;
 
   @override
@@ -234,7 +234,7 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
         : (pl.qualityBadge?.badgeLabel ?? (pl.isEditorial ? 'MAX' : 'CUSTOM'));
     final tagColor = pl.isMix
         ? pl.accentColor
-        : (pl.qualityBadge?.accentColor ?? TidalColors.gold);
+        : (pl.qualityBadge?.accentColor ?? ZaynifyColors.gold);
     final subtitleText =
         pl.subtitle.trim().isNotEmpty ? pl.subtitle : pl.description;
 
@@ -267,7 +267,7 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        TidalArtwork(
+                        ZaynifyArtwork(
                           imageUrl: pl.coverUrl,
                           width: effectiveWidth,
                           height: coverSize,
@@ -364,7 +364,7 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
                                   width: 40,
                                   height: 40,
                                   decoration: BoxDecoration(
-                                    color: TidalColors.cyan,
+                                    color: ZaynifyColors.cyan,
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
@@ -377,7 +377,7 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
                                   ),
                                   child: const Icon(
                                     Icons.play_arrow_rounded,
-                                    color: TidalColors.pureBlack,
+                                    color: ZaynifyColors.pureBlack,
                                     size: 24,
                                   ),
                                 ),
@@ -395,8 +395,8 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: _hovered
-                          ? TidalColors.cyan
-                          : TidalColors.textPrimary,
+                          ? ZaynifyColors.cyan
+                          : ZaynifyColors.textPrimary,
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                     ),
@@ -407,7 +407,7 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       fontSize: 12,
                       height: 1.28,
                     ),
@@ -422,13 +422,13 @@ class _TidalPlaylistCardState extends State<TidalPlaylistCard> {
   }
 }
 
-/// Circular TIDAL Artist Card with verified cyan badge and monthly listeners.
-class TidalArtistCircleCard extends StatefulWidget {
-  final TidalArtist artist;
+/// Circular Zaynify Artist Card with verified cyan badge and monthly listeners.
+class ZaynifyArtistCircleCard extends StatefulWidget {
+  final ZaynifyArtist artist;
   final VoidCallback onTap;
   final double width;
 
-  const TidalArtistCircleCard({
+  const ZaynifyArtistCircleCard({
     super.key,
     required this.artist,
     required this.onTap,
@@ -436,10 +436,10 @@ class TidalArtistCircleCard extends StatefulWidget {
   });
 
   @override
-  State<TidalArtistCircleCard> createState() => _TidalArtistCircleCardState();
+  State<ZaynifyArtistCircleCard> createState() => _ZaynifyArtistCircleCardState();
 }
 
-class _TidalArtistCircleCardState extends State<TidalArtistCircleCard> {
+class _ZaynifyArtistCircleCardState extends State<ZaynifyArtistCircleCard> {
   bool _hovered = false;
 
   @override
@@ -480,8 +480,8 @@ class _TidalArtistCircleCardState extends State<TidalArtistCircleCard> {
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: _hovered
-                            ? TidalColors.cyan
-                            : TidalColors.border.withValues(alpha: 0.7),
+                            ? ZaynifyColors.cyan
+                            : ZaynifyColors.border.withValues(alpha: 0.7),
                         width: 1.5,
                       ),
                       boxShadow: [
@@ -494,7 +494,7 @@ class _TidalArtistCircleCardState extends State<TidalArtistCircleCard> {
                         ),
                       ],
                     ),
-                    child: TidalArtwork(
+                    child: ZaynifyArtwork(
                       imageUrl: image,
                       width: avatarSize,
                       height: avatarSize,
@@ -516,8 +516,8 @@ class _TidalArtistCircleCardState extends State<TidalArtistCircleCard> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: _hovered
-                                ? TidalColors.cyan
-                                : TidalColors.textPrimary,
+                                ? ZaynifyColors.cyan
+                                : ZaynifyColors.textPrimary,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -528,19 +528,19 @@ class _TidalArtistCircleCardState extends State<TidalArtistCircleCard> {
                         const Icon(
                           Icons.verified_rounded,
                           size: 14,
-                          color: TidalColors.cyan,
+                          color: ZaynifyColors.cyan,
                         ),
                       ],
                     ],
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '${TidalFormatters.compactNumber(artist.monthlyListeners)} listeners',
+                    '${ZaynifyFormatters.compactNumber(artist.monthlyListeners)} listeners',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       fontSize: 11.5,
                     ),
                   ),
@@ -554,15 +554,15 @@ class _TidalArtistCircleCardState extends State<TidalArtistCircleCard> {
   }
 }
 
-/// Widescreen 16:9 TIDAL Music Video / Live Original card with resolution badge,
+/// Widescreen 16:9 Zaynify Music Video / Live Original card with resolution badge,
 /// duration pill, hover glass play button, title, and clickable artist subtitle.
-class TidalVideoCard extends StatefulWidget {
-  final TidalVideo video;
+class ZaynifyVideoCard extends StatefulWidget {
+  final ZaynifyVideo video;
   final VoidCallback onTap;
   final double? width;
   final VoidCallback? onArtistTap;
 
-  const TidalVideoCard({
+  const ZaynifyVideoCard({
     super.key,
     required this.video,
     required this.onTap,
@@ -571,10 +571,10 @@ class TidalVideoCard extends StatefulWidget {
   });
 
   @override
-  State<TidalVideoCard> createState() => _TidalVideoCardState();
+  State<ZaynifyVideoCard> createState() => _ZaynifyVideoCardState();
 }
 
-class _TidalVideoCardState extends State<TidalVideoCard> {
+class _ZaynifyVideoCardState extends State<ZaynifyVideoCard> {
   bool _hovered = false;
   bool _artistHovered = false;
 
@@ -603,8 +603,8 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: _hovered
-                            ? TidalColors.cyan.withValues(alpha: 0.55)
-                            : TidalColors.borderSubtle,
+                            ? ZaynifyColors.cyan.withValues(alpha: 0.55)
+                            : ZaynifyColors.borderSubtle,
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -616,7 +616,7 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                         ),
                       ],
                     ),
-                    child: TidalArtwork(
+                    child: ZaynifyArtwork(
                       imageUrl: video.thumbnailUrl,
                       width: resolvedWidth,
                       height: thumbHeight,
@@ -653,8 +653,8 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                           height: 46,
                           decoration: BoxDecoration(
                             color: _hovered
-                                ? TidalColors.cyan
-                                : TidalColors.glassOverlay,
+                                ? ZaynifyColors.cyan
+                                : ZaynifyColors.glassOverlay,
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: Colors.white.withValues(alpha: 0.32),
@@ -663,8 +663,8 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                           child: Icon(
                             Icons.play_arrow_rounded,
                             color: _hovered
-                                ? TidalColors.pureBlack
-                                : TidalColors.textPrimary,
+                                ? ZaynifyColors.pureBlack
+                                : ZaynifyColors.textPrimary,
                             size: 26,
                           ),
                         ),
@@ -684,7 +684,7 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                         color: Colors.black.withValues(alpha: 0.78),
                         borderRadius: BorderRadius.circular(4),
                         border: Border.all(
-                          color: (is4k ? TidalColors.gold : TidalColors.cyan)
+                          color: (is4k ? ZaynifyColors.gold : ZaynifyColors.cyan)
                               .withValues(alpha: 0.55),
                           width: 0.8,
                         ),
@@ -692,7 +692,7 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                       child: Text(
                         video.resolutionLabel,
                         style: TextStyle(
-                          color: is4k ? TidalColors.gold : TidalColors.cyan,
+                          color: is4k ? ZaynifyColors.gold : ZaynifyColors.cyan,
                           fontSize: 9.5,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.65,
@@ -714,9 +714,9 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        TidalFormatters.duration(video.duration),
+                        ZaynifyFormatters.duration(video.duration),
                         style: const TextStyle(
-                          color: TidalColors.textPrimary,
+                          color: ZaynifyColors.textPrimary,
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                           fontFeatures: [FontFeature.tabularFigures()],
@@ -733,7 +733,7 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: _hovered ? TidalColors.cyan : TidalColors.textPrimary,
+                color: _hovered ? ZaynifyColors.cyan : ZaynifyColors.textPrimary,
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
               ),
@@ -754,14 +754,14 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: _artistHovered
-                              ? TidalColors.textPrimary
-                              : TidalColors.textSecondary,
+                              ? ZaynifyColors.textPrimary
+                              : ZaynifyColors.textSecondary,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                           decoration: _artistHovered
                               ? TextDecoration.underline
                               : TextDecoration.none,
-                          decorationColor: TidalColors.textPrimary,
+                          decorationColor: ZaynifyColors.textPrimary,
                         ),
                       ),
                     ),
@@ -775,7 +775,7 @@ class _TidalVideoCardState extends State<TidalVideoCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: TidalColors.textTertiary,
+                        color: ZaynifyColors.textTertiary,
                         fontSize: 11.5,
                       ),
                     ),

@@ -1,24 +1,24 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 import '../widgets/track_row.dart';
 
-/// TIDAL Album Detail Screen featuring ambient dominant accent gradient,
+/// Zaynify Album Detail Screen featuring ambient dominant accent gradient,
 /// 210x210 shadow-elevated artwork, HiRes/Spatial badge, runtime summary,
 /// responsive track table, and Editorial Note card.
-class TidalAlbumScreen extends StatelessWidget {
+class ZaynifyAlbumScreen extends StatelessWidget {
   final String albumId;
-  final TidalAppState appState;
-  final TidalPlayerController player;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalAlbumScreen({
+  const ZaynifyAlbumScreen({
     super.key,
     required this.albumId,
     required this.appState,
@@ -34,14 +34,14 @@ class TidalAlbumScreen extends StatelessWidget {
         final tracks = appState.tracksForAlbum(album.id);
         final isFav = appState.isAlbumFavorite(album.id);
         final isOffline = appState.isDownloaded(album.id);
-        final runtime = TidalFormatters.albumRuntime(
+        final runtime = ZaynifyFormatters.albumRuntime(
           tracks.map((t) => t.duration).toList(),
         );
 
         return LayoutBuilder(
           builder: (context, constraints) {
             final maxW = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(maxW);
+            final hPad = ZaynifyBreakpoints.horizontalPadding(maxW);
 
             return SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: 124),
@@ -72,7 +72,7 @@ class TidalAlbumScreen extends StatelessWidget {
                     },
                     onShuffle: () {
                       if (tracks.isEmpty) return;
-                      final shuffled = List<TidalTrack>.from(tracks)..shuffle();
+                      final shuffled = List<ZaynifyTrack>.from(tracks)..shuffle();
                       if (!player.shuffleEnabled) player.toggleShuffle();
                       appState.recordRecentTrack(shuffled.first.id);
                       player.playTrack(shuffled.first, contextQueue: shuffled);
@@ -91,10 +91,10 @@ class TidalAlbumScreen extends StatelessWidget {
                           showCoverSlot: true,
                           showAlbumColumn: true,
                         ),
-                        const Divider(height: 1, color: TidalColors.border),
+                        const Divider(height: 1, color: ZaynifyColors.border),
                         const SizedBox(height: 6),
                         for (int i = 0; i < tracks.length; i++)
-                          TidalTrackRow(
+                          ZaynifyTrackRow(
                             track: tracks[i],
                             contextQueue: tracks,
                             appState: appState,
@@ -106,7 +106,7 @@ class TidalAlbumScreen extends StatelessWidget {
                         if (album.editorialNote.trim().isNotEmpty) ...[
                           const SizedBox(height: 28),
                           _EditorialNoteCard(
-                            heading: 'TIDAL EDITORIAL REVIEW',
+                            heading: 'Zaynify EDITORIAL REVIEW',
                             title: '${album.title} — Studio Master Notes',
                             body: album.editorialNote,
                             accentColor: album.accentColor,
@@ -125,15 +125,15 @@ class TidalAlbumScreen extends StatelessWidget {
   }
 }
 
-/// TIDAL Playlist & Mix Detail Screen supporting both Editorial Mixes and
+/// Zaynify Playlist & Mix Detail Screen supporting both Editorial Mixes and
 /// full CRUD custom user playlists (Edit Details, + Add Tracks picker, Remove
 /// track, and Delete confirmation).
-class TidalPlaylistScreen extends StatelessWidget {
+class ZaynifyPlaylistScreen extends StatelessWidget {
   final String playlistId;
-  final TidalAppState appState;
-  final TidalPlayerController player;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalPlaylistScreen({
+  const ZaynifyPlaylistScreen({
     super.key,
     required this.playlistId,
     required this.appState,
@@ -142,18 +142,18 @@ class TidalPlaylistScreen extends StatelessWidget {
 
   Future<void> _showEditPlaylistDialog(
     BuildContext context,
-    TidalPlaylist playlist,
+    ZaynifyPlaylist playlist,
   ) async {
     final titleCtrl = TextEditingController(text: playlist.title);
     final descCtrl = TextEditingController(text: playlist.description);
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: TidalColors.surfaceElevated,
+        backgroundColor: ZaynifyColors.surfaceElevated,
         title: const Text(
           'Edit Playlist Details',
           style: TextStyle(
-            color: TidalColors.textPrimary,
+            color: ZaynifyColors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
@@ -166,12 +166,12 @@ class TidalPlaylistScreen extends StatelessWidget {
               TextField(
                 controller: titleCtrl,
                 autofocus: true,
-                style: const TextStyle(color: TidalColors.textPrimary),
+                style: const TextStyle(color: ZaynifyColors.textPrimary),
                 decoration: InputDecoration(
                   labelText: 'Title',
-                  labelStyle: const TextStyle(color: TidalColors.textSecondary),
+                  labelStyle: const TextStyle(color: ZaynifyColors.textSecondary),
                   filled: true,
-                  fillColor: TidalColors.surface,
+                  fillColor: ZaynifyColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -181,12 +181,12 @@ class TidalPlaylistScreen extends StatelessWidget {
               TextField(
                 controller: descCtrl,
                 maxLines: 3,
-                style: const TextStyle(color: TidalColors.textPrimary),
+                style: const TextStyle(color: ZaynifyColors.textPrimary),
                 decoration: InputDecoration(
                   labelText: 'Description',
-                  labelStyle: const TextStyle(color: TidalColors.textSecondary),
+                  labelStyle: const TextStyle(color: ZaynifyColors.textSecondary),
                   filled: true,
-                  fillColor: TidalColors.surface,
+                  fillColor: ZaynifyColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -200,7 +200,7 @@ class TidalPlaylistScreen extends StatelessWidget {
             onPressed: () => Navigator.of(ctx).pop(),
             child: const Text(
               'Cancel',
-              style: TextStyle(color: TidalColors.textSecondary),
+              style: TextStyle(color: ZaynifyColors.textSecondary),
             ),
           ),
           FilledButton(
@@ -214,8 +214,8 @@ class TidalPlaylistScreen extends StatelessWidget {
               Navigator.of(ctx).pop();
             },
             style: FilledButton.styleFrom(
-              backgroundColor: TidalColors.cyan,
-              foregroundColor: TidalColors.pureBlack,
+              backgroundColor: ZaynifyColors.cyan,
+              foregroundColor: ZaynifyColors.pureBlack,
             ),
             child: const Text(
               'Save Changes',
@@ -231,17 +231,17 @@ class TidalPlaylistScreen extends StatelessWidget {
 
   Future<void> _showAddTracksQuickPicker(
     BuildContext context,
-    TidalPlaylist playlist,
+    ZaynifyPlaylist playlist,
   ) async {
-    final isCompact = TidalBreakpoints.isCompact(context);
+    final isCompact = ZaynifyBreakpoints.isCompact(context);
     if (isCompact) {
       await showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
-        backgroundColor: TidalColors.surfaceElevated,
+        backgroundColor: ZaynifyColors.surfaceElevated,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-          side: BorderSide(color: TidalColors.border),
+          side: BorderSide(color: ZaynifyColors.border),
         ),
         builder: (_) => FractionallySizedBox(
           heightFactor: 0.82,
@@ -255,10 +255,10 @@ class TidalPlaylistScreen extends StatelessWidget {
       await showDialog<void>(
         context: context,
         builder: (_) => Dialog(
-          backgroundColor: TidalColors.surfaceElevated,
+          backgroundColor: ZaynifyColors.surfaceElevated,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: TidalColors.border),
+            side: const BorderSide(color: ZaynifyColors.border),
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520, maxHeight: 580),
@@ -274,37 +274,37 @@ class TidalPlaylistScreen extends StatelessWidget {
 
   Future<void> _confirmDeletePlaylist(
     BuildContext context,
-    TidalPlaylist playlist,
+    ZaynifyPlaylist playlist,
   ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: TidalColors.surfaceElevated,
+        backgroundColor: ZaynifyColors.surfaceElevated,
         title: const Text(
           'Delete Playlist?',
           style: TextStyle(
-            color: TidalColors.textPrimary,
+            color: ZaynifyColors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
         ),
         content: Text(
-          'Remove "${playlist.title}" permanently from your TIDAL library?',
-          style: const TextStyle(color: TidalColors.textSecondary),
+          'Remove "${playlist.title}" permanently from your Zaynify library?',
+          style: const TextStyle(color: ZaynifyColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: const Text(
               'Cancel',
-              style: TextStyle(color: TidalColors.textSecondary),
+              style: TextStyle(color: ZaynifyColors.textSecondary),
             ),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(
-              backgroundColor: TidalColors.danger,
-              foregroundColor: TidalColors.textPrimary,
+              backgroundColor: ZaynifyColors.danger,
+              foregroundColor: ZaynifyColors.textPrimary,
             ),
             child: const Text(
               'Delete Playlist',
@@ -331,14 +331,14 @@ class TidalPlaylistScreen extends StatelessWidget {
         final isOffline = appState.isDownloaded(playlist.id);
         final runtime = tracks.isEmpty
             ? '0 min'
-            : TidalFormatters.albumRuntime(
+            : ZaynifyFormatters.albumRuntime(
                 tracks.map((t) => t.duration).toList(),
               );
 
         return LayoutBuilder(
           builder: (context, constraints) {
             final maxW = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(maxW);
+            final hPad = ZaynifyBreakpoints.horizontalPadding(maxW);
 
             return SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: 124),
@@ -375,7 +375,7 @@ class TidalPlaylistScreen extends StatelessWidget {
                     },
                     onShuffle: () {
                       if (tracks.isEmpty) return;
-                      final shuffled = List<TidalTrack>.from(tracks)..shuffle();
+                      final shuffled = List<ZaynifyTrack>.from(tracks)..shuffle();
                       if (!player.shuffleEnabled) player.toggleShuffle();
                       appState.recordRecentTrack(shuffled.first.id);
                       player.playTrack(shuffled.first, contextQueue: shuffled);
@@ -393,10 +393,10 @@ class TidalPlaylistScreen extends StatelessWidget {
                                 playlist,
                               ),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: TidalColors.cyan,
+                                foregroundColor: ZaynifyColors.cyan,
                                 side: BorderSide(
                                   color:
-                                      TidalColors.cyan.withValues(alpha: 0.55),
+                                      ZaynifyColors.cyan.withValues(alpha: 0.55),
                                 ),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 14,
@@ -421,9 +421,9 @@ class TidalPlaylistScreen extends StatelessWidget {
                                 playlist,
                               ),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: TidalColors.textPrimary,
+                                foregroundColor: ZaynifyColors.textPrimary,
                                 side: const BorderSide(
-                                  color: TidalColors.border,
+                                  color: ZaynifyColors.border,
                                 ),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 14,
@@ -451,9 +451,9 @@ class TidalPlaylistScreen extends StatelessWidget {
                                 playlist,
                               ),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: TidalColors.danger,
+                                foregroundColor: ZaynifyColors.danger,
                                 side: BorderSide(
-                                  color: TidalColors.danger
+                                  color: ZaynifyColors.danger
                                       .withValues(alpha: 0.45),
                                 ),
                                 padding: const EdgeInsets.symmetric(
@@ -492,16 +492,16 @@ class TidalPlaylistScreen extends StatelessWidget {
                               vertical: 42,
                             ),
                             decoration: BoxDecoration(
-                              color: TidalColors.surface,
+                              color: ZaynifyColors.surface,
                               borderRadius: BorderRadius.circular(14),
                               border:
-                                  Border.all(color: TidalColors.borderSubtle),
+                                  Border.all(color: ZaynifyColors.borderSubtle),
                             ),
                             child: Column(
                               children: [
                                 const Icon(
                                   Icons.queue_music_rounded,
-                                  color: TidalColors.textTertiary,
+                                  color: ZaynifyColors.textTertiary,
                                   size: 42,
                                 ),
                                 const SizedBox(height: 12),
@@ -509,17 +509,17 @@ class TidalPlaylistScreen extends StatelessWidget {
                                   'Your playlist is ready for tracks',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    color: TidalColors.textPrimary,
+                                    color: ZaynifyColors.textPrimary,
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 const SizedBox(height: 6),
                                 const Text(
-                                  'Add HiRes FLAC & Dolby Atmos tracks from the TIDAL catalog.',
+                                  'Add HiRes FLAC & Dolby Atmos tracks from the Zaynify catalog.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    color: TidalColors.textSecondary,
+                                    color: ZaynifyColors.textSecondary,
                                     fontSize: 13,
                                   ),
                                 ),
@@ -531,8 +531,8 @@ class TidalPlaylistScreen extends StatelessWidget {
                                       playlist,
                                     ),
                                     style: FilledButton.styleFrom(
-                                      backgroundColor: TidalColors.cyan,
-                                      foregroundColor: TidalColors.pureBlack,
+                                      backgroundColor: ZaynifyColors.cyan,
+                                      foregroundColor: ZaynifyColors.pureBlack,
                                     ),
                                     icon: const Icon(Icons.add_rounded),
                                     label: const Text(
@@ -551,10 +551,10 @@ class TidalPlaylistScreen extends StatelessWidget {
                             showCoverSlot: true,
                             showAlbumColumn: true,
                           ),
-                          const Divider(height: 1, color: TidalColors.border),
+                          const Divider(height: 1, color: ZaynifyColors.border),
                           const SizedBox(height: 6),
                           for (int i = 0; i < tracks.length; i++)
-                            TidalTrackRow(
+                            ZaynifyTrackRow(
                               track: tracks[i],
                               contextQueue: tracks,
                               appState: appState,
@@ -657,7 +657,7 @@ class _CollectionHeroHeader extends StatelessWidget {
           ),
         ],
       ),
-      child: TidalArtwork(
+      child: ZaynifyArtwork(
         imageUrl: coverUrl,
         width: isWide ? 210 : artSize,
         height: isWide ? 210 : artSize,
@@ -685,8 +685,8 @@ class _CollectionHeroHeader extends StatelessWidget {
                 letterSpacing: 1.2,
               ),
             ),
-            TidalQualityBadge(tier: qualityTier),
-            if (explicit) const TidalExplicitBadge(),
+            ZaynifyQualityBadge(tier: qualityTier),
+            if (explicit) const ZaynifyExplicitBadge(),
           ],
         ),
         const SizedBox(height: 10),
@@ -696,7 +696,7 @@ class _CollectionHeroHeader extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: TidalColors.textPrimary,
+            color: ZaynifyColors.textPrimary,
             fontSize: isWide ? 34 : 26,
             fontWeight: FontWeight.w900,
             letterSpacing: -0.8,
@@ -711,7 +711,7 @@ class _CollectionHeroHeader extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TidalColors.textSecondary,
+              color: ZaynifyColors.textSecondary,
               fontSize: 13.5,
               height: 1.38,
             ),
@@ -734,8 +734,8 @@ class _CollectionHeroHeader extends StatelessWidget {
                   creatorName,
                   style: TextStyle(
                     color: onCreatorTap != null
-                        ? TidalColors.cyan
-                        : TidalColors.textPrimary,
+                        ? ZaynifyColors.cyan
+                        : ZaynifyColors.textPrimary,
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                   ),
@@ -745,7 +745,7 @@ class _CollectionHeroHeader extends StatelessWidget {
             Text(
               '• $metadataLine',
               style: const TextStyle(
-                color: TidalColors.textSecondary,
+                color: ZaynifyColors.textSecondary,
                 fontSize: 13,
               ),
             ),
@@ -761,8 +761,8 @@ class _CollectionHeroHeader extends StatelessWidget {
             FilledButton.icon(
               onPressed: onPlay,
               style: FilledButton.styleFrom(
-                backgroundColor: TidalColors.textPrimary,
-                foregroundColor: TidalColors.pureBlack,
+                backgroundColor: ZaynifyColors.textPrimary,
+                foregroundColor: ZaynifyColors.pureBlack,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 22,
                   vertical: 12,
@@ -780,8 +780,8 @@ class _CollectionHeroHeader extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onShuffle,
               style: OutlinedButton.styleFrom(
-                foregroundColor: TidalColors.textPrimary,
-                side: const BorderSide(color: TidalColors.border),
+                foregroundColor: ZaynifyColors.textPrimary,
+                side: const BorderSide(color: ZaynifyColors.border),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 12,
@@ -804,18 +804,18 @@ class _CollectionHeroHeader extends StatelessWidget {
                 style: IconButton.styleFrom(
                   side: BorderSide(
                     color: isFavorite
-                        ? TidalColors.cyan.withValues(alpha: 0.6)
-                        : TidalColors.border,
+                        ? ZaynifyColors.cyan.withValues(alpha: 0.6)
+                        : ZaynifyColors.border,
                   ),
                   backgroundColor:
-                      isFavorite ? TidalColors.cyanSurface : Colors.transparent,
+                      isFavorite ? ZaynifyColors.cyanSurface : Colors.transparent,
                 ),
                 icon: Icon(
                   isFavorite
                       ? Icons.favorite_rounded
                       : Icons.favorite_border_rounded,
                   color:
-                      isFavorite ? TidalColors.cyan : TidalColors.textPrimary,
+                      isFavorite ? ZaynifyColors.cyan : ZaynifyColors.textPrimary,
                   size: 19,
                 ),
               ),
@@ -825,11 +825,11 @@ class _CollectionHeroHeader extends StatelessWidget {
               style: IconButton.styleFrom(
                 side: BorderSide(
                   color: isDownloaded
-                      ? TidalColors.success.withValues(alpha: 0.6)
-                      : TidalColors.border,
+                      ? ZaynifyColors.success.withValues(alpha: 0.6)
+                      : ZaynifyColors.border,
                 ),
                 backgroundColor: isDownloaded
-                    ? TidalColors.success.withValues(alpha: 0.14)
+                    ? ZaynifyColors.success.withValues(alpha: 0.14)
                     : Colors.transparent,
               ),
               icon: Icon(
@@ -837,8 +837,8 @@ class _CollectionHeroHeader extends StatelessWidget {
                     ? Icons.download_done_rounded
                     : Icons.download_for_offline_outlined,
                 color: isDownloaded
-                    ? TidalColors.success
-                    : TidalColors.textPrimary,
+                    ? ZaynifyColors.success
+                    : ZaynifyColors.textPrimary,
                 size: 19,
               ),
             ),
@@ -862,7 +862,7 @@ class _CollectionHeroHeader extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [
             accentColor.withValues(alpha: 0.26),
-            TidalColors.pureBlack,
+            ZaynifyColors.pureBlack,
           ],
         ),
       ),
@@ -906,7 +906,7 @@ class _TrackTableHeader extends StatelessWidget {
         final showQuality = rowWidth >= 460;
 
         const labelStyle = TextStyle(
-          color: TidalColors.textTertiary,
+          color: ZaynifyColors.textTertiary,
           fontSize: 10.5,
           fontWeight: FontWeight.w800,
           letterSpacing: 1.0,
@@ -1002,7 +1002,7 @@ class _EditorialNoteCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             accentColor.withValues(alpha: 0.12),
-            TidalColors.surface,
+            ZaynifyColors.surface,
           ],
         ),
       ),
@@ -1026,7 +1026,7 @@ class _EditorialNoteCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w800,
             ),
@@ -1035,7 +1035,7 @@ class _EditorialNoteCard extends StatelessWidget {
           Text(
             body,
             style: const TextStyle(
-              color: TidalColors.textSecondary,
+              color: ZaynifyColors.textSecondary,
               fontSize: 13.5,
               height: 1.5,
             ),
@@ -1048,7 +1048,7 @@ class _EditorialNoteCard extends StatelessWidget {
 
 class _AddTracksPickerSheet extends StatefulWidget {
   final String playlistId;
-  final TidalAppState appState;
+  final ZaynifyAppState appState;
 
   const _AddTracksPickerSheet({
     required this.playlistId,
@@ -1092,7 +1092,7 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                           const Text(
                             'QUICK TRACK PICKER',
                             style: TextStyle(
-                              color: TidalColors.cyan,
+                              color: ZaynifyColors.cyan,
                               fontSize: 10.5,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.0,
@@ -1104,7 +1104,7 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
                             ),
@@ -1116,7 +1116,7 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(
                         Icons.close_rounded,
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                       ),
                     ),
                   ],
@@ -1125,28 +1125,28 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                 TextField(
                   onChanged: (v) => setState(() => _filterQuery = v),
                   style: const TextStyle(
-                    color: TidalColors.textPrimary,
+                    color: ZaynifyColors.textPrimary,
                     fontSize: 14,
                   ),
                   decoration: InputDecoration(
                     hintText: 'Filter catalog tracks...',
                     hintStyle:
-                        const TextStyle(color: TidalColors.textTertiary),
+                        const TextStyle(color: ZaynifyColors.textTertiary),
                     prefixIcon: const Icon(
                       Icons.search_rounded,
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       size: 19,
                     ),
                     isDense: true,
                     filled: true,
-                    fillColor: TidalColors.surface,
+                    fillColor: ZaynifyColors.surface,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: TidalColors.border),
+                      borderSide: const BorderSide(color: ZaynifyColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: TidalColors.border),
+                      borderSide: const BorderSide(color: ZaynifyColors.border),
                     ),
                   ),
                 ),
@@ -1180,7 +1180,7 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                           ),
                           child: Row(
                             children: [
-                              TidalArtwork(
+                              ZaynifyArtwork(
                                 imageUrl: track.coverUrl,
                                 width: 42,
                                 height: 42,
@@ -1197,7 +1197,7 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        color: TidalColors.textPrimary,
+                                        color: ZaynifyColors.textPrimary,
                                         fontSize: 13.5,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -1207,7 +1207,7 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        color: TidalColors.textSecondary,
+                                        color: ZaynifyColors.textSecondary,
                                         fontSize: 12,
                                       ),
                                     ),
@@ -1220,8 +1220,8 @@ class _AddTracksPickerSheetState extends State<_AddTracksPickerSheet> {
                                     ? Icons.check_circle_rounded
                                     : Icons.add_circle_outline_rounded,
                                 color: added
-                                    ? TidalColors.cyan
-                                    : TidalColors.textSecondary,
+                                    ? ZaynifyColors.cyan
+                                    : ZaynifyColors.textSecondary,
                                 size: 22,
                               ),
                             ],

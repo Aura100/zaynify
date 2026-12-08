@@ -1,4 +1,4 @@
-abstract final class TidalFormatters {
+abstract final class ZaynifyFormatters {
   static String duration(Duration d) {
     final totalSeconds = d.inSeconds < 0 ? 0 : d.inSeconds;
     final hours = totalSeconds ~/ 3600;

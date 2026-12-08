@@ -2,12 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
-import '../models/tidal_models.dart';
+import '../models/zaynify_models.dart';
 
 /// Optional Firebase configuration holder.
 /// Replace placeholder values or pass `--dart-define=FIREBASE_API_KEY=...`
 /// to connect live Firebase Auth & Cloud Firestore without code edits.
-class TidalFirebaseConfig {
+class ZaynifyFirebaseConfig {
   static const String apiKey = String.fromEnvironment('FIREBASE_API_KEY');
   static const String appId = String.fromEnvironment('FIREBASE_APP_ID');
   static const String messagingSenderId =
@@ -36,7 +36,7 @@ class TidalFirebaseConfig {
 /// Safe bridge to Firebase Auth & Cloud Firestore across Android, iOS, macOS,
 /// Windows, Linux, and Web. Automatically falls back to local storage whenever
 /// Firebase credentials are not yet configured.
-class TidalFirebaseBridge {
+class ZaynifyFirebaseBridge {
   bool _initialized = false;
   String? _lastError;
 
@@ -55,8 +55,8 @@ class TidalFirebaseBridge {
         _initialized = true;
         return true;
       }
-      if (TidalFirebaseConfig.hasCompileTimeOptions) {
-        await Firebase.initializeApp(options: TidalFirebaseConfig.options);
+      if (ZaynifyFirebaseConfig.hasCompileTimeOptions) {
+        await Firebase.initializeApp(options: ZaynifyFirebaseConfig.options);
         _initialized = true;
         return true;
       }
@@ -114,7 +114,7 @@ class TidalFirebaseBridge {
     } catch (_) {}
   }
 
-  Future<void> syncUserProfile(TidalUserProfile profile) async {
+  Future<void> syncUserProfile(ZaynifyUserProfile profile) async {
     if (!_initialized || profile.isGuest) return;
     try {
       await FirebaseFirestore.instance
@@ -133,7 +133,7 @@ class TidalFirebaseBridge {
     } catch (_) {}
   }
 
-  Future<void> syncPlaylist(TidalPlaylist playlist) async {
+  Future<void> syncPlaylist(ZaynifyPlaylist playlist) async {
     if (!_initialized) return;
     try {
       await FirebaseFirestore.instance

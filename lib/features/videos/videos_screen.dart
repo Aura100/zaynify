@@ -1,36 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 import '../widgets/media_cards.dart';
 
-/// Dedicated TIDAL Videos & Live Originals hub featuring a 4K Cinema Spotlight
+/// Dedicated Zaynify Videos & Live Originals hub featuring a 4K Cinema Spotlight
 /// banner (Watch Now, Picture-in-Picture, Save Video), category filter pills,
 /// responsive multi-column 16:9 grid, and Favorite Videos strip.
-class TidalVideosScreen extends StatefulWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+class ZaynifyVideosScreen extends StatefulWidget {
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalVideosScreen({
+  const ZaynifyVideosScreen({
     super.key,
     required this.appState,
     required this.player,
   });
 
   @override
-  State<TidalVideosScreen> createState() => _TidalVideosScreenState();
+  State<ZaynifyVideosScreen> createState() => _ZaynifyVideosScreenState();
 }
 
-class _TidalVideosScreenState extends State<TidalVideosScreen> {
+class _ZaynifyVideosScreenState extends State<ZaynifyVideosScreen> {
   static const List<String> _categories = [
     'All',
     'Music Video',
     'Live Session',
-    'TIDAL Original',
+    'Zaynify Original',
   ];
 
   String _selectedCategory = 'All';
@@ -59,10 +59,10 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
         return LayoutBuilder(
           builder: (context, constraints) {
             final maxW = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(maxW);
+            final hPad = ZaynifyBreakpoints.horizontalPadding(maxW);
             final innerW = (maxW - hPad * 2).clamp(240.0, 2560.0);
 
-            final rawCols = TidalBreakpoints.gridColumnsForWidth(
+            final rawCols = ZaynifyBreakpoints.gridColumnsForWidth(
               innerW,
               minTileWidth: 280,
             );
@@ -80,7 +80,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: TidalColors.textPrimary,
+                      color: ZaynifyColors.textPrimary,
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.7,
@@ -92,7 +92,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       fontSize: 13.5,
                     ),
                   ),
@@ -132,7 +132,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                     runSpacing: 22,
                     children: [
                       for (final video in filteredVideos)
-                        TidalVideoCard(
+                        ZaynifyVideoCard(
                           video: video,
                           width: cardWidth,
                           onTap: () => widget.player.playVideo(
@@ -152,7 +152,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                       children: [
                         const Icon(
                           Icons.favorite_rounded,
-                          color: TidalColors.cyan,
+                          color: ZaynifyColors.cyan,
                           size: 18,
                         ),
                         const SizedBox(width: 8),
@@ -162,7 +162,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: 19,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.4,
@@ -172,7 +172,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                         Text(
                           '${favoriteVideos.length} saved',
                           style: const TextStyle(
-                            color: TidalColors.textSecondary,
+                            color: ZaynifyColors.textSecondary,
                             fontSize: 12.5,
                           ),
                         ),
@@ -186,7 +186,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                         children: [
                           for (int i = 0; i < favoriteVideos.length; i++) ...[
                             if (i > 0) const SizedBox(width: 16),
-                            TidalVideoCard(
+                            ZaynifyVideoCard(
                               video: favoriteVideos[i],
                               width: innerW < 400 ? 248 : 284,
                               onTap: () => widget.player.playVideo(
@@ -213,7 +213,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
 
   Widget _buildCinemaSpotlightBanner({
     required double innerW,
-    required TidalVideo video,
+    required ZaynifyVideo video,
     required bool isSaved,
   }) {
     final compact = innerW < 580;
@@ -238,7 +238,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: TidalArtwork(
+              child: ZaynifyArtwork(
                 imageUrl: video.thumbnailUrl,
                 borderRadius: 0,
                 accentColor: video.accentColor,
@@ -254,7 +254,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                     colors: [
                       Colors.black.withValues(alpha: 0.28),
                       Colors.black.withValues(alpha: 0.72),
-                      TidalColors.pureBlack.withValues(alpha: 0.94),
+                      ZaynifyColors.pureBlack.withValues(alpha: 0.94),
                     ],
                   ),
                 ),
@@ -281,16 +281,16 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                           vertical: 3.5,
                         ),
                         decoration: BoxDecoration(
-                          color: TidalColors.goldSurface,
+                          color: ZaynifyColors.goldSurface,
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
-                            color: TidalColors.gold.withValues(alpha: 0.55),
+                            color: ZaynifyColors.gold.withValues(alpha: 0.55),
                           ),
                         ),
                         child: Text(
                           video.resolutionLabel,
                           style: const TextStyle(
-                            color: TidalColors.gold,
+                            color: ZaynifyColors.gold,
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.7,
@@ -305,12 +305,12 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.65),
                           borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Text(
                           'CINEMA SPOTLIGHT • ${video.category.toUpperCase()}',
                           style: const TextStyle(
-                            color: TidalColors.cyan,
+                            color: ZaynifyColors.cyan,
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.8,
@@ -327,7 +327,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: TidalColors.textPrimary,
+                        color: ZaynifyColors.textPrimary,
                         fontSize: compact ? 22 : 32,
                         fontWeight: FontWeight.w900,
                         letterSpacing: -0.7,
@@ -349,7 +349,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                           child: Text(
                             video.artistName,
                             style: const TextStyle(
-                              color: TidalColors.cyan,
+                              color: ZaynifyColors.cyan,
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                             ),
@@ -357,9 +357,9 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                         ),
                       ),
                       Text(
-                        '• ${video.releaseYear} • ${TidalFormatters.duration(video.duration)} • ${TidalFormatters.compactNumber(video.viewsCount)} views',
+                        '• ${video.releaseYear} • ${ZaynifyFormatters.duration(video.duration)} • ${ZaynifyFormatters.compactNumber(video.viewsCount)} views',
                         style: const TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 13,
                         ),
                       ),
@@ -374,7 +374,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 13.5,
                           height: 1.4,
                         ),
@@ -392,8 +392,8 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                           openFullscreen: true,
                         ),
                         style: FilledButton.styleFrom(
-                          backgroundColor: TidalColors.textPrimary,
-                          foregroundColor: TidalColors.pureBlack,
+                          backgroundColor: ZaynifyColors.textPrimary,
+                          foregroundColor: ZaynifyColors.pureBlack,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
                             vertical: 12,
@@ -417,10 +417,10 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                           openFullscreen: false,
                         ),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: TidalColors.textPrimary,
+                          foregroundColor: ZaynifyColors.textPrimary,
                           backgroundColor:
                               Colors.black.withValues(alpha: 0.45),
-                          side: const BorderSide(color: TidalColors.border),
+                          side: const BorderSide(color: ZaynifyColors.border),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 12,
@@ -432,7 +432,7 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                         icon: const Icon(
                           Icons.picture_in_picture_alt_rounded,
                           size: 18,
-                          color: TidalColors.cyan,
+                          color: ZaynifyColors.cyan,
                         ),
                         label: const Text(
                           'Picture-in-Picture',
@@ -447,15 +447,15 @@ class _TidalVideosScreenState extends State<TidalVideosScreen> {
                             widget.appState.toggleVideoFavorite(video.id),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: isSaved
-                              ? TidalColors.cyan
-                              : TidalColors.textPrimary,
+                              ? ZaynifyColors.cyan
+                              : ZaynifyColors.textPrimary,
                           backgroundColor: isSaved
-                              ? TidalColors.cyanSurface
+                              ? ZaynifyColors.cyanSurface
                               : Colors.black.withValues(alpha: 0.45),
                           side: BorderSide(
                             color: isSaved
-                                ? TidalColors.cyan.withValues(alpha: 0.6)
-                                : TidalColors.border,
+                                ? ZaynifyColors.cyan.withValues(alpha: 0.6)
+                                : ZaynifyColors.border,
                           ),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -512,17 +512,17 @@ class _VideoCategoryPill extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
           decoration: BoxDecoration(
-            color: selected ? TidalColors.cyan : TidalColors.surface,
+            color: selected ? ZaynifyColors.cyan : ZaynifyColors.surface,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected ? TidalColors.cyan : TidalColors.border,
+              color: selected ? ZaynifyColors.cyan : ZaynifyColors.border,
             ),
           ),
           child: Text(
             label,
             style: TextStyle(
               color:
-                  selected ? TidalColors.pureBlack : TidalColors.textSecondary,
+                  selected ? ZaynifyColors.pureBlack : ZaynifyColors.textSecondary,
               fontSize: 12.5,
               fontWeight: FontWeight.w800,
             ),

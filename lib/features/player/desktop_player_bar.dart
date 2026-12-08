@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/state/zaynify_app_state.dart';
 import 'player_controller.dart';
 import 'signal_path_popover.dart';
 
-/// 88px tall pitch-dark bottom transport bar for TIDAL Desktop, Web, and Tablet
+/// 88px tall pitch-dark bottom transport bar for Zaynify Desktop, Web, and Tablet
 /// (`width >= 640px`), completely responsive and overflow-proof across all widths.
-class TidalDesktopPlayerBar extends StatelessWidget {
-  final TidalPlayerController player;
-  final TidalAppState appState;
+class ZaynifyDesktopPlayerBar extends StatelessWidget {
+  final ZaynifyPlayerController player;
+  final ZaynifyAppState appState;
 
-  const TidalDesktopPlayerBar({
+  const ZaynifyDesktopPlayerBar({
     super.key,
     required this.player,
     required this.appState,
@@ -27,29 +27,29 @@ class TidalDesktopPlayerBar extends StatelessWidget {
         final track = player.currentTrack;
         final video = player.activeVideo;
         final isVideoMode =
-            player.mode == TidalPlaybackMode.video && video != null;
+            player.mode == ZaynifyPlaybackMode.video && video != null;
 
         final displayTitle = isVideoMode
             ? video.title
             : (track?.title ?? 'No Track Selected');
         final displayArtist = isVideoMode
             ? video.artistName
-            : (track?.fullArtistLine ?? 'TIDAL');
+            : (track?.fullArtistLine ?? 'ZAYNIFY');
         final artistId = isVideoMode ? video.artistId : track?.artistId;
         final coverUrl = isVideoMode
             ? video.thumbnailUrl
             : (track?.coverUrl ?? '');
         final accent = isVideoMode
             ? video.accentColor
-            : (track?.accentColor ?? TidalColors.cyan);
+            : (track?.accentColor ?? ZaynifyColors.cyan);
         final isFav = track != null && appState.isTrackFavorite(track.id);
 
         return Container(
           height: 88,
           decoration: const BoxDecoration(
-            color: TidalColors.playerBar,
+            color: ZaynifyColors.playerBar,
             border: Border(
-              top: BorderSide(color: TidalColors.border, width: 1),
+              top: BorderSide(color: ZaynifyColors.border, width: 1),
             ),
           ),
           child: LayoutBuilder(
@@ -81,7 +81,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                               ),
                               child: Stack(
                                 children: [
-                                  TidalArtwork(
+                                  ZaynifyArtwork(
                                     imageUrl: coverUrl,
                                     width: 56,
                                     height: 56,
@@ -103,7 +103,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                         child: const Icon(
                                           Icons.videocam_rounded,
                                           size: 11,
-                                          color: TidalColors.cyan,
+                                          color: ZaynifyColors.cyan,
                                         ),
                                       ),
                                     ),
@@ -132,7 +132,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
-                                              color: TidalColors.textPrimary,
+                                              color: ZaynifyColors.textPrimary,
                                               fontSize: 13.5,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -142,7 +142,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                     ),
                                     if (track != null && track.explicit) ...[
                                       const SizedBox(width: 6),
-                                      const TidalExplicitBadge(),
+                                      const ZaynifyExplicitBadge(),
                                     ],
                                   ],
                                 ),
@@ -160,7 +160,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        color: TidalColors.textSecondary,
+                                        color: ZaynifyColors.textSecondary,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -179,8 +179,8 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
                             color: isFav
-                                ? TidalColors.cyan
-                                : TidalColors.textSecondary,
+                                ? ZaynifyColors.cyan
+                                : ZaynifyColors.textSecondary,
                             onTap: track != null
                                 ? () => appState.toggleTrackFavorite(track.id)
                                 : null,
@@ -212,7 +212,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                 tooltip: 'Previous',
                                 icon: Icons.skip_previous_rounded,
                                 size: 24,
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 onTap: player.skipPrevious,
                               ),
                               SizedBox(width: compactControls ? 8 : 14),
@@ -226,7 +226,7 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                     height: 36,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: TidalColors.textPrimary,
+                                      color: ZaynifyColors.textPrimary,
                                       boxShadow: [
                                         BoxShadow(
                                           color: Colors.white
@@ -240,14 +240,14 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                             padding: EdgeInsets.all(9),
                                             child: CircularProgressIndicator(
                                               strokeWidth: 2,
-                                              color: TidalColors.pureBlack,
+                                              color: ZaynifyColors.pureBlack,
                                             ),
                                           )
                                         : Icon(
                                             player.isPlaying
                                                 ? Icons.pause_rounded
                                                 : Icons.play_arrow_rounded,
-                                            color: TidalColors.pureBlack,
+                                            color: ZaynifyColors.pureBlack,
                                             size: 22,
                                           ),
                                   ),
@@ -258,21 +258,21 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                 tooltip: 'Next',
                                 icon: Icons.skip_next_rounded,
                                 size: 24,
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 onTap: player.skipNext,
                               ),
                               SizedBox(width: compactControls ? 8 : 14),
                               _TransportModeBtn(
                                 tooltip: switch (player.repeatMode) {
-                                  TidalRepeatMode.off => 'Repeat Off',
-                                  TidalRepeatMode.all => 'Repeat Queue',
-                                  TidalRepeatMode.one => 'Repeat Track',
+                                  ZaynifyRepeatMode.off => 'Repeat Off',
+                                  ZaynifyRepeatMode.all => 'Repeat Queue',
+                                  ZaynifyRepeatMode.one => 'Repeat Track',
                                 },
-                                icon: player.repeatMode == TidalRepeatMode.one
+                                icon: player.repeatMode == ZaynifyRepeatMode.one
                                     ? Icons.repeat_one_rounded
                                     : Icons.repeat_rounded,
                                 active:
-                                    player.repeatMode != TidalRepeatMode.off,
+                                    player.repeatMode != ZaynifyRepeatMode.off,
                                 onTap: player.cycleRepeatMode,
                               ),
                             ],
@@ -284,10 +284,10 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                               SizedBox(
                                 width: 36,
                                 child: Text(
-                                  TidalFormatters.duration(player.position),
+                                  ZaynifyFormatters.duration(player.position),
                                   textAlign: TextAlign.right,
                                   style: const TextStyle(
-                                    color: TidalColors.textTertiary,
+                                    color: ZaynifyColors.textTertiary,
                                     fontSize: 11,
                                     fontFeatures: [
                                       FontFeature.tabularFigures(),
@@ -300,11 +300,11 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                 child: SliderTheme(
                                   data: SliderTheme.of(context).copyWith(
                                     trackHeight: 3,
-                                    activeTrackColor: TidalColors.textPrimary,
+                                    activeTrackColor: ZaynifyColors.textPrimary,
                                     inactiveTrackColor:
-                                        TidalColors.surfaceActive,
-                                    thumbColor: TidalColors.cyan,
-                                    overlayColor: TidalColors.cyan
+                                        ZaynifyColors.surfaceActive,
+                                    thumbColor: ZaynifyColors.cyan,
+                                    overlayColor: ZaynifyColors.cyan
                                         .withValues(alpha: 0.16),
                                     thumbShape: const RoundSliderThumbShape(
                                       enabledThumbRadius: 5,
@@ -330,9 +330,9 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                               SizedBox(
                                 width: 36,
                                 child: Text(
-                                  TidalFormatters.duration(player.duration),
+                                  ZaynifyFormatters.duration(player.duration),
                                   style: const TextStyle(
-                                    color: TidalColors.textTertiary,
+                                    color: ZaynifyColors.textTertiary,
                                     fontSize: 11,
                                     fontFeatures: [
                                       FontFeature.tabularFigures(),
@@ -367,10 +367,10 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 8),
                               ],
-                              TidalQualityBadge(
+                              ZaynifyQualityBadge(
                                 tier: player.effectiveQuality,
                                 compact: width < 860,
-                                onTap: () => showTidalSignalPathModal(
+                                onTap: () => showZaynifySignalPathModal(
                                   context,
                                   player: player,
                                   appState: appState,
@@ -383,9 +383,9 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                   icon: Icons.lyrics_outlined,
                                   active: appState.isSidePanelOpen &&
                                       appState.sidePanelTab ==
-                                          TidalSidePanelTab.lyrics,
+                                          ZaynifySidePanelTab.lyrics,
                                   onTap: () => appState.toggleSidePanel(
-                                    TidalSidePanelTab.lyrics,
+                                    ZaynifySidePanelTab.lyrics,
                                   ),
                                 ),
                               _BarIconBtn(
@@ -393,9 +393,9 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                 icon: Icons.queue_music_rounded,
                                 active: appState.isSidePanelOpen &&
                                     appState.sidePanelTab ==
-                                        TidalSidePanelTab.queue,
+                                        ZaynifySidePanelTab.queue,
                                 onTap: () => appState.toggleSidePanel(
-                                  TidalSidePanelTab.queue,
+                                  ZaynifySidePanelTab.queue,
                                 ),
                               ),
                               if (showCreditsBtn)
@@ -404,9 +404,9 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                   icon: Icons.info_outline_rounded,
                                   active: appState.isSidePanelOpen &&
                                       appState.sidePanelTab ==
-                                          TidalSidePanelTab.credits,
+                                          ZaynifySidePanelTab.credits,
                                   onTap: () => appState.toggleSidePanel(
-                                    TidalSidePanelTab.credits,
+                                    ZaynifySidePanelTab.credits,
                                   ),
                                 ),
                               if (showMuteOnly)
@@ -432,10 +432,10 @@ class TidalDesktopPlayerBar extends StatelessWidget {
                                   child: SliderTheme(
                                     data: SliderTheme.of(context).copyWith(
                                       trackHeight: 3,
-                                      activeTrackColor: TidalColors.textPrimary,
+                                      activeTrackColor: ZaynifyColors.textPrimary,
                                       inactiveTrackColor:
-                                          TidalColors.surfaceActive,
-                                      thumbColor: TidalColors.textPrimary,
+                                          ZaynifyColors.surfaceActive,
+                                      thumbColor: ZaynifyColors.textPrimary,
                                       overlayColor: Colors.white
                                           .withValues(alpha: 0.14),
                                       thumbShape: const RoundSliderThumbShape(
@@ -484,9 +484,9 @@ class TidalDesktopPlayerBar extends StatelessWidget {
 }
 
 class _AudioVideoPillSwitch extends StatelessWidget {
-  final TidalPlaybackMode mode;
+  final ZaynifyPlaybackMode mode;
   final bool showLabels;
-  final ValueChanged<TidalPlaybackMode> onChanged;
+  final ValueChanged<ZaynifyPlaybackMode> onChanged;
 
   const _AudioVideoPillSwitch({
     required this.mode,
@@ -496,13 +496,13 @@ class _AudioVideoPillSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isAudio = mode == TidalPlaybackMode.audio;
+    final isAudio = mode == ZaynifyPlaybackMode.audio;
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: TidalColors.surfaceElevated,
+        color: ZaynifyColors.surfaceElevated,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: TidalColors.border),
+        border: Border.all(color: ZaynifyColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -511,13 +511,13 @@ class _AudioVideoPillSwitch extends StatelessWidget {
             selected: isAudio,
             icon: Icons.music_note_rounded,
             label: 'Audio',
-            onTap: () => onChanged(TidalPlaybackMode.audio),
+            onTap: () => onChanged(ZaynifyPlaybackMode.audio),
           ),
           _segment(
             selected: !isAudio,
             icon: Icons.videocam_rounded,
             label: 'Video',
-            onTap: () => onChanged(TidalPlaybackMode.video),
+            onTap: () => onChanged(ZaynifyPlaybackMode.video),
           ),
         ],
       ),
@@ -541,7 +541,7 @@ class _AudioVideoPillSwitch extends StatelessWidget {
             vertical: 4,
           ),
           decoration: BoxDecoration(
-            color: selected ? TidalColors.surfaceActive : Colors.transparent,
+            color: selected ? ZaynifyColors.surfaceActive : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
           ),
           child: Row(
@@ -550,7 +550,7 @@ class _AudioVideoPillSwitch extends StatelessWidget {
               Icon(
                 icon,
                 size: 13,
-                color: selected ? TidalColors.cyan : TidalColors.textSecondary,
+                color: selected ? ZaynifyColors.cyan : ZaynifyColors.textSecondary,
               ),
               if (showLabels) ...[
                 const SizedBox(width: 4),
@@ -558,8 +558,8 @@ class _AudioVideoPillSwitch extends StatelessWidget {
                   label,
                   style: TextStyle(
                     color: selected
-                        ? TidalColors.textPrimary
-                        : TidalColors.textSecondary,
+                        ? ZaynifyColors.textPrimary
+                        : ZaynifyColors.textSecondary,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
@@ -593,8 +593,8 @@ class _BarIconBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveColor = active
-        ? TidalColors.cyan
-        : (color ?? TidalColors.textSecondary);
+        ? ZaynifyColors.cyan
+        : (color ?? ZaynifyColors.textSecondary);
     return Tooltip(
       message: tooltip,
       child: MouseRegion(
@@ -610,7 +610,7 @@ class _BarIconBtn extends StatelessWidget {
             alignment: Alignment.center,
             decoration: active
                 ? BoxDecoration(
-                    color: TidalColors.cyanSurface,
+                    color: ZaynifyColors.cyanSurface,
                     borderRadius: BorderRadius.circular(7),
                   )
                 : null,
@@ -653,7 +653,7 @@ class _TransportModeBtn extends StatelessWidget {
                 Icon(
                   icon,
                   size: 18,
-                  color: active ? TidalColors.cyan : TidalColors.textSecondary,
+                  color: active ? ZaynifyColors.cyan : ZaynifyColors.textSecondary,
                 ),
                 if (active)
                   Positioned(
@@ -663,7 +663,7 @@ class _TransportModeBtn extends StatelessWidget {
                       height: 4,
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        color: TidalColors.cyan,
+                        color: ZaynifyColors.cyan,
                       ),
                     ),
                   ),

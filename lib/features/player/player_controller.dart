@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart' as ja;
 import 'package:video_player/video_player.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/seed/tidal_seed_catalog.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/seed/zaynify_seed_catalog.dart';
 import 'native_desktop_audio.dart';
 
-enum TidalRepeatMode { off, all, one }
+enum ZaynifyRepeatMode { off, all, one }
 
-enum TidalPlaybackMode { audio, video }
+enum ZaynifyPlaybackMode { audio, video }
 
 /// Unified Cross-Platform Audio + Music Video Player Controller for Android,
 /// iOS, macOS, Windows, Linux, and Web.
@@ -22,7 +22,7 @@ enum TidalPlaybackMode { audio, video }
 /// - Seamless `Audio | Video` toggle, queue reordering, shuffle, repeat,
 ///   volume/mute, streaming quality selection, Theater/PiP/Fullscreen modes,
 ///   and real-time active lyric line tracking.
-class TidalPlayerController extends ChangeNotifier {
+class ZaynifyPlayerController extends ChangeNotifier {
   final bool disableNativePlugins;
   ja.AudioPlayer? _justAudio;
   final NativeDesktopAudioDriver _desktopAudio = NativeDesktopAudioDriver();
@@ -34,20 +34,20 @@ class TidalPlayerController extends ChangeNotifier {
   StreamSubscription<ja.PlayerState>? _jaStateSub;
 
   // Queue & Active Media
-  final List<TidalTrack> _queue = List<TidalTrack>.from(
-    TidalSeedCatalog.tracks.take(8),
+  final List<ZaynifyTrack> _queue = List<ZaynifyTrack>.from(
+    ZaynifySeedCatalog.tracks.take(8),
   );
   int _currentIndex = 0;
-  TidalVideo? _activeVideo;
-  TidalPlaybackMode _mode = TidalPlaybackMode.audio;
+  ZaynifyVideo? _activeVideo;
+  ZaynifyPlaybackMode _mode = ZaynifyPlaybackMode.audio;
 
   // Transport State
   bool _isPlaying = false;
   bool _isBuffering = false;
   bool _shuffleEnabled = false;
-  TidalRepeatMode _repeatMode = TidalRepeatMode.off;
+  ZaynifyRepeatMode _repeatMode = ZaynifyRepeatMode.off;
   Duration _position = Duration.zero;
-  Duration _duration = TidalSeedCatalog.tracks.first.duration;
+  Duration _duration = ZaynifySeedCatalog.tracks.first.duration;
 
   // Audio Quality & Output
   AudioQualityTier _selectedQuality = AudioQualityTier.max;
@@ -64,7 +64,7 @@ class TidalPlayerController extends ChangeNotifier {
 
   void Function(String trackId)? onTrackStarted;
 
-  TidalPlayerController({this.disableNativePlugins = false}) {
+  ZaynifyPlayerController({this.disableNativePlugins = false}) {
     _activeVideo = _findLinkedVideo(currentTrack);
     _initAudioBackend();
   }
@@ -97,7 +97,7 @@ class TidalPlayerController extends ChangeNotifier {
       final player = ja.AudioPlayer();
       _justAudio = player;
       _jaPosSub = player.positionStream.listen((pos) {
-        if (_mode == TidalPlaybackMode.audio && _isPlaying) {
+        if (_mode == ZaynifyPlaybackMode.audio && _isPlaying) {
           _position = pos;
           notifyListeners();
         }
@@ -119,17 +119,17 @@ class TidalPlayerController extends ChangeNotifier {
   }
 
   // Getters
-  List<TidalTrack> get queue => List.unmodifiable(_queue);
+  List<ZaynifyTrack> get queue => List.unmodifiable(_queue);
   int get currentIndex => _currentIndex.clamp(0, math.max(0, _queue.length - 1));
-  TidalTrack? get currentTrack =>
+  ZaynifyTrack? get currentTrack =>
       _queue.isEmpty ? null : _queue[currentIndex];
-  TidalVideo? get activeVideo => _activeVideo;
-  TidalPlaybackMode get mode => _mode;
+  ZaynifyVideo? get activeVideo => _activeVideo;
+  ZaynifyPlaybackMode get mode => _mode;
 
   bool get isPlaying => _isPlaying;
   bool get isBuffering => _isBuffering;
   bool get shuffleEnabled => _shuffleEnabled;
-  TidalRepeatMode get repeatMode => _repeatMode;
+  ZaynifyRepeatMode get repeatMode => _repeatMode;
   Duration get position => _position;
   Duration get duration =>
       _duration.inMilliseconds <= 0 ? const Duration(minutes: 3, seconds: 30) : _duration;
@@ -178,9 +178,9 @@ class TidalPlayerController extends ChangeNotifier {
     return active;
   }
 
-  TidalVideo? _findLinkedVideo(TidalTrack? track) {
+  ZaynifyVideo? _findLinkedVideo(ZaynifyTrack? track) {
     if (track == null || track.videoId == null) return null;
-    for (final v in TidalSeedCatalog.videos) {
+    for (final v in ZaynifySeedCatalog.videos) {
       if (v.id == track.videoId) return v;
     }
     return null;
@@ -188,8 +188,8 @@ class TidalPlayerController extends ChangeNotifier {
 
   // Core Playback Actions
   Future<void> playTrack(
-    TidalTrack track, {
-    List<TidalTrack>? contextQueue,
+    ZaynifyTrack track, {
+    List<ZaynifyTrack>? contextQueue,
     bool openVideoMode = false,
   }) async {
     if (contextQueue != null && contextQueue.isNotEmpty) {
@@ -209,8 +209,8 @@ class TidalPlayerController extends ChangeNotifier {
 
     _activeVideo = _findLinkedVideo(track);
     _mode = (openVideoMode && _activeVideo != null)
-        ? TidalPlaybackMode.video
-        : TidalPlaybackMode.audio;
+        ? ZaynifyPlaybackMode.video
+        : ZaynifyPlaybackMode.audio;
     _position = Duration.zero;
     _duration = track.duration;
     _isPlaying = true;
@@ -221,13 +221,13 @@ class TidalPlayerController extends ChangeNotifier {
   }
 
   Future<void> playVideo(
-    TidalVideo video, {
+    ZaynifyVideo video, {
     bool openFullscreen = true,
   }) async {
     _activeVideo = video;
-    _mode = TidalPlaybackMode.video;
+    _mode = ZaynifyPlaybackMode.video;
     if (video.linkedTrackId != null) {
-      final linked = TidalSeedCatalog.tracks
+      final linked = ZaynifySeedCatalog.tracks
           .where((t) => t.id == video.linkedTrackId)
           .firstOrNull;
       if (linked != null) {
@@ -258,7 +258,7 @@ class TidalPlayerController extends ChangeNotifier {
     final track = currentTrack;
     final video = _activeVideo;
 
-    if (_mode == TidalPlaybackMode.video && video != null) {
+    if (_mode == ZaynifyPlaybackMode.video && video != null) {
       _justAudio?.pause();
       await _startVideoEngine(video);
       if (!hasNativeVideoTexture && !disableNativePlugins) {
@@ -312,7 +312,7 @@ class TidalPlayerController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _startVideoEngine(TidalVideo video) async {
+  Future<void> _startVideoEngine(ZaynifyVideo video) async {
     await _disposeVideoController();
     if (!_useVideoPlugin) return;
     try {
@@ -379,14 +379,14 @@ class TidalPlayerController extends ChangeNotifier {
   }
 
   void _handleTrackCompleted() {
-    if (_repeatMode == TidalRepeatMode.one) {
+    if (_repeatMode == ZaynifyRepeatMode.one) {
       seek(Duration.zero);
       if (!_isPlaying) togglePlayPause();
       return;
     }
     if (_currentIndex < _queue.length - 1) {
       skipNext();
-    } else if (_repeatMode == TidalRepeatMode.all && _queue.isNotEmpty) {
+    } else if (_repeatMode == ZaynifyRepeatMode.all && _queue.isNotEmpty) {
       _currentIndex = 0;
       final t = currentTrack!;
       playTrack(t);
@@ -405,7 +405,7 @@ class TidalPlayerController extends ChangeNotifier {
     if (currentTrack == null && _activeVideo == null) return;
     _isPlaying = !_isPlaying;
     if (_isPlaying) {
-      if (_mode == TidalPlaybackMode.video) {
+      if (_mode == ZaynifyPlaybackMode.video) {
         if (hasNativeVideoTexture) {
           _videoController?.play();
         } else if (_activeVideo != null && !disableNativePlugins) {
@@ -447,7 +447,7 @@ class TidalPlayerController extends ChangeNotifier {
     await playTrack(
       _queue[_currentIndex],
       openVideoMode:
-          _mode == TidalPlaybackMode.video && _queue[_currentIndex].hasVideo,
+          _mode == ZaynifyPlaybackMode.video && _queue[_currentIndex].hasVideo,
     );
   }
 
@@ -461,7 +461,7 @@ class TidalPlayerController extends ChangeNotifier {
     await playTrack(
       _queue[_currentIndex],
       openVideoMode:
-          _mode == TidalPlaybackMode.video && _queue[_currentIndex].hasVideo,
+          _mode == ZaynifyPlaybackMode.video && _queue[_currentIndex].hasVideo,
     );
   }
 
@@ -492,10 +492,10 @@ class TidalPlayerController extends ChangeNotifier {
     await seek(_position + delta);
   }
 
-  /// Seamless TIDAL `Audio | Video` switch while preserving position!
-  Future<void> setPlaybackMode(TidalPlaybackMode targetMode) async {
+  /// Seamless Zaynify `Audio | Video` switch while preserving position!
+  Future<void> setPlaybackMode(ZaynifyPlaybackMode targetMode) async {
     if (_mode == targetMode) return;
-    if (targetMode == TidalPlaybackMode.video) {
+    if (targetMode == ZaynifyPlaybackMode.video) {
       final linked = _activeVideo ?? _findLinkedVideo(currentTrack);
       if (linked == null) return;
       _activeVideo = linked;
@@ -516,9 +516,9 @@ class TidalPlayerController extends ChangeNotifier {
 
   void cycleRepeatMode() {
     _repeatMode = switch (_repeatMode) {
-      TidalRepeatMode.off => TidalRepeatMode.all,
-      TidalRepeatMode.all => TidalRepeatMode.one,
-      TidalRepeatMode.one => TidalRepeatMode.off,
+      ZaynifyRepeatMode.off => ZaynifyRepeatMode.all,
+      ZaynifyRepeatMode.all => ZaynifyRepeatMode.one,
+      ZaynifyRepeatMode.one => ZaynifyRepeatMode.off,
     };
     notifyListeners();
   }
@@ -568,13 +568,13 @@ class TidalPlayerController extends ChangeNotifier {
   }
 
   // Queue Manipulation
-  void playNextInQueue(TidalTrack track) {
+  void playNextInQueue(ZaynifyTrack track) {
     final insertAt = (_currentIndex + 1).clamp(0, _queue.length);
     _queue.insert(insertAt, track);
     notifyListeners();
   }
 
-  void addToQueue(TidalTrack track) {
+  void addToQueue(ZaynifyTrack track) {
     _queue.add(track);
     notifyListeners();
   }
@@ -613,7 +613,7 @@ class TidalPlayerController extends ChangeNotifier {
   // Overlays
   void openFullscreen({bool videoMode = false}) {
     if (videoMode && canSwitchToVideo) {
-      unawaited(setPlaybackMode(TidalPlaybackMode.video));
+      unawaited(setPlaybackMode(ZaynifyPlaybackMode.video));
     }
     _isFullscreenOpen = true;
     _isMiniVideoPip = false;
@@ -622,7 +622,7 @@ class TidalPlayerController extends ChangeNotifier {
 
   void closeFullscreen({bool minimizeVideoToPip = true}) {
     _isFullscreenOpen = false;
-    if (_mode == TidalPlaybackMode.video && minimizeVideoToPip) {
+    if (_mode == ZaynifyPlaybackMode.video && minimizeVideoToPip) {
       _isMiniVideoPip = true;
     }
     notifyListeners();
@@ -635,8 +635,8 @@ class TidalPlayerController extends ChangeNotifier {
 
   void closeMiniVideoPip() {
     _isMiniVideoPip = false;
-    if (_mode == TidalPlaybackMode.video) {
-      unawaited(setPlaybackMode(TidalPlaybackMode.audio));
+    if (_mode == ZaynifyPlaybackMode.video) {
+      unawaited(setPlaybackMode(ZaynifyPlaybackMode.audio));
     }
     notifyListeners();
   }

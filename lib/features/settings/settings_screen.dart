@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/theme/zaynify_colors.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 
-/// Complete TIDAL Settings & Audio Preferences screen covering Account & Cloud
+/// Complete Zaynify Settings & Audio Preferences screen covering Account & Cloud
 /// Sync, HiRes FLAC Wi-Fi/Cellular streaming tiers, Playback switches, and
 /// Cross-Platform Keyboard Shortcuts.
-class TidalSettingsScreen extends StatelessWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+class ZaynifySettingsScreen extends StatelessWidget {
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalSettingsScreen({
+  const ZaynifySettingsScreen({
     super.key,
     required this.appState,
     required this.player,
@@ -65,7 +65,7 @@ class TidalSettingsScreen extends StatelessWidget {
         return LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(width);
+            final hPad = ZaynifyBreakpoints.horizontalPadding(width);
 
             return SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(hPad, 24, hPad, 110),
@@ -88,7 +88,7 @@ class TidalSettingsScreen extends StatelessWidget {
                               Text(
                                 'Settings',
                                 style: TextStyle(
-                                  color: TidalColors.textPrimary,
+                                  color: ZaynifyColors.textPrimary,
                                   fontSize: 28,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: -0.5,
@@ -98,13 +98,13 @@ class TidalSettingsScreen extends StatelessWidget {
                               Text(
                                 'Account, Cloud Sync, HiRes Audio Quality & Playback Preferences',
                                 style: TextStyle(
-                                  color: TidalColors.textSecondary,
+                                  color: ZaynifyColors.textSecondary,
                                   fontSize: 13,
                                 ),
                               ),
                             ],
                           ),
-                          TidalQualityBadge(tier: player.effectiveQuality),
+                          ZaynifyQualityBadge(tier: player.effectiveQuality),
                         ],
                       ),
                       const SizedBox(height: 24),
@@ -115,9 +115,9 @@ class TidalSettingsScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: TidalColors.surfaceElevated,
+                          color: ZaynifyColors.surfaceElevated,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,12 +134,12 @@ class TidalSettingsScreen extends StatelessWidget {
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                       colors: [
-                                        TidalColors.cyan.withValues(alpha: 0.4),
-                                        TidalColors.surfaceActive,
+                                        ZaynifyColors.cyan.withValues(alpha: 0.4),
+                                        ZaynifyColors.surfaceActive,
                                       ],
                                     ),
                                     border: Border.all(
-                                      color: TidalColors.cyan
+                                      color: ZaynifyColors.cyan
                                           .withValues(alpha: 0.45),
                                     ),
                                   ),
@@ -151,7 +151,7 @@ class TidalSettingsScreen extends StatelessWidget {
                                             .toUpperCase()
                                         : 'T',
                                     style: const TextStyle(
-                                      color: TidalColors.textPrimary,
+                                      color: ZaynifyColors.textPrimary,
                                       fontSize: 20,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -172,7 +172,7 @@ class TidalSettingsScreen extends StatelessWidget {
                                           Text(
                                             profile.displayName,
                                             style: const TextStyle(
-                                              color: TidalColors.textPrimary,
+                                              color: ZaynifyColors.textPrimary,
                                               fontSize: 16.5,
                                               fontWeight: FontWeight.w800,
                                             ),
@@ -184,14 +184,14 @@ class TidalSettingsScreen extends StatelessWidget {
                                             ),
                                             decoration: BoxDecoration(
                                               color: profile.isGuest
-                                                  ? TidalColors.surfaceActive
-                                                  : TidalColors.goldSurface,
+                                                  ? ZaynifyColors.surfaceActive
+                                                  : ZaynifyColors.goldSurface,
                                               borderRadius:
                                                   BorderRadius.circular(5),
                                               border: Border.all(
                                                 color: profile.isGuest
-                                                    ? TidalColors.border
-                                                    : TidalColors.gold
+                                                    ? ZaynifyColors.border
+                                                    : ZaynifyColors.gold
                                                         .withValues(alpha: 0.5),
                                               ),
                                             ),
@@ -201,8 +201,8 @@ class TidalSettingsScreen extends StatelessWidget {
                                                   : 'HIRES MEMBER',
                                               style: TextStyle(
                                                 color: profile.isGuest
-                                                    ? TidalColors.textSecondary
-                                                    : TidalColors.gold,
+                                                    ? ZaynifyColors.textSecondary
+                                                    : ZaynifyColors.gold,
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w800,
                                                 letterSpacing: 0.7,
@@ -217,7 +217,7 @@ class TidalSettingsScreen extends StatelessWidget {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
-                                          color: TidalColors.textSecondary,
+                                          color: ZaynifyColors.textSecondary,
                                           fontSize: 12.5,
                                         ),
                                       ),
@@ -233,13 +233,13 @@ class TidalSettingsScreen extends StatelessWidget {
                                 vertical: 9,
                               ),
                               decoration: BoxDecoration(
-                                color: TidalColors.background,
+                                color: ZaynifyColors.background,
                                 borderRadius: BorderRadius.circular(9),
                                 border: Border.all(
                                   color: isFirebaseLive
-                                      ? TidalColors.success
+                                      ? ZaynifyColors.success
                                           .withValues(alpha: 0.4)
-                                      : TidalColors.borderSubtle,
+                                      : ZaynifyColors.borderSubtle,
                                 ),
                               ),
                               child: Row(
@@ -250,8 +250,8 @@ class TidalSettingsScreen extends StatelessWidget {
                                         : Icons.cloud_queue_rounded,
                                     size: 17,
                                     color: isFirebaseLive
-                                        ? TidalColors.success
-                                        : TidalColors.cyan,
+                                        ? ZaynifyColors.success
+                                        : ZaynifyColors.cyan,
                                   ),
                                   const SizedBox(width: 9),
                                   Expanded(
@@ -261,8 +261,8 @@ class TidalSettingsScreen extends StatelessWidget {
                                           : 'Firebase Cloud Status: Local Mode — Ready for --dart-define Firebase Keys',
                                       style: TextStyle(
                                         color: isFirebaseLive
-                                            ? TidalColors.success
-                                            : TidalColors.textSecondary,
+                                            ? ZaynifyColors.success
+                                            : ZaynifyColors.textSecondary,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -279,8 +279,8 @@ class TidalSettingsScreen extends StatelessWidget {
                                 FilledButton.icon(
                                   onPressed: () => appState.openAuthModal(),
                                   style: FilledButton.styleFrom(
-                                    backgroundColor: TidalColors.cyan,
-                                    foregroundColor: TidalColors.pureBlack,
+                                    backgroundColor: ZaynifyColors.cyan,
+                                    foregroundColor: ZaynifyColors.pureBlack,
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 15,
                                       vertical: 10,
@@ -307,9 +307,9 @@ class TidalSettingsScreen extends StatelessWidget {
                                   onPressed: () =>
                                       appState.openAuthModal(onboarding: true),
                                   style: OutlinedButton.styleFrom(
-                                    foregroundColor: TidalColors.textPrimary,
+                                    foregroundColor: ZaynifyColors.textPrimary,
                                     side: const BorderSide(
-                                      color: TidalColors.border,
+                                      color: ZaynifyColors.border,
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 14,
@@ -322,7 +322,7 @@ class TidalSettingsScreen extends StatelessWidget {
                                   icon: const Icon(
                                     Icons.tune_rounded,
                                     size: 17,
-                                    color: TidalColors.cyan,
+                                    color: ZaynifyColors.cyan,
                                   ),
                                   label: const Text(
                                     'Personalize Favorite Artists',
@@ -336,9 +336,9 @@ class TidalSettingsScreen extends StatelessWidget {
                                   OutlinedButton.icon(
                                     onPressed: appState.signOutToGuest,
                                     style: OutlinedButton.styleFrom(
-                                      foregroundColor: TidalColors.danger,
+                                      foregroundColor: ZaynifyColors.danger,
                                       side: BorderSide(
-                                        color: TidalColors.danger
+                                        color: ZaynifyColors.danger
                                             .withValues(alpha: 0.45),
                                       ),
                                       padding: const EdgeInsets.symmetric(
@@ -374,9 +374,9 @@ class TidalSettingsScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: TidalColors.surfaceElevated,
+                          color: ZaynifyColors.surfaceElevated,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -384,7 +384,7 @@ class TidalSettingsScreen extends StatelessWidget {
                             const Text(
                               'Wi-Fi & Desktop Streaming Quality',
                               style: TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -393,7 +393,7 @@ class TidalSettingsScreen extends StatelessWidget {
                             const Text(
                               'Controls active HiRes FLAC master decoding for Wi-Fi and Ethernet sessions.',
                               style: TextStyle(
-                                color: TidalColors.textSecondary,
+                                color: ZaynifyColors.textSecondary,
                                 fontSize: 12,
                               ),
                             ),
@@ -416,12 +416,12 @@ class TidalSettingsScreen extends StatelessWidget {
                               ),
                             const Divider(
                               height: 24,
-                              color: TidalColors.borderSubtle,
+                              color: ZaynifyColors.borderSubtle,
                             ),
                             const Text(
                               'Cellular Streaming Quality',
                               style: TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -430,7 +430,7 @@ class TidalSettingsScreen extends StatelessWidget {
                             const Text(
                               'Preferred bitrate tier while streaming on mobile data networks.',
                               style: TextStyle(
-                                color: TidalColors.textSecondary,
+                                color: ZaynifyColors.textSecondary,
                                 fontSize: 12,
                               ),
                             ),
@@ -452,12 +452,12 @@ class TidalSettingsScreen extends StatelessWidget {
                             ),
                             const Divider(
                               height: 24,
-                              color: TidalColors.borderSubtle,
+                              color: ZaynifyColors.borderSubtle,
                             ),
                             const Text(
                               'Audio Output Device',
                               style: TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -486,9 +486,9 @@ class TidalSettingsScreen extends StatelessWidget {
                       const SizedBox(height: 10),
                       Container(
                         decoration: BoxDecoration(
-                          color: TidalColors.surfaceElevated,
+                          color: ZaynifyColors.surfaceElevated,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Column(
                           children: [
@@ -504,7 +504,7 @@ class TidalSettingsScreen extends StatelessWidget {
                             ),
                             const Divider(
                               height: 1,
-                              color: TidalColors.borderSubtle,
+                              color: ZaynifyColors.borderSubtle,
                             ),
                             _PlaybackSwitchRow(
                               icon: Icons.auto_awesome_rounded,
@@ -517,7 +517,7 @@ class TidalSettingsScreen extends StatelessWidget {
                             ),
                             const Divider(
                               height: 1,
-                              color: TidalColors.borderSubtle,
+                              color: ZaynifyColors.borderSubtle,
                             ),
                             _PlaybackSwitchRow(
                               icon: Icons.explicit_rounded,
@@ -542,9 +542,9 @@ class TidalSettingsScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: TidalColors.surfaceElevated,
+                          color: ZaynifyColors.surfaceElevated,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,14 +554,14 @@ class TidalSettingsScreen extends StatelessWidget {
                                 const Icon(
                                   Icons.devices_rounded,
                                   size: 18,
-                                  color: TidalColors.cyan,
+                                  color: ZaynifyColors.cyan,
                                 ),
                                 const SizedBox(width: 8),
                                 const Expanded(
                                   child: Text(
                                     'Supported Targets',
                                     style: TextStyle(
-                                      color: TidalColors.textPrimary,
+                                      color: ZaynifyColors.textPrimary,
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -577,16 +577,16 @@ class TidalSettingsScreen extends StatelessWidget {
                                 vertical: 9,
                               ),
                               decoration: BoxDecoration(
-                                color: TidalColors.background,
+                                color: ZaynifyColors.background,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                  color: TidalColors.borderSubtle,
+                                  color: ZaynifyColors.borderSubtle,
                                 ),
                               ),
                               child: const Text(
                                 'Android • iOS • macOS • Windows • Linux • Web',
                                 style: TextStyle(
-                                  color: TidalColors.cyan,
+                                  color: ZaynifyColors.cyan,
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -596,7 +596,7 @@ class TidalSettingsScreen extends StatelessWidget {
                             const Text(
                               'Desktop & Web Keyboard Shortcuts',
                               style: TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -612,7 +612,7 @@ class TidalSettingsScreen extends StatelessWidget {
                               if (i < _keyboardShortcuts.length - 1)
                                 const Divider(
                                   height: 12,
-                                  color: TidalColors.borderSubtle,
+                                  color: ZaynifyColors.borderSubtle,
                                 ),
                             ],
                           ],
@@ -640,7 +640,7 @@ class _SectionTitle extends StatelessWidget {
     return Text(
       title,
       style: const TextStyle(
-        color: TidalColors.textTertiary,
+        color: ZaynifyColors.textTertiary,
         fontSize: 11,
         fontWeight: FontWeight.w800,
         letterSpacing: 1.2,
@@ -677,12 +677,12 @@ class _QualityOptionCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? accent.withValues(alpha: 0.10)
-                : TidalColors.background,
+                : ZaynifyColors.background,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: selected
                   ? accent.withValues(alpha: 0.55)
-                  : TidalColors.borderSubtle,
+                  : ZaynifyColors.borderSubtle,
               width: selected ? 1.2 : 1,
             ),
           ),
@@ -693,7 +693,7 @@ class _QualityOptionCard extends StatelessWidget {
                     ? Icons.radio_button_checked_rounded
                     : Icons.radio_button_off_rounded,
                 size: 20,
-                color: selected ? accent : TidalColors.textTertiary,
+                color: selected ? accent : ZaynifyColors.textTertiary,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -708,19 +708,19 @@ class _QualityOptionCard extends StatelessWidget {
                         Text(
                           title,
                           style: const TextStyle(
-                            color: TidalColors.textPrimary,
+                            color: ZaynifyColors.textPrimary,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        TidalQualityBadge(tier: tier, compact: true),
+                        ZaynifyQualityBadge(tier: tier, compact: true),
                       ],
                     ),
                     const SizedBox(height: 3),
                     Text(
                       subtitle,
                       style: const TextStyle(
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                         fontSize: 12,
                         height: 1.3,
                       ),
@@ -760,18 +760,18 @@ class _CellularTierPill extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? accent.withValues(alpha: 0.14)
-                : TidalColors.background,
+                : ZaynifyColors.background,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: selected
                   ? accent.withValues(alpha: 0.6)
-                  : TidalColors.border,
+                  : ZaynifyColors.border,
             ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TidalQualityBadge(tier: tier, compact: true),
+              ZaynifyQualityBadge(tier: tier, compact: true),
               const SizedBox(width: 7),
               Flexible(
                 child: Text(
@@ -780,8 +780,8 @@ class _CellularTierPill extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: selected
-                        ? TidalColors.textPrimary
-                        : TidalColors.textSecondary,
+                        ? ZaynifyColors.textPrimary
+                        : ZaynifyColors.textSecondary,
                     fontSize: 12,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
@@ -816,13 +816,13 @@ class _OutputDeviceChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
           decoration: BoxDecoration(
             color: selected
-                ? TidalColors.cyan.withValues(alpha: 0.12)
-                : TidalColors.background,
+                ? ZaynifyColors.cyan.withValues(alpha: 0.12)
+                : ZaynifyColors.background,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: selected
-                  ? TidalColors.cyan.withValues(alpha: 0.55)
-                  : TidalColors.borderSubtle,
+                  ? ZaynifyColors.cyan.withValues(alpha: 0.55)
+                  : ZaynifyColors.borderSubtle,
             ),
           ),
           child: Row(
@@ -832,7 +832,7 @@ class _OutputDeviceChip extends StatelessWidget {
                 Icons.speaker_rounded,
                 size: 14,
                 color:
-                    selected ? TidalColors.cyan : TidalColors.textTertiary,
+                    selected ? ZaynifyColors.cyan : ZaynifyColors.textTertiary,
               ),
               const SizedBox(width: 6),
               Flexible(
@@ -842,8 +842,8 @@ class _OutputDeviceChip extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: selected
-                        ? TidalColors.cyan
-                        : TidalColors.textSecondary,
+                        ? ZaynifyColors.cyan
+                        : ZaynifyColors.textSecondary,
                     fontSize: 11.5,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
@@ -881,7 +881,7 @@ class _PlaybackSwitchRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         child: Row(
           children: [
-            Icon(icon, color: TidalColors.cyan, size: 20),
+            Icon(icon, color: ZaynifyColors.cyan, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -890,7 +890,7 @@ class _PlaybackSwitchRow extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      color: TidalColors.textPrimary,
+                      color: ZaynifyColors.textPrimary,
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                     ),
@@ -899,7 +899,7 @@ class _PlaybackSwitchRow extends StatelessWidget {
                   Text(
                     subtitle,
                     style: const TextStyle(
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       fontSize: 12,
                       height: 1.35,
                     ),
@@ -910,8 +910,8 @@ class _PlaybackSwitchRow extends StatelessWidget {
             const SizedBox(width: 8),
             Switch.adaptive(
               value: value,
-              activeTrackColor: TidalColors.cyan.withValues(alpha: 0.45),
-              activeThumbColor: TidalColors.cyan,
+              activeTrackColor: ZaynifyColors.cyan.withValues(alpha: 0.45),
+              activeThumbColor: ZaynifyColors.cyan,
               onChanged: onChanged,
             ),
           ],
@@ -938,7 +938,7 @@ class _ShortcutReferenceRow extends StatelessWidget {
           child: Text(
             action,
             style: const TextStyle(
-              color: TidalColors.textSecondary,
+              color: ZaynifyColors.textSecondary,
               fontSize: 12.5,
               fontWeight: FontWeight.w500,
             ),
@@ -948,14 +948,14 @@ class _ShortcutReferenceRow extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
           decoration: BoxDecoration(
-            color: TidalColors.background,
+            color: ZaynifyColors.background,
             borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: TidalColors.border),
+            border: Border.all(color: ZaynifyColors.border),
           ),
           child: Text(
             keys,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
             ),

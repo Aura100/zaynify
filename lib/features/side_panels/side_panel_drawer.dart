@@ -1,28 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 
 /// Docked desktop right drawer or mobile/tablet bottom-sheet side panel
 /// providing real-time Queue management, time-synced Lyrics, and Studio Credits.
-class TidalSidePanel extends StatelessWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+class ZaynifySidePanel extends StatelessWidget {
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
   final VoidCallback? onClose;
 
-  const TidalSidePanel({
+  const ZaynifySidePanel({
     super.key,
     required this.appState,
     required this.player,
     this.onClose,
   });
 
-  void _selectTab(TidalSidePanelTab tab) {
+  void _selectTab(ZaynifySidePanelTab tab) {
     if (!appState.isSidePanelOpen || appState.sidePanelTab != tab) {
       appState.toggleSidePanel(tab);
     }
@@ -35,12 +35,12 @@ class TidalSidePanel extends StatelessWidget {
       builder: (context, _) {
         final activeTab = appState.sidePanelTab;
         return Material(
-          color: TidalColors.surface,
+          color: ZaynifyColors.surface,
           child: Container(
             decoration: const BoxDecoration(
-              color: TidalColors.surface,
+              color: ZaynifyColors.surface,
               border: Border(
-                left: BorderSide(color: TidalColors.border, width: 1),
+                left: BorderSide(color: ZaynifyColors.border, width: 1),
               ),
             ),
             child: SafeArea(
@@ -56,19 +56,19 @@ class TidalSidePanel extends StatelessWidget {
                   const Divider(
                     height: 1,
                     thickness: 1,
-                    color: TidalColors.borderSubtle,
+                    color: ZaynifyColors.borderSubtle,
                   ),
                   Expanded(
                     child: switch (activeTab) {
-                      TidalSidePanelTab.queue => _QueueTabView(
+                      ZaynifySidePanelTab.queue => _QueueTabView(
                           appState: appState,
                           player: player,
                         ),
-                      TidalSidePanelTab.lyrics => _LyricsTabView(
+                      ZaynifySidePanelTab.lyrics => _LyricsTabView(
                           appState: appState,
                           player: player,
                         ),
-                      TidalSidePanelTab.credits => _CreditsTabView(
+                      ZaynifySidePanelTab.credits => _CreditsTabView(
                           appState: appState,
                           player: player,
                         ),
@@ -85,8 +85,8 @@ class TidalSidePanel extends StatelessWidget {
 }
 
 class _SidePanelHeader extends StatelessWidget {
-  final TidalSidePanelTab activeTab;
-  final ValueChanged<TidalSidePanelTab> onSelectTab;
+  final ZaynifySidePanelTab activeTab;
+  final ValueChanged<ZaynifySidePanelTab> onSelectTab;
   final VoidCallback onClose;
 
   const _SidePanelHeader({
@@ -105,26 +105,26 @@ class _SidePanelHeader extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: TidalColors.background,
+                color: ZaynifyColors.background,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: TidalColors.border, width: 0.8),
+                border: Border.all(color: ZaynifyColors.border, width: 0.8),
               ),
               child: Row(
                 children: [
                   _TabSegmentButton(
                     label: 'Queue',
-                    selected: activeTab == TidalSidePanelTab.queue,
-                    onTap: () => onSelectTab(TidalSidePanelTab.queue),
+                    selected: activeTab == ZaynifySidePanelTab.queue,
+                    onTap: () => onSelectTab(ZaynifySidePanelTab.queue),
                   ),
                   _TabSegmentButton(
                     label: 'Lyrics',
-                    selected: activeTab == TidalSidePanelTab.lyrics,
-                    onTap: () => onSelectTab(TidalSidePanelTab.lyrics),
+                    selected: activeTab == ZaynifySidePanelTab.lyrics,
+                    onTap: () => onSelectTab(ZaynifySidePanelTab.lyrics),
                   ),
                   _TabSegmentButton(
                     label: 'Credits',
-                    selected: activeTab == TidalSidePanelTab.credits,
-                    onTap: () => onSelectTab(TidalSidePanelTab.credits),
+                    selected: activeTab == ZaynifySidePanelTab.credits,
+                    onTap: () => onSelectTab(ZaynifySidePanelTab.credits),
                   ),
                 ],
               ),
@@ -138,7 +138,7 @@ class _SidePanelHeader extends StatelessWidget {
             icon: const Icon(
               Icons.close_rounded,
               size: 20,
-              color: TidalColors.textSecondary,
+              color: ZaynifyColors.textSecondary,
             ),
           ),
         ],
@@ -170,7 +170,7 @@ class _TabSegmentButton extends StatelessWidget {
             duration: const Duration(milliseconds: 160),
             padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 6),
             decoration: BoxDecoration(
-              color: selected ? TidalColors.surfaceActive : Colors.transparent,
+              color: selected ? ZaynifyColors.surfaceActive : Colors.transparent,
               borderRadius: BorderRadius.circular(6),
             ),
             alignment: Alignment.center,
@@ -180,8 +180,8 @@ class _TabSegmentButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: selected
-                    ? TidalColors.textPrimary
-                    : TidalColors.textSecondary,
+                    ? ZaynifyColors.textPrimary
+                    : ZaynifyColors.textSecondary,
                 fontSize: 12.5,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               ),
@@ -194,8 +194,8 @@ class _TabSegmentButton extends StatelessWidget {
 }
 
 class _QueueTabView extends StatelessWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
   const _QueueTabView({
     required this.appState,
@@ -215,7 +215,7 @@ class _QueueTabView extends StatelessWidget {
           child: Text(
             'Nothing queued right now.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: TidalColors.textSecondary, fontSize: 13.5),
+            style: TextStyle(color: ZaynifyColors.textSecondary, fontSize: 13.5),
           ),
         ),
       );
@@ -239,7 +239,7 @@ class _QueueTabView extends StatelessWidget {
                 const Text(
                   'NOW PLAYING',
                   style: TextStyle(
-                    color: TidalColors.textTertiary,
+                    color: ZaynifyColors.textTertiary,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.1,
@@ -266,7 +266,7 @@ class _QueueTabView extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: TidalColors.textTertiary,
+                                color: ZaynifyColors.textTertiary,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1.1,
@@ -280,13 +280,13 @@ class _QueueTabView extends StatelessWidget {
                               vertical: 1.5,
                             ),
                             decoration: BoxDecoration(
-                              color: TidalColors.surfaceElevated,
+                              color: ZaynifyColors.surfaceElevated,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
                               '${upcomingIndices.length}',
                               style: const TextStyle(
-                                color: TidalColors.textSecondary,
+                                color: ZaynifyColors.textSecondary,
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -300,8 +300,8 @@ class _QueueTabView extends StatelessWidget {
                           ? null
                           : player.clearUpcomingQueue,
                       style: TextButton.styleFrom(
-                        foregroundColor: TidalColors.cyan,
-                        disabledForegroundColor: TidalColors.textTertiary,
+                        foregroundColor: ZaynifyColors.cyan,
+                        disabledForegroundColor: ZaynifyColors.textTertiary,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
                           vertical: 4,
@@ -330,15 +330,15 @@ class _QueueTabView extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: TidalColors.surfaceElevated,
+                  color: ZaynifyColors.surfaceElevated,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: TidalColors.borderSubtle),
+                  border: Border.all(color: ZaynifyColors.borderSubtle),
                 ),
                 child: const Row(
                   children: [
                     Icon(
                       Icons.queue_music_rounded,
-                      color: TidalColors.textTertiary,
+                      color: ZaynifyColors.textTertiary,
                       size: 20,
                     ),
                     SizedBox(width: 12),
@@ -346,7 +346,7 @@ class _QueueTabView extends StatelessWidget {
                       child: Text(
                         'No upcoming tracks in queue. Add tracks from any album, playlist, or collection.',
                         style: TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 12.5,
                           height: 1.35,
                         ),
@@ -386,7 +386,7 @@ class _QueueTabView extends StatelessWidget {
               child: Text(
                 'EARLIER IN QUEUE',
                 style: TextStyle(
-                  color: TidalColors.textTertiary,
+                  color: ZaynifyColors.textTertiary,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.1,
@@ -422,7 +422,7 @@ class _QueueTabView extends StatelessWidget {
 }
 
 class _NowPlayingQueueCard extends StatelessWidget {
-  final TidalTrack track;
+  final ZaynifyTrack track;
   final bool isPlaying;
   final AudioQualityTier effectiveQuality;
   final VoidCallback onTapPlayPause;
@@ -443,10 +443,10 @@ class _NowPlayingQueueCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(11),
       decoration: BoxDecoration(
-        color: TidalColors.surfaceElevated,
+        color: ZaynifyColors.surfaceElevated,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: TidalColors.cyan.withValues(alpha: 0.32),
+          color: ZaynifyColors.cyan.withValues(alpha: 0.32),
           width: 0.9,
         ),
       ),
@@ -457,7 +457,7 @@ class _NowPlayingQueueCard extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                TidalArtwork(
+                ZaynifyArtwork(
                   imageUrl: track.coverUrl,
                   width: 52,
                   height: 52,
@@ -472,9 +472,9 @@ class _NowPlayingQueueCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   alignment: Alignment.center,
-                  child: TidalEqualizerBars(
+                  child: ZaynifyEqualizerBars(
                     isPlaying: isPlaying,
-                    color: TidalColors.cyan,
+                    color: ZaynifyColors.cyan,
                     size: 16,
                   ),
                 ),
@@ -496,7 +496,7 @@ class _NowPlayingQueueCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.cyan,
+                            color: ZaynifyColors.cyan,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -505,7 +505,7 @@ class _NowPlayingQueueCard extends StatelessWidget {
                     ),
                     if (track.explicit) ...[
                       const SizedBox(width: 6),
-                      const TidalExplicitBadge(),
+                      const ZaynifyExplicitBadge(),
                     ],
                   ],
                 ),
@@ -517,7 +517,7 @@ class _NowPlayingQueueCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: TidalColors.textSecondary,
+                      color: ZaynifyColors.textSecondary,
                       fontSize: 12,
                     ),
                   ),
@@ -528,11 +528,11 @@ class _NowPlayingQueueCard extends StatelessWidget {
                   runSpacing: 4,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    TidalQualityBadge(tier: effectiveQuality, compact: true),
+                    ZaynifyQualityBadge(tier: effectiveQuality, compact: true),
                     Text(
-                      TidalFormatters.duration(track.duration),
+                      ZaynifyFormatters.duration(track.duration),
                       style: const TextStyle(
-                        color: TidalColors.textTertiary,
+                        color: ZaynifyColors.textTertiary,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -549,7 +549,7 @@ class _NowPlayingQueueCard extends StatelessWidget {
 }
 
 class _QueuedTrackTile extends StatelessWidget {
-  final TidalTrack track;
+  final ZaynifyTrack track;
   final bool muted;
   final bool canMoveUp;
   final bool canMoveDown;
@@ -575,14 +575,14 @@ class _QueuedTrackTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onPlay,
-      hoverColor: TidalColors.surfaceHover,
+      hoverColor: ZaynifyColors.surfaceHover,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         child: Row(
           children: [
             Opacity(
               opacity: muted ? 0.65 : 1.0,
-              child: TidalArtwork(
+              child: ZaynifyArtwork(
                 imageUrl: track.coverUrl,
                 width: 40,
                 height: 40,
@@ -604,8 +604,8 @@ class _QueuedTrackTile extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: muted
-                                ? TidalColors.textSecondary
-                                : TidalColors.textPrimary,
+                                ? ZaynifyColors.textSecondary
+                                : ZaynifyColors.textPrimary,
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
@@ -613,7 +613,7 @@ class _QueuedTrackTile extends StatelessWidget {
                       ),
                       if (track.explicit) ...[
                         const SizedBox(width: 5),
-                        const TidalExplicitBadge(),
+                        const ZaynifyExplicitBadge(),
                       ],
                     ],
                   ),
@@ -623,7 +623,7 @@ class _QueuedTrackTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: TidalColors.textTertiary,
+                      color: ZaynifyColors.textTertiary,
                       fontSize: 11.5,
                     ),
                   ),
@@ -677,8 +677,8 @@ class _CompactQueueActionButton extends StatelessWidget {
           icon,
           size: 16,
           color: onPressed == null
-              ? TidalColors.textTertiary.withValues(alpha: 0.35)
-              : TidalColors.textSecondary,
+              ? ZaynifyColors.textTertiary.withValues(alpha: 0.35)
+              : ZaynifyColors.textSecondary,
         ),
       ),
     );
@@ -686,15 +686,15 @@ class _CompactQueueActionButton extends StatelessWidget {
 }
 
 class _LyricsTabView extends StatelessWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
   const _LyricsTabView({
     required this.appState,
     required this.player,
   });
 
-  bool _isInstrumental(TidalTrack track) {
+  bool _isInstrumental(ZaynifyTrack track) {
     if (track.lyrics.isEmpty) return true;
     if (track.lyrics.length == 1 &&
         track.lyrics.first.text.toLowerCase().contains('instrumental')) {
@@ -713,7 +713,7 @@ class _LyricsTabView extends StatelessWidget {
           child: Text(
             'Play a track to view time-synced lyrics.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: TidalColors.textSecondary, fontSize: 13.5),
+            style: TextStyle(color: ZaynifyColors.textSecondary, fontSize: 13.5),
           ),
         ),
       );
@@ -733,16 +733,16 @@ class _LyricsTabView extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [
                 track.accentColor.withValues(alpha: 0.16),
-                TidalColors.surface,
+                ZaynifyColors.surface,
               ],
             ),
             border: const Border(
-              bottom: BorderSide(color: TidalColors.borderSubtle),
+              bottom: BorderSide(color: ZaynifyColors.borderSubtle),
             ),
           ),
           child: Row(
             children: [
-              TidalArtwork(
+              ZaynifyArtwork(
                 imageUrl: track.coverUrl,
                 width: 42,
                 height: 42,
@@ -759,7 +759,7 @@ class _LyricsTabView extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: TidalColors.textPrimary,
+                        color: ZaynifyColors.textPrimary,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
                       ),
@@ -772,7 +772,7 @@ class _LyricsTabView extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 11.5,
                         ),
                       ),
@@ -784,14 +784,14 @@ class _LyricsTabView extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: TidalColors.background.withValues(alpha: 0.65),
+                  color: ZaynifyColors.background.withValues(alpha: 0.65),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: TidalColors.border),
+                  border: Border.all(color: ZaynifyColors.border),
                 ),
                 child: Text(
-                  TidalFormatters.duration(player.position),
+                  ZaynifyFormatters.duration(player.position),
                   style: const TextStyle(
-                    color: TidalColors.cyan,
+                    color: ZaynifyColors.cyan,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
@@ -815,9 +815,9 @@ class _LyricsTabView extends StatelessWidget {
                       return Padding(
                         padding: const EdgeInsets.only(top: 20),
                         child: Text(
-                          'Tap any lyric line to jump playback • Synced by TIDAL Studio',
+                          'Tap any lyric line to jump playback • Synced by Zaynify Studio',
                           style: TextStyle(
-                            color: TidalColors.textTertiary
+                            color: ZaynifyColors.textTertiary
                                 .withValues(alpha: 0.85),
                             fontSize: 11,
                           ),
@@ -843,12 +843,12 @@ class _LyricsTabView extends StatelessWidget {
                             ),
                             decoration: BoxDecoration(
                               color: isActive
-                                  ? TidalColors.cyan.withValues(alpha: 0.09)
+                                  ? ZaynifyColors.cyan.withValues(alpha: 0.09)
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(8),
                               border: isActive
                                   ? Border.all(
-                                      color: TidalColors.cyan
+                                      color: ZaynifyColors.cyan
                                           .withValues(alpha: 0.35),
                                       width: 0.9,
                                     )
@@ -862,10 +862,10 @@ class _LyricsTabView extends StatelessWidget {
                                     line.text,
                                     style: TextStyle(
                                       color: isActive
-                                          ? TidalColors.textPrimary
+                                          ? ZaynifyColors.textPrimary
                                           : isPast
-                                              ? TidalColors.textTertiary
-                                              : TidalColors.textSecondary
+                                              ? ZaynifyColors.textTertiary
+                                              : ZaynifyColors.textSecondary
                                                   .withValues(alpha: 0.78),
                                       fontSize: isActive ? 20 : 15.5,
                                       fontWeight: isActive
@@ -875,7 +875,7 @@ class _LyricsTabView extends StatelessWidget {
                                       shadows: isActive
                                           ? [
                                               Shadow(
-                                                color: TidalColors.cyan
+                                                color: ZaynifyColors.cyan
                                                     .withValues(alpha: 0.55),
                                                 blurRadius: 16,
                                               ),
@@ -888,11 +888,11 @@ class _LyricsTabView extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 3),
                                   child: Text(
-                                    TidalFormatters.duration(line.timestamp),
+                                    ZaynifyFormatters.duration(line.timestamp),
                                     style: TextStyle(
                                       color: isActive
-                                          ? TidalColors.cyan
-                                          : TidalColors.textTertiary
+                                          ? ZaynifyColors.cyan
+                                          : ZaynifyColors.textTertiary
                                               .withValues(alpha: 0.7),
                                       fontSize: 10.5,
                                       fontWeight: isActive
@@ -916,7 +916,7 @@ class _LyricsTabView extends StatelessWidget {
 }
 
 class _InstrumentalIndicatorView extends StatelessWidget {
-  final TidalTrack track;
+  final ZaynifyTrack track;
   final bool isPlaying;
   final VoidCallback onTapSeekStart;
 
@@ -940,10 +940,10 @@ class _InstrumentalIndicatorView extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: TidalColors.surfaceElevated,
+              color: ZaynifyColors.surfaceElevated,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: TidalColors.cyan.withValues(alpha: 0.28),
+                color: ZaynifyColors.cyan.withValues(alpha: 0.28),
               ),
             ),
             child: Column(
@@ -954,12 +954,12 @@ class _InstrumentalIndicatorView extends StatelessWidget {
                   height: 56,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: TidalColors.cyan.withValues(alpha: 0.12),
+                    color: ZaynifyColors.cyan.withValues(alpha: 0.12),
                   ),
                   alignment: Alignment.center,
-                  child: TidalEqualizerBars(
+                  child: ZaynifyEqualizerBars(
                     isPlaying: isPlaying,
-                    color: TidalColors.cyan,
+                    color: ZaynifyColors.cyan,
                     size: 22,
                   ),
                 ),
@@ -967,7 +967,7 @@ class _InstrumentalIndicatorView extends StatelessWidget {
                 const Text(
                   'INSTRUMENTAL',
                   style: TextStyle(
-                    color: TidalColors.cyan,
+                    color: ZaynifyColors.cyan,
                     fontSize: 11.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.8,
@@ -978,13 +978,13 @@ class _InstrumentalIndicatorView extends StatelessWidget {
                   noteLine,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: TidalColors.textPrimary,
+                    color: ZaynifyColors.textPrimary,
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
                     height: 1.3,
                     shadows: [
                       Shadow(
-                        color: TidalColors.cyan.withValues(alpha: 0.45),
+                        color: ZaynifyColors.cyan.withValues(alpha: 0.45),
                         blurRadius: 14,
                       ),
                     ],
@@ -995,7 +995,7 @@ class _InstrumentalIndicatorView extends StatelessWidget {
                   'This track has no vocal lyrics. Enjoy the uncompressed ${track.quality.specSummary} soundstage.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: TidalColors.textSecondary,
+                    color: ZaynifyColors.textSecondary,
                     fontSize: 12.5,
                     height: 1.4,
                   ),
@@ -1010,8 +1010,8 @@ class _InstrumentalIndicatorView extends StatelessWidget {
 }
 
 class _CreditsTabView extends StatelessWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
   const _CreditsTabView({
     required this.appState,
@@ -1028,7 +1028,7 @@ class _CreditsTabView extends StatelessWidget {
           child: Text(
             'Select a track to inspect studio credits & signal path.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: TidalColors.textSecondary, fontSize: 13.5),
+            style: TextStyle(color: ZaynifyColors.textSecondary, fontSize: 13.5),
           ),
         ),
       );
@@ -1043,13 +1043,13 @@ class _CreditsTabView extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: TidalColors.surfaceElevated,
+            color: ZaynifyColors.surfaceElevated,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: TidalColors.border),
+            border: Border.all(color: ZaynifyColors.border),
           ),
           child: Row(
             children: [
-              TidalArtwork(
+              ZaynifyArtwork(
                 imageUrl: track.coverUrl,
                 width: 58,
                 height: 58,
@@ -1066,7 +1066,7 @@ class _CreditsTabView extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: TidalColors.textPrimary,
+                        color: ZaynifyColors.textPrimary,
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
                       ),
@@ -1081,7 +1081,7 @@ class _CreditsTabView extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.cyan,
+                            color: ZaynifyColors.cyan,
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
                           ),
@@ -1099,7 +1099,7 @@ class _CreditsTabView extends StatelessWidget {
                             const Icon(
                               Icons.album_rounded,
                               size: 13,
-                              color: TidalColors.textTertiary,
+                              color: ZaynifyColors.textTertiary,
                             ),
                             const SizedBox(width: 4),
                             Flexible(
@@ -1108,10 +1108,10 @@ class _CreditsTabView extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  color: TidalColors.textSecondary,
+                                  color: ZaynifyColors.textSecondary,
                                   fontSize: 12,
                                   decoration: TextDecoration.underline,
-                                  decorationColor: TidalColors.textTertiary,
+                                  decorationColor: ZaynifyColors.textTertiary,
                                 ),
                               ),
                             ),
@@ -1131,7 +1131,7 @@ class _CreditsTabView extends StatelessWidget {
         const Text(
           'STUDIO PRODUCTION CREDITS',
           style: TextStyle(
-            color: TidalColors.textTertiary,
+            color: ZaynifyColors.textTertiary,
             fontSize: 11,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
@@ -1140,9 +1140,9 @@ class _CreditsTabView extends StatelessWidget {
         const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
-            color: TidalColors.surfaceElevated,
+            color: ZaynifyColors.surfaceElevated,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: TidalColors.border),
+            border: Border.all(color: ZaynifyColors.border),
           ),
           child: Column(
             children: [
@@ -1168,7 +1168,7 @@ class _CreditsTabView extends StatelessWidget {
         const Text(
           'RELEASE & MUSICAL METADATA',
           style: TextStyle(
-            color: TidalColors.textTertiary,
+            color: ZaynifyColors.textTertiary,
             fontSize: 11,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
@@ -1178,9 +1178,9 @@ class _CreditsTabView extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: TidalColors.surfaceElevated,
+            color: ZaynifyColors.surfaceElevated,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: TidalColors.border),
+            border: Border.all(color: ZaynifyColors.border),
           ),
           child: Column(
             children: [
@@ -1200,7 +1200,7 @@ class _CreditsTabView extends StatelessWidget {
               const SizedBox(height: 10),
               _MetadataKvRow(
                 label: 'Duration',
-                value: TidalFormatters.duration(track.duration),
+                value: ZaynifyFormatters.duration(track.duration),
               ),
               const SizedBox(height: 10),
               Row(
@@ -1229,7 +1229,7 @@ class _CreditsTabView extends StatelessWidget {
         const Text(
           'AUDIOPHILE SIGNAL PATH',
           style: TextStyle(
-            color: TidalColors.textTertiary,
+            color: ZaynifyColors.textTertiary,
             fontSize: 11,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
@@ -1244,7 +1244,7 @@ class _CreditsTabView extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [
                 track.quality.accentColor.withValues(alpha: 0.14),
-                TidalColors.surfaceElevated,
+                ZaynifyColors.surfaceElevated,
               ],
             ),
             borderRadius: BorderRadius.circular(12),
@@ -1261,7 +1261,7 @@ class _CreditsTabView extends StatelessWidget {
                 runSpacing: 6,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  TidalQualityBadge(tier: track.quality),
+                  ZaynifyQualityBadge(tier: track.quality),
                   Text(
                     track.quality.bitrateDetail,
                     style: TextStyle(
@@ -1276,7 +1276,7 @@ class _CreditsTabView extends StatelessWidget {
               Text(
                 track.signalPathSpec,
                 style: const TextStyle(
-                  color: TidalColors.textPrimary,
+                  color: ZaynifyColors.textPrimary,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1295,7 +1295,7 @@ class _CreditsTabView extends StatelessWidget {
                     child: Text(
                       'Output: ${player.activeOutputDevice}',
                       style: const TextStyle(
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                         fontSize: 11.5,
                         height: 1.35,
                       ),
@@ -1330,7 +1330,7 @@ class _CreditItemRow extends StatelessWidget {
         border: isLast
             ? null
             : const Border(
-                bottom: BorderSide(color: TidalColors.borderSubtle),
+                bottom: BorderSide(color: ZaynifyColors.borderSubtle),
               ),
       ),
       child: Row(
@@ -1341,7 +1341,7 @@ class _CreditItemRow extends StatelessWidget {
             child: Text(
               role,
               style: const TextStyle(
-                color: TidalColors.textSecondary,
+                color: ZaynifyColors.textSecondary,
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
               ),
@@ -1354,7 +1354,7 @@ class _CreditItemRow extends StatelessWidget {
               contributor,
               textAlign: TextAlign.right,
               style: const TextStyle(
-                color: TidalColors.textPrimary,
+                color: ZaynifyColors.textPrimary,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
               ),
@@ -1387,7 +1387,7 @@ class _MetadataKvRow extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.right,
       style: TextStyle(
-        color: isLink ? TidalColors.cyan : TidalColors.textPrimary,
+        color: isLink ? ZaynifyColors.cyan : ZaynifyColors.textPrimary,
         fontSize: 12.5,
         fontWeight: FontWeight.w600,
       ),
@@ -1398,7 +1398,7 @@ class _MetadataKvRow extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            color: TidalColors.textSecondary,
+            color: ZaynifyColors.textSecondary,
             fontSize: 12,
           ),
         ),
@@ -1430,9 +1430,9 @@ class _MetricStatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
       decoration: BoxDecoration(
-        color: TidalColors.background,
+        color: ZaynifyColors.background,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: TidalColors.borderSubtle),
+        border: Border.all(color: ZaynifyColors.borderSubtle),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1442,7 +1442,7 @@ class _MetricStatChip extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TidalColors.textTertiary,
+              color: ZaynifyColors.textTertiary,
               fontSize: 9.5,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.9,
@@ -1454,7 +1454,7 @@ class _MetricStatChip extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 13.5,
               fontWeight: FontWeight.w800,
             ),

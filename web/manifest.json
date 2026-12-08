@@ -1,11 +1,11 @@
 {
-    "name": "TIDAL",
-    "short_name": "TIDAL",
+    "name": "Zaynify",
+    "short_name": "Zaynify",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#000000",
     "theme_color": "#000000",
-    "description": "TIDAL — HiRes FLAC Music & HD Video Streaming across Mobile, Desktop, and Web.",
+    "description": "Zaynify — HiRes FLAC Music & HD Video Streaming across Mobile, Desktop, and Web.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

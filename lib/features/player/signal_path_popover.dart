@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/theme/zaynify_colors.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/state/zaynify_app_state.dart';
 import 'player_controller.dart';
 
-/// Opens TIDAL's signature **Audio Signal Path & Quality** modal sheet/dialog.
-Future<void> showTidalSignalPathModal(
+/// Opens Zaynify's signature **Audio Signal Path & Quality** modal sheet/dialog.
+Future<void> showZaynifySignalPathModal(
   BuildContext context, {
-  required TidalPlayerController player,
-  required TidalAppState appState,
+  required ZaynifyPlayerController player,
+  required ZaynifyAppState appState,
 }) {
-  final isCompact = TidalBreakpoints.isCompact(context);
+  final isCompact = ZaynifyBreakpoints.isCompact(context);
   if (isCompact) {
     return showModalBottomSheet<void>(
       context: context,
@@ -50,8 +50,8 @@ Future<void> showTidalSignalPathModal(
 }
 
 class _SignalPathModalSurface extends StatelessWidget {
-  final TidalPlayerController player;
-  final TidalAppState appState;
+  final ZaynifyPlayerController player;
+  final ZaynifyAppState appState;
   final bool isBottomSheet;
 
   const _SignalPathModalSurface({
@@ -95,7 +95,7 @@ class _SignalPathModalSurface extends StatelessWidget {
 
         return Container(
           decoration: BoxDecoration(
-            color: TidalColors.surface,
+            color: ZaynifyColors.surface,
             borderRadius: isBottomSheet
                 ? const BorderRadius.vertical(top: Radius.circular(22))
                 : BorderRadius.circular(18),
@@ -126,7 +126,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                     width: 38,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: TidalColors.border,
+                      color: ZaynifyColors.border,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -165,7 +165,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    color: TidalColors.textPrimary,
+                                    color: ZaynifyColors.textPrimary,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 1.2,
@@ -173,7 +173,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              TidalQualityBadge(tier: effectiveTier),
+                              ZaynifyQualityBadge(tier: effectiveTier),
                             ],
                           ),
                           const SizedBox(height: 3),
@@ -195,14 +195,14 @@ class _SignalPathModalSurface extends StatelessWidget {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(
                         Icons.close_rounded,
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                         size: 20,
                       ),
                     ),
                   ],
                 ),
               ),
-              const Divider(height: 1, color: TidalColors.border),
+              const Divider(height: 1, color: ZaynifyColors.border),
               // Scrollable body
               Flexible(
                 child: SingleChildScrollView(
@@ -214,9 +214,9 @@ class _SignalPathModalSurface extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: TidalColors.background,
+                          color: ZaynifyColors.background,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: TidalColors.border),
+                          border: Border.all(color: ZaynifyColors.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,7 +235,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                             _GlowingSignalConnector(accentColor: accent),
                             _SignalChainNode(
                               icon: Icons.memory_rounded,
-                              title: 'TIDAL ENGINE: Bit-Perfect Stream',
+                              title: 'Zaynify ENGINE: Bit-Perfect Stream',
                               subtitle: streamSpec,
                               badgeText: effectiveTier == AudioQualityTier.low
                                   ? 'LOSSY'
@@ -250,7 +250,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                   ? 'Muted • Exclusive Audio Route Ready'
                                   : 'Active Hardware Route • Volume ${(player.volume * 100).round()}%',
                               badgeText: 'ACTIVE',
-                              accentColor: TidalColors.cyan,
+                              accentColor: ZaynifyColors.cyan,
                             ),
                           ],
                         ),
@@ -261,7 +261,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                       const Text(
                         'STREAMING QUALITY TIER',
                         style: TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.1,
@@ -290,18 +290,18 @@ class _SignalPathModalSurface extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: isSelected
                                       ? tier.surfaceColor
-                                      : TidalColors.surfaceElevated,
+                                      : ZaynifyColors.surfaceElevated,
                                   borderRadius: BorderRadius.circular(11),
                                   border: Border.all(
                                     color: isSelected
                                         ? tierAccent.withValues(alpha: 0.65)
-                                        : TidalColors.border,
+                                        : ZaynifyColors.border,
                                     width: isSelected ? 1.2 : 1.0,
                                   ),
                                 ),
                                 child: Row(
                                   children: [
-                                    TidalQualityBadge(tier: tier),
+                                    ZaynifyQualityBadge(tier: tier),
                                     const SizedBox(width: 12),
                                     Expanded(
                                       child: Column(
@@ -311,7 +311,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                           Text(
                                             tier.specSummary,
                                             style: const TextStyle(
-                                              color: TidalColors.textPrimary,
+                                              color: ZaynifyColors.textPrimary,
                                               fontSize: 13,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -320,7 +320,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                           Text(
                                             tier.bitrateDetail,
                                             style: const TextStyle(
-                                              color: TidalColors.textSecondary,
+                                              color: ZaynifyColors.textSecondary,
                                               fontSize: 11.5,
                                             ),
                                           ),
@@ -334,7 +334,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                       size: 19,
                                       color: isSelected
                                           ? tierAccent
-                                          : TidalColors.textTertiary,
+                                          : ZaynifyColors.textTertiary,
                                     ),
                                   ],
                                 ),
@@ -349,7 +349,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                       const Text(
                         'AUDIO OUTPUT DEVICE',
                         style: TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.1,
@@ -373,14 +373,14 @@ class _SignalPathModalSurface extends StatelessWidget {
                                 ),
                                 decoration: BoxDecoration(
                                   color: isActive
-                                      ? TidalColors.cyanSurface
-                                      : TidalColors.surfaceElevated,
+                                      ? ZaynifyColors.cyanSurface
+                                      : ZaynifyColors.surfaceElevated,
                                   borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
                                     color: isActive
-                                        ? TidalColors.cyan
+                                        ? ZaynifyColors.cyan
                                             .withValues(alpha: 0.55)
-                                        : TidalColors.border,
+                                        : ZaynifyColors.border,
                                   ),
                                 ),
                                 child: Row(
@@ -389,8 +389,8 @@ class _SignalPathModalSurface extends StatelessWidget {
                                       _iconForDevice(device),
                                       size: 18,
                                       color: isActive
-                                          ? TidalColors.cyan
-                                          : TidalColors.textSecondary,
+                                          ? ZaynifyColors.cyan
+                                          : ZaynifyColors.textSecondary,
                                     ),
                                     const SizedBox(width: 11),
                                     Expanded(
@@ -400,8 +400,8 @@ class _SignalPathModalSurface extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           color: isActive
-                                              ? TidalColors.textPrimary
-                                              : TidalColors.textSecondary,
+                                              ? ZaynifyColors.textPrimary
+                                              : ZaynifyColors.textSecondary,
                                           fontSize: 12.5,
                                           fontWeight: isActive
                                               ? FontWeight.w700
@@ -413,7 +413,7 @@ class _SignalPathModalSurface extends StatelessWidget {
                                       const Icon(
                                         Icons.check_circle_rounded,
                                         size: 17,
-                                        color: TidalColors.cyan,
+                                        color: ZaynifyColors.cyan,
                                       ),
                                   ],
                                 ),
@@ -497,7 +497,7 @@ class _SignalChainNode extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: TidalColors.textPrimary,
+                  color: ZaynifyColors.textPrimary,
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                 ),
@@ -508,7 +508,7 @@ class _SignalChainNode extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: TidalColors.textSecondary,
+                  color: ZaynifyColors.textSecondary,
                   fontSize: 11.5,
                 ),
               ),
@@ -562,7 +562,7 @@ class _GlowingSignalConnector extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   accentColor,
-                  TidalColors.cyan,
+                  ZaynifyColors.cyan,
                 ],
               ),
               boxShadow: [
@@ -593,7 +593,7 @@ class _GlowingSignalConnector extends StatelessWidget {
           Text(
             'Bit-exact digital link',
             style: TextStyle(
-              color: TidalColors.textTertiary.withValues(alpha: 0.9),
+              color: ZaynifyColors.textTertiary.withValues(alpha: 0.9),
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
             ),

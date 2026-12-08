@@ -2,9 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/theme/zaynify_colors.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../album_playlist/album_playlist_screen.dart';
 import '../artist/artist_screen.dart';
 import '../auth/auth_onboarding_screen.dart';
@@ -20,26 +20,26 @@ import '../settings/settings_screen.dart';
 import '../side_panels/side_panel_drawer.dart';
 import '../videos/videos_screen.dart';
 
-/// Adaptive TIDAL shell: bottom-nav (compact), rail (medium), sidebar (expanded).
-class TidalAppShell extends StatefulWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+/// Adaptive Zaynify shell: bottom-nav (compact), rail (medium), sidebar (expanded).
+class ZaynifyAppShell extends StatefulWidget {
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalAppShell({
+  const ZaynifyAppShell({
     super.key,
     required this.appState,
     required this.player,
   });
 
   @override
-  State<TidalAppShell> createState() => _TidalAppShellState();
+  State<ZaynifyAppShell> createState() => _ZaynifyAppShellState();
 }
 
-class _TidalAppShellState extends State<TidalAppShell> {
-  final FocusNode _focus = FocusNode(debugLabel: 'tidal-shell');
+class _ZaynifyAppShellState extends State<ZaynifyAppShell> {
+  final FocusNode _focus = FocusNode(debugLabel: 'zaynify-shell');
 
-  TidalAppState get app => widget.appState;
-  TidalPlayerController get player => widget.player;
+  ZaynifyAppState get app => widget.appState;
+  ZaynifyPlayerController get player => widget.player;
 
   @override
   void dispose() {
@@ -68,9 +68,9 @@ class _TidalAppShellState extends State<TidalAppShell> {
     } else if (k == LogicalKeyboardKey.keyM) {
       player.toggleMute();
     } else if (k == LogicalKeyboardKey.keyL) {
-      app.toggleSidePanel(TidalSidePanelTab.lyrics);
+      app.toggleSidePanel(ZaynifySidePanelTab.lyrics);
     } else if (k == LogicalKeyboardKey.keyQ) {
-      app.toggleSidePanel(TidalSidePanelTab.queue);
+      app.toggleSidePanel(ZaynifySidePanelTab.queue);
     } else if (k == LogicalKeyboardKey.keyK &&
         (HardwareKeyboard.instance.isControlPressed ||
             HardwareKeyboard.instance.isMetaPressed)) {
@@ -81,43 +81,43 @@ class _TidalAppShellState extends State<TidalAppShell> {
     return KeyEventResult.handled;
   }
 
-  Widget _page(TidalRoute r) {
+  Widget _page(ZaynifyRoute r) {
     final id = r.entityId ?? '';
     return KeyedSubtree(
       key: ValueKey('${r.section.name}:$id:${r.collectionTabIndex}'),
       child: switch (r.section) {
-        TidalSection.home => TidalHomeScreen(appState: app, player: player),
-        TidalSection.explore => TidalExploreScreen(
+        ZaynifySection.home => ZaynifyHomeScreen(appState: app, player: player),
+        ZaynifySection.explore => ZaynifyExploreScreen(
           appState: app,
           player: player,
         ),
-        TidalSection.genreDetail => TidalGenreDetailScreen(
+        ZaynifySection.genreDetail => ZaynifyGenreDetailScreen(
           genreId: id,
           appState: app,
           player: player,
         ),
-        TidalSection.videos => TidalVideosScreen(appState: app, player: player),
-        TidalSection.collection => TidalCollectionScreen(
+        ZaynifySection.videos => ZaynifyVideosScreen(appState: app, player: player),
+        ZaynifySection.collection => ZaynifyCollectionScreen(
           appState: app,
           player: player,
           initialTabIndex: r.collectionTabIndex,
         ),
-        TidalSection.artistDetail => TidalArtistScreen(
+        ZaynifySection.artistDetail => ZaynifyArtistScreen(
           artistId: id,
           appState: app,
           player: player,
         ),
-        TidalSection.albumDetail => TidalAlbumScreen(
+        ZaynifySection.albumDetail => ZaynifyAlbumScreen(
           albumId: id,
           appState: app,
           player: player,
         ),
-        TidalSection.playlistDetail => TidalPlaylistScreen(
+        ZaynifySection.playlistDetail => ZaynifyPlaylistScreen(
           playlistId: id,
           appState: app,
           player: player,
         ),
-        TidalSection.settings => TidalSettingsScreen(
+        ZaynifySection.settings => ZaynifySettingsScreen(
           appState: app,
           player: player,
         ),
@@ -155,10 +155,10 @@ class _TidalAppShellState extends State<TidalAppShell> {
         listenable: Listenable.merge([app, player]),
         builder: (context, _) {
           final width = MediaQuery.sizeOf(context).width;
-          final size = TidalBreakpoints.ofWidth(width);
-          final compact = size == TidalScreenSize.compact;
-          final expanded = size == TidalScreenSize.expanded;
-          final dockPanel = TidalBreakpoints.canDockSidePanel(context);
+          final size = ZaynifyBreakpoints.ofWidth(width);
+          final compact = size == ZaynifyScreenSize.compact;
+          final expanded = size == ZaynifyScreenSize.expanded;
+          final dockPanel = ZaynifyBreakpoints.canDockSidePanel(context);
 
           final content = Column(
             children: [
@@ -175,22 +175,22 @@ class _TidalAppShellState extends State<TidalAppShell> {
           final body = Row(
             children: [
               if (expanded) _Sidebar(app: app),
-              if (size == TidalScreenSize.medium)
+              if (size == ZaynifyScreenSize.medium)
                 NavigationRail(
-                  backgroundColor: TidalColors.pureBlack,
+                  backgroundColor: ZaynifyColors.pureBlack,
                   selectedIndex: app.primaryTabIndex,
                   onDestinationSelected: _selectTab,
                   labelType: NavigationRailLabelType.all,
-                  indicatorColor: TidalColors.cyanSurface,
+                  indicatorColor: ZaynifyColors.cyanSurface,
                   selectedIconTheme: const IconThemeData(
-                    color: TidalColors.cyan,
+                    color: ZaynifyColors.cyan,
                   ),
                   unselectedIconTheme: const IconThemeData(
-                    color: TidalColors.textSecondary,
+                    color: ZaynifyColors.textSecondary,
                   ),
                   leading: const Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
-                    child: TidalLogoMark(size: 18, showWordmark: false),
+                    child: ZaynifyLogoMark(size: 18, showWordmark: false),
                   ),
                   destinations: [
                     for (final t in _tabs)
@@ -204,18 +204,18 @@ class _TidalAppShellState extends State<TidalAppShell> {
               if (dockPanel && app.isSidePanelOpen)
                 SizedBox(
                   width: 360,
-                  child: TidalSidePanel(appState: app, player: player),
+                  child: ZaynifySidePanel(appState: app, player: player),
                 ),
             ],
           );
 
           return Scaffold(
-            backgroundColor: TidalColors.pureBlack,
+            backgroundColor: ZaynifyColors.pureBlack,
             endDrawer: !dockPanel
                 ? Drawer(
                     width: width < 420 ? width : 380,
-                    backgroundColor: TidalColors.surface,
-                    child: TidalSidePanel(
+                    backgroundColor: ZaynifyColors.surface,
+                    child: ZaynifySidePanel(
                       appState: app,
                       player: player,
                       onClose: () => Navigator.of(context).maybePop(),
@@ -230,17 +230,17 @@ class _TidalAppShellState extends State<TidalAppShell> {
                     if (compact)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
-                        child: TidalMobileMiniPlayer(
+                        child: ZaynifyMobileMiniPlayer(
                           player: player,
                           appState: app,
                         ),
                       )
                     else
-                      TidalDesktopPlayerBar(player: player, appState: app),
+                      ZaynifyDesktopPlayerBar(player: player, appState: app),
                     if (compact)
                       NavigationBar(
-                        backgroundColor: TidalColors.pureBlack,
-                        indicatorColor: TidalColors.cyanSurface,
+                        backgroundColor: ZaynifyColors.pureBlack,
+                        indicatorColor: ZaynifyColors.cyanSurface,
                         selectedIndex: app.primaryTabIndex,
                         onDestinationSelected: _selectTab,
                         destinations: [
@@ -248,9 +248,9 @@ class _TidalAppShellState extends State<TidalAppShell> {
                             NavigationDestination(
                               icon: Icon(
                                 t.$1,
-                                color: TidalColors.textSecondary,
+                                color: ZaynifyColors.textSecondary,
                               ),
-                              selectedIcon: Icon(t.$1, color: TidalColors.cyan),
+                              selectedIcon: Icon(t.$1, color: ZaynifyColors.cyan),
                               label: t.$2,
                             ),
                         ],
@@ -260,23 +260,23 @@ class _TidalAppShellState extends State<TidalAppShell> {
                 Positioned(
                   right: 16,
                   bottom: compact ? 150 : 104,
-                  child: TidalMiniVideoPipOverlay(
+                  child: ZaynifyMiniVideoPipOverlay(
                     player: player,
                     appState: app,
                   ),
                 ),
                 if (player.isFullscreenOpen)
                   Positioned.fill(
-                    child: TidalFullscreenNowPlaying(
+                    child: ZaynifyFullscreenNowPlaying(
                       player: player,
                       appState: app,
                     ),
                   ),
                 if (app.showAuthScreen)
-                  Positioned.fill(child: TidalAuthOverlay(appState: app)),
+                  Positioned.fill(child: ZaynifyAuthOverlay(appState: app)),
                 if (app.showArtistOnboarding)
                   Positioned.fill(
-                    child: TidalArtistOnboardingOverlay(appState: app),
+                    child: ZaynifyArtistOnboardingOverlay(appState: app),
                   ),
               ],
             ),
@@ -288,7 +288,7 @@ class _TidalAppShellState extends State<TidalAppShell> {
 }
 
 class _Sidebar extends StatelessWidget {
-  final TidalAppState app;
+  final ZaynifyAppState app;
   const _Sidebar({required this.app});
 
   @override
@@ -298,14 +298,14 @@ class _Sidebar extends StatelessWidget {
           dense: true,
           leading: Icon(
             icon,
-            color: active ? TidalColors.cyan : TidalColors.textSecondary,
+            color: active ? ZaynifyColors.cyan : ZaynifyColors.textSecondary,
           ),
           title: Text(
             label,
             style: TextStyle(
               color: active
-                  ? TidalColors.textPrimary
-                  : TidalColors.textSecondary,
+                  ? ZaynifyColors.textPrimary
+                  : ZaynifyColors.textSecondary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -313,7 +313,7 @@ class _Sidebar extends StatelessWidget {
         );
     final tab = app.primaryTabIndex;
     return Material(
-      color: TidalColors.pureBlack,
+      color: ZaynifyColors.pureBlack,
       child: SizedBox(
         width: 240,
         child: ListView(
@@ -321,7 +321,7 @@ class _Sidebar extends StatelessWidget {
           children: [
             const Padding(
               padding: EdgeInsets.fromLTRB(12, 0, 12, 20),
-              child: TidalLogoMark(size: 22),
+              child: ZaynifyLogoMark(size: 22),
             ),
             item(Icons.home_rounded, 'Home', tab == 0, app.openHome),
             item(Icons.explore_rounded, 'Explore', tab == 1, app.openExplore),
@@ -335,7 +335,7 @@ class _Sidebar extends StatelessWidget {
             item(
               Icons.settings_rounded,
               'Settings',
-              app.currentRoute.section == TidalSection.settings,
+              app.currentRoute.section == ZaynifySection.settings,
               app.openSettings,
             ),
             const Padding(
@@ -343,7 +343,7 @@ class _Sidebar extends StatelessWidget {
               child: Text(
                 'PLAYLISTS',
                 style: TextStyle(
-                  color: TidalColors.textTertiary,
+                  color: ZaynifyColors.textTertiary,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1,
@@ -357,7 +357,7 @@ class _Sidebar extends StatelessWidget {
                   p.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: TidalColors.textSecondary),
+                  style: const TextStyle(color: ZaynifyColors.textSecondary),
                 ),
                 onTap: () => app.openPlaylist(p.id),
               ),
@@ -369,7 +369,7 @@ class _Sidebar extends StatelessWidget {
 }
 
 class _TopBar extends StatelessWidget {
-  final TidalAppState app;
+  final ZaynifyAppState app;
   const _TopBar({required this.app});
 
   @override
@@ -399,7 +399,7 @@ class _TopBar extends StatelessWidget {
                     height: 38,
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
-                      color: TidalColors.surfaceElevated,
+                      color: ZaynifyColors.surfaceElevated,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: const Row(
@@ -407,7 +407,7 @@ class _TopBar extends StatelessWidget {
                         Icon(
                           Icons.search_rounded,
                           size: 18,
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                         ),
                         SizedBox(width: 8),
                         Expanded(
@@ -416,7 +416,7 @@ class _TopBar extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: TidalColors.textSecondary,
+                              color: ZaynifyColors.textSecondary,
                               fontSize: 13,
                             ),
                           ),

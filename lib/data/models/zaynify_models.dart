@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import '../../core/widgets/tidal_badges.dart';
+import '../../core/widgets/zaynify_badges.dart';
 
-export '../../core/widgets/tidal_badges.dart' show AudioQualityTier;
+export '../../core/widgets/zaynify_badges.dart' show AudioQualityTier;
 
 class LyricLine {
   final Duration timestamp;
@@ -34,7 +34,7 @@ class TrackCredit {
       );
 }
 
-class TidalArtist {
+class ZaynifyArtist {
   final String id;
   final String name;
   final String bio;
@@ -45,7 +45,7 @@ class TidalArtist {
   final bool verified;
   final int accentColorValue;
 
-  const TidalArtist({
+  const ZaynifyArtist({
     required this.id,
     required this.name,
     required this.bio,
@@ -72,7 +72,7 @@ class TidalArtist {
       };
 }
 
-class TidalAlbum {
+class ZaynifyAlbum {
   final String id;
   final String title;
   final String artistId;
@@ -86,7 +86,7 @@ class TidalAlbum {
   final String editorialNote;
   final bool explicit;
 
-  const TidalAlbum({
+  const ZaynifyAlbum({
     required this.id,
     required this.title,
     required this.artistId,
@@ -119,7 +119,7 @@ class TidalAlbum {
       };
 }
 
-class TidalTrack {
+class ZaynifyTrack {
   final String id;
   final String title;
   final String artistId;
@@ -143,7 +143,7 @@ class TidalTrack {
   final int accentColorValue;
   final int playCount;
 
-  const TidalTrack({
+  const ZaynifyTrack({
     required this.id,
     required this.title,
     required this.artistId,
@@ -201,7 +201,7 @@ class TidalTrack {
       };
 }
 
-class TidalVideo {
+class ZaynifyVideo {
   final String id;
   final String title;
   final String artistId;
@@ -213,12 +213,12 @@ class TidalVideo {
   final Duration duration;
   final int releaseYear;
   final String resolutionLabel;
-  final String category; // Music Video, Live Session, TIDAL Original, 360 Spatial
+  final String category; // Music Video, Live Session, Zaynify Original, 360 Spatial
   final int accentColorValue;
   final int viewsCount;
   final String description;
 
-  const TidalVideo({
+  const ZaynifyVideo({
     required this.id,
     required this.title,
     required this.artistId,
@@ -257,7 +257,7 @@ class TidalVideo {
       };
 }
 
-class TidalPlaylist {
+class ZaynifyPlaylist {
   final String id;
   final String title;
   final String subtitle;
@@ -273,13 +273,13 @@ class TidalPlaylist {
   final int accentColorValue;
   final DateTime updatedAt;
 
-  const TidalPlaylist({
+  const ZaynifyPlaylist({
     required this.id,
     required this.title,
     this.subtitle = '',
     required this.description,
-    this.creatorName = 'TIDAL',
-    this.ownerId = 'tidal_editorial',
+    this.creatorName = 'ZAYNIFY',
+    this.ownerId = 'zaynify_editorial',
     required this.coverUrl,
     required this.trackIds,
     this.isEditorial = true,
@@ -292,7 +292,7 @@ class TidalPlaylist {
 
   Color get accentColor => Color(accentColorValue);
 
-  TidalPlaylist copyWith({
+  ZaynifyPlaylist copyWith({
     String? title,
     String? subtitle,
     String? description,
@@ -302,7 +302,7 @@ class TidalPlaylist {
     int? accentColorValue,
     DateTime? updatedAt,
   }) {
-    return TidalPlaylist(
+    return ZaynifyPlaylist(
       id: id,
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
@@ -336,7 +336,7 @@ class TidalPlaylist {
         'updatedAt': updatedAt.toIso8601String(),
       };
 
-  factory TidalPlaylist.fromJson(Map<String, dynamic> json) => TidalPlaylist(
+  factory ZaynifyPlaylist.fromJson(Map<String, dynamic> json) => ZaynifyPlaylist(
         id: (json['id'] as String?) ?? '',
         title: (json['title'] as String?) ?? 'Untitled Playlist',
         subtitle: (json['subtitle'] as String?) ?? '',
@@ -353,7 +353,7 @@ class TidalPlaylist {
       );
 }
 
-class TidalGenreCategory {
+class ZaynifyGenreCategory {
   final String id;
   final String title;
   final String subtitle;
@@ -361,7 +361,7 @@ class TidalGenreCategory {
   final String coverUrl;
   final IconData icon;
 
-  const TidalGenreCategory({
+  const ZaynifyGenreCategory({
     required this.id,
     required this.title,
     required this.subtitle,
@@ -373,7 +373,7 @@ class TidalGenreCategory {
   Color get accentColor => Color(accentColorValue);
 }
 
-class TidalUserProfile {
+class ZaynifyUserProfile {
   final String uid;
   final String displayName;
   final String email;
@@ -387,7 +387,7 @@ class TidalUserProfile {
   final List<String> likedArtistIds;
   final bool onboarded;
 
-  const TidalUserProfile({
+  const ZaynifyUserProfile({
     required this.uid,
     required this.displayName,
     required this.email,
@@ -402,7 +402,7 @@ class TidalUserProfile {
     this.onboarded = false,
   });
 
-  TidalUserProfile copyWith({
+  ZaynifyUserProfile copyWith({
     String? uid,
     String? displayName,
     String? email,
@@ -416,7 +416,7 @@ class TidalUserProfile {
     List<String>? likedArtistIds,
     bool? onboarded,
   }) {
-    return TidalUserProfile(
+    return ZaynifyUserProfile(
       uid: uid ?? this.uid,
       displayName: displayName ?? this.displayName,
       email: email ?? this.email,

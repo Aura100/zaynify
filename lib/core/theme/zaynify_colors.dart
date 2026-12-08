@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Authentic TIDAL 1:1 color palette and brand design tokens.
-abstract final class TidalColors {
+/// Authentic Zaynify 1:1 color palette and brand design tokens.
+abstract final class ZaynifyColors {
   // Core Canvas & Surfaces
   static const Color pureBlack = Color(0xFF000000);
   static const Color background = Color(0xFF08080A);
@@ -16,7 +16,7 @@ abstract final class TidalColors {
   static const Color border = Color(0xFF26262C);
   static const Color borderSubtle = Color(0xFF1C1C21);
 
-  // TIDAL Signature Accents
+  // Zaynify Signature Accents
   /// Cyan accent used for HIGH lossless FLAC, links, and active controls.
   static const Color cyan = Color(0xFF00FFFF);
   static const Color cyanMuted = Color(0xFF2CE5D8);

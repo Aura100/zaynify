@@ -1,30 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 import '../widgets/media_cards.dart';
 import '../widgets/track_row.dart';
 
-/// Full-bleed widescreen TIDAL Artist Profile screen with Verified Artist hero,
+/// Full-bleed widescreen Zaynify Artist Profile screen with Verified Artist hero,
 /// Follow & Artist Radio controls, Top Tracks, Releases, Music Videos, Bio,
 /// and Fans Also Like shelf.
-class TidalArtistScreen extends StatelessWidget {
+class ZaynifyArtistScreen extends StatelessWidget {
   final String artistId;
-  final TidalAppState appState;
-  final TidalPlayerController player;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalArtistScreen({
+  const ZaynifyArtistScreen({
     super.key,
     required this.artistId,
     required this.appState,
     required this.player,
   });
 
-  List<TidalTrack> _buildArtistTopTracks(TidalArtist artist) {
+  List<ZaynifyTrack> _buildArtistTopTracks(ZaynifyArtist artist) {
     final primary = appState.tracksForArtist(artist.id);
     final featured = appState.tracks.where(
       (t) =>
@@ -33,12 +33,12 @@ class TidalArtistScreen extends StatelessWidget {
             (f) => f.toLowerCase() == artist.name.toLowerCase(),
           ),
     );
-    final combined = <TidalTrack>[...primary, ...featured]
+    final combined = <ZaynifyTrack>[...primary, ...featured]
       ..sort((a, b) => b.playCount.compareTo(a.playCount));
     return combined;
   }
 
-  List<TidalTrack> _buildArtistRadioQueue(TidalArtist artist) {
+  List<ZaynifyTrack> _buildArtistRadioQueue(ZaynifyArtist artist) {
     final own = appState.tracksForArtist(artist.id);
     final others = appState.tracks
         .where((t) => t.artistId != artist.id)
@@ -47,7 +47,7 @@ class TidalArtistScreen extends StatelessWidget {
     return [...own, ...others.take(6)];
   }
 
-  void _playAlbum(TidalAlbum album) {
+  void _playAlbum(ZaynifyAlbum album) {
     final list = appState.tracksForAlbum(album.id);
     if (list.isEmpty) return;
     appState.recordRecentTrack(list.first.id);
@@ -71,7 +71,7 @@ class TidalArtistScreen extends StatelessWidget {
         return LayoutBuilder(
           builder: (context, constraints) {
             final maxW = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(maxW);
+            final hPad = ZaynifyBreakpoints.horizontalPadding(maxW);
             final innerW = (maxW - hPad * 2).clamp(240.0, 2560.0);
             final isCompact = innerW < 560;
 
@@ -84,7 +84,7 @@ class TidalArtistScreen extends StatelessWidget {
                   Stack(
                     children: [
                       Positioned.fill(
-                        child: TidalArtwork(
+                        child: ZaynifyArtwork(
                           imageUrl: artist.heroImageUrl,
                           borderRadius: 0,
                           accentColor: artist.accentColor,
@@ -101,8 +101,8 @@ class TidalArtistScreen extends StatelessWidget {
                               colors: [
                                 Colors.black.withValues(alpha: 0.38),
                                 Colors.black.withValues(alpha: 0.58),
-                                TidalColors.pureBlack.withValues(alpha: 0.94),
-                                TidalColors.pureBlack,
+                                ZaynifyColors.pureBlack.withValues(alpha: 0.94),
+                                ZaynifyColors.pureBlack,
                               ],
                             ),
                           ),
@@ -130,7 +130,7 @@ class TidalArtistScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(999),
                                   border: Border.all(
                                     color:
-                                        TidalColors.cyan.withValues(alpha: 0.5),
+                                        ZaynifyColors.cyan.withValues(alpha: 0.5),
                                   ),
                                 ),
                                 child: const Row(
@@ -139,13 +139,13 @@ class TidalArtistScreen extends StatelessWidget {
                                     Icon(
                                       Icons.verified_rounded,
                                       size: 14,
-                                      color: TidalColors.cyan,
+                                      color: ZaynifyColors.cyan,
                                     ),
                                     SizedBox(width: 6),
                                     Text(
                                       'VERIFIED ARTIST',
                                       style: TextStyle(
-                                        color: TidalColors.cyan,
+                                        color: ZaynifyColors.cyan,
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w800,
                                         letterSpacing: 1.0,
@@ -162,7 +162,7 @@ class TidalArtistScreen extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: TidalColors.textPrimary,
+                                color: ZaynifyColors.textPrimary,
                                 fontSize: isCompact ? 32 : 48,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: -1.1,
@@ -178,9 +178,9 @@ class TidalArtistScreen extends StatelessWidget {
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 Text(
-                                  '${TidalFormatters.compactNumber(artist.monthlyListeners)} monthly listeners',
+                                  '${ZaynifyFormatters.compactNumber(artist.monthlyListeners)} monthly listeners',
                                   style: const TextStyle(
-                                    color: TidalColors.textSecondary,
+                                    color: ZaynifyColors.textSecondary,
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -203,7 +203,7 @@ class TidalArtistScreen extends StatelessWidget {
                                     child: Text(
                                       g,
                                       style: const TextStyle(
-                                        color: TidalColors.textPrimary,
+                                        color: ZaynifyColors.textPrimary,
                                         fontSize: 11.5,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -232,8 +232,8 @@ class TidalArtistScreen extends StatelessWidget {
                                     );
                                   },
                                   style: FilledButton.styleFrom(
-                                    backgroundColor: TidalColors.textPrimary,
-                                    foregroundColor: TidalColors.pureBlack,
+                                    backgroundColor: ZaynifyColors.textPrimary,
+                                    foregroundColor: ZaynifyColors.pureBlack,
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 22,
                                       vertical: 12,
@@ -258,7 +258,7 @@ class TidalArtistScreen extends StatelessWidget {
                                   onPressed: () {
                                     if (topTracks.isEmpty) return;
                                     final shuffled =
-                                        List<TidalTrack>.from(topTracks)
+                                        List<ZaynifyTrack>.from(topTracks)
                                           ..shuffle();
                                     if (!player.shuffleEnabled) {
                                       player.toggleShuffle();
@@ -271,11 +271,11 @@ class TidalArtistScreen extends StatelessWidget {
                                     );
                                   },
                                   style: OutlinedButton.styleFrom(
-                                    foregroundColor: TidalColors.textPrimary,
+                                    foregroundColor: ZaynifyColors.textPrimary,
                                     backgroundColor:
                                         Colors.black.withValues(alpha: 0.35),
                                     side: const BorderSide(
-                                      color: TidalColors.border,
+                                      color: ZaynifyColors.border,
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 18,
@@ -302,16 +302,16 @@ class TidalArtistScreen extends StatelessWidget {
                                       appState.toggleArtistFavorite(artist.id),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: isFollowing
-                                        ? TidalColors.cyan
-                                        : TidalColors.textPrimary,
+                                        ? ZaynifyColors.cyan
+                                        : ZaynifyColors.textPrimary,
                                     backgroundColor: isFollowing
-                                        ? TidalColors.cyanSurface
+                                        ? ZaynifyColors.cyanSurface
                                         : Colors.black.withValues(alpha: 0.35),
                                     side: BorderSide(
                                       color: isFollowing
-                                          ? TidalColors.cyan
+                                          ? ZaynifyColors.cyan
                                               .withValues(alpha: 0.65)
-                                          : TidalColors.border,
+                                          : ZaynifyColors.border,
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 18,
@@ -357,11 +357,11 @@ class TidalArtistScreen extends StatelessWidget {
                                     );
                                   },
                                   style: OutlinedButton.styleFrom(
-                                    foregroundColor: TidalColors.textPrimary,
+                                    foregroundColor: ZaynifyColors.textPrimary,
                                     backgroundColor:
                                         Colors.black.withValues(alpha: 0.35),
                                     side: const BorderSide(
-                                      color: TidalColors.border,
+                                      color: ZaynifyColors.border,
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 18,
@@ -374,7 +374,7 @@ class TidalArtistScreen extends StatelessWidget {
                                   icon: const Icon(
                                     Icons.sensors_rounded,
                                     size: 18,
-                                    color: TidalColors.cyan,
+                                    color: ZaynifyColors.cyan,
                                   ),
                                   label: const Text(
                                     'Artist Radio',
@@ -401,7 +401,7 @@ class TidalArtistScreen extends StatelessWidget {
                         const Text(
                           'Top Tracks',
                           style: TextStyle(
-                            color: TidalColors.textPrimary,
+                            color: ZaynifyColors.textPrimary,
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.4,
@@ -414,14 +414,14 @@ class TidalArtistScreen extends StatelessWidget {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: TidalColors.surface,
+                            color: ZaynifyColors.surface,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: TidalColors.borderSubtle),
+                            border: Border.all(color: ZaynifyColors.borderSubtle),
                           ),
                           child: Column(
                             children: [
                               for (int i = 0; i < topTracks.length; i++)
-                                TidalTrackRow(
+                                ZaynifyTrackRow(
                                   track: topTracks[i],
                                   contextQueue: topTracks,
                                   appState: appState,
@@ -438,7 +438,7 @@ class TidalArtistScreen extends StatelessWidget {
                           const Text(
                             'Releases',
                             style: TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: 20,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.4,
@@ -452,7 +452,7 @@ class TidalArtistScreen extends StatelessWidget {
                               children: [
                                 for (int i = 0; i < releases.length; i++) ...[
                                   if (i > 0) const SizedBox(width: 16),
-                                  TidalAlbumCard(
+                                  ZaynifyAlbumCard(
                                     album: releases[i],
                                     width: innerW < 400 ? 156 : 184,
                                     onTap: () =>
@@ -471,7 +471,7 @@ class TidalArtistScreen extends StatelessWidget {
                           const Text(
                             'Music Videos',
                             style: TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: 20,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.4,
@@ -487,7 +487,7 @@ class TidalArtistScreen extends StatelessWidget {
                                     i < artistVideos.length;
                                     i++) ...[
                                   if (i > 0) const SizedBox(width: 16),
-                                  TidalVideoCard(
+                                  ZaynifyVideoCard(
                                     video: artistVideos[i],
                                     width: innerW < 400 ? 248 : 296,
                                     onTap: () => player.playVideo(
@@ -508,7 +508,7 @@ class TidalArtistScreen extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.textPrimary,
+                            color: ZaynifyColors.textPrimary,
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.4,
@@ -529,7 +529,7 @@ class TidalArtistScreen extends StatelessWidget {
                               end: Alignment.bottomRight,
                               colors: [
                                 artist.accentColor.withValues(alpha: 0.12),
-                                TidalColors.surface,
+                                ZaynifyColors.surface,
                               ],
                             ),
                           ),
@@ -538,7 +538,7 @@ class TidalArtistScreen extends StatelessWidget {
                             children: [
                               Row(
                                 children: [
-                                  TidalArtwork(
+                                  ZaynifyArtwork(
                                     imageUrl: artist.avatarUrl,
                                     width: 44,
                                     height: 44,
@@ -553,11 +553,11 @@ class TidalArtistScreen extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         const Text(
-                                          'TIDAL EDITORIAL BIOGRAPHY',
+                                          'Zaynify EDITORIAL BIOGRAPHY',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
-                                            color: TidalColors.cyan,
+                                            color: ZaynifyColors.cyan,
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w800,
                                             letterSpacing: 1.0,
@@ -565,11 +565,11 @@ class TidalArtistScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          '${TidalFormatters.compactNumber(artist.monthlyListeners)} Monthly Listeners',
+                                          '${ZaynifyFormatters.compactNumber(artist.monthlyListeners)} Monthly Listeners',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
-                                            color: TidalColors.textSecondary,
+                                            color: ZaynifyColors.textSecondary,
                                             fontSize: 12.5,
                                           ),
                                         ),
@@ -582,7 +582,7 @@ class TidalArtistScreen extends StatelessWidget {
                               Text(
                                 artist.bio,
                                 style: const TextStyle(
-                                  color: TidalColors.textPrimary,
+                                  color: ZaynifyColors.textPrimary,
                                   fontSize: 14,
                                   height: 1.55,
                                 ),
@@ -597,7 +597,7 @@ class TidalArtistScreen extends StatelessWidget {
                           const Text(
                             'Fans Also Like',
                             style: TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: 20,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.4,
@@ -613,7 +613,7 @@ class TidalArtistScreen extends StatelessWidget {
                                     i < fansAlsoLike.length;
                                     i++) ...[
                                   if (i > 0) const SizedBox(width: 18),
-                                  TidalArtistCircleCard(
+                                  ZaynifyArtistCircleCard(
                                     artist: fansAlsoLike[i],
                                     width: innerW < 400 ? 132 : 150,
                                     onTap: () => appState

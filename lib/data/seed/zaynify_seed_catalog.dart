@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/tidal_models.dart';
+import '../models/zaynify_models.dart';
 
-/// Complete pre-seeded TIDAL catalog featuring HiRes FLAC (`MAX`), Lossless
+/// Complete pre-seeded Zaynify catalog featuring HiRes FLAC (`MAX`), Lossless
 /// (`HIGH`), and Spatial (`DOLBY ATMOS`) tracks, bundled stereo audio assets,
 /// time-synced lyrics, full studio production credits, HD music videos, and
 /// personalized mixes.
-abstract final class TidalSeedCatalog {
-  static const List<TidalArtist> artists = [
-    TidalArtist(
+abstract final class ZaynifySeedCatalog {
+  static const List<ZaynifyArtist> artists = [
+    ZaynifyArtist(
       id: 'artist_kael',
       name: 'Kael Vance',
       heroImageUrl: 'assets/images/artists/kael_vance.png',
@@ -18,7 +18,7 @@ abstract final class TidalSeedCatalog {
       bio:
           'Berlin-based modular synthesizer architect and sound designer Kael Vance blends analog tape saturation with razor-sharp 24-bit/192 kHz digital clarity. His live monolith shows have headlined festivals from Reykjavik to Tokyo.',
     ),
-    TidalArtist(
+    ZaynifyArtist(
       id: 'artist_aria',
       name: 'Aria Solis',
       heroImageUrl: 'assets/images/artists/aria_solis.png',
@@ -29,7 +29,7 @@ abstract final class TidalSeedCatalog {
       bio:
           'Grammy-nominated vocalist and arranger Aria Solis crafts velvet-draped late-night R&B anchored by live upright bass, Rhodes electric piano, and intimate multi-tracked harmonies recorded direct to 2-inch analog tape.',
     ),
-    TidalArtist(
+    ZaynifyArtist(
       id: 'artist_nordic',
       name: 'Nordic Chamber Collective',
       heroImageUrl: 'assets/images/artists/nordic_ensemble.png',
@@ -40,7 +40,7 @@ abstract final class TidalSeedCatalog {
       bio:
           'Recorded inside Oslo’s glass-and-concrete acoustic halls using a 32-channel spatial microphone array, Nordic Chamber Collective bridges chamber strings with glacial sub-bass drones.',
     ),
-    TidalArtist(
+    ZaynifyArtist(
       id: 'artist_cipher',
       name: 'Metro Cipher',
       heroImageUrl: 'assets/images/artists/metro_cipher.png',
@@ -51,7 +51,7 @@ abstract final class TidalSeedCatalog {
       bio:
           'Producer-lyricist Metro Cipher pairs brutalist 808 architecture with jazz-inflected sample flips and incisive storytelling built for reference studio monitors.',
     ),
-    TidalArtist(
+    ZaynifyArtist(
       id: 'artist_helios',
       name: 'Helios Drift',
       heroImageUrl: 'assets/images/albums/solar_drift.png',
@@ -62,7 +62,7 @@ abstract final class TidalSeedCatalog {
       bio:
           'Melodic widescreen indie-electronic duo Helios Drift fuse shimmering twelve-string guitars with propulsive analog drum machines and widescreen cinema visuals.',
     ),
-    TidalArtist(
+    ZaynifyArtist(
       id: 'artist_mira',
       name: 'Mira Takahashi',
       heroImageUrl: 'assets/images/albums/neon_mirage.png',
@@ -75,8 +75,8 @@ abstract final class TidalSeedCatalog {
     ),
   ];
 
-  static const List<TidalAlbum> albums = [
-    TidalAlbum(
+  static const List<ZaynifyAlbum> albums = [
+    ZaynifyAlbum(
       id: 'album_obsidian',
       title: 'OBSIDIAN PRISM',
       artistId: 'artist_kael',
@@ -90,7 +90,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Mastered directly from 192 kHz modular stems, OBSIDIAN PRISM is an audiophile benchmark in sub-bass precision and crystalline stereo width.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_velvet',
       title: 'Velvet Hour (Master Edition)',
       artistId: 'artist_aria',
@@ -104,7 +104,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Warm tube microphones and lush live horn arrangements shine in 24-bit HiRes FLAC on Aria Solis’s definitive nocturnal soul statement.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_fjord',
       title: 'Aurora Over Svalbard',
       artistId: 'artist_nordic',
@@ -118,7 +118,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Captured live in spatial audio, every bow stroke and hall reflection breathes across a three-dimensional soundstage.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_concrete',
       title: 'MONOLITHS & MIRRORS',
       artistId: 'artist_cipher',
@@ -133,7 +133,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Uncompressed drum transients and cavernous low-end pressure showcase Metro Cipher at peak lyrical and sonic sharp focus.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_solar',
       title: 'Corona Horizon',
       artistId: 'artist_helios',
@@ -147,7 +147,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Sun-drenched analog polysynths meet driving motorik percussion across two widescreen odysseys.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_symphony',
       title: 'Nocturnes in Black & Brass',
       artistId: 'artist_nordic',
@@ -161,7 +161,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Close-miked concert grand piano dampers and muted French horns deliver breathtaking dynamic range.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_mirage',
       title: 'Shibuya Rain 03:00',
       artistId: 'artist_mira',
@@ -175,7 +175,7 @@ abstract final class TidalSeedCatalog {
       editorialNote:
           'Hyper-detailed percussion and neon-lit vocal synthesis crafted for late-night headphones and club stacks alike.',
     ),
-    TidalAlbum(
+    ZaynifyAlbum(
       id: 'album_analog',
       title: '2-Inch Master Sessions',
       artistId: 'artist_aria',
@@ -191,8 +191,8 @@ abstract final class TidalSeedCatalog {
     ),
   ];
 
-  static const List<TidalTrack> tracks = [
-    TidalTrack(
+  static const List<ZaynifyTrack> tracks = [
+    ZaynifyTrack(
       id: 'trk_1',
       title: 'Cyan Monolith',
       artistId: 'artist_kael',
@@ -225,7 +225,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Mastering Engineer (192 kHz)', name: 'Helena Sterling'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_2',
       title: 'Subharmonic Glass',
       artistId: 'artist_kael',
@@ -256,7 +256,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Mastering Engineer', name: 'Helena Sterling'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_3',
       title: 'Zero Latency Horizon',
       artistId: 'artist_kael',
@@ -282,7 +282,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Sound Design', name: 'Soren Falk'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_4',
       title: 'Liquid Gold After Midnight',
       artistId: 'artist_aria',
@@ -314,7 +314,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Analog Tape Engineer', name: 'claire Moreau'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_5',
       title: 'Silk & Amber Smoke',
       artistId: 'artist_aria',
@@ -344,7 +344,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Composer', name: 'Aria Solis, D. Sterling'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_6',
       title: 'Warm Vinyl Rain',
       artistId: 'artist_aria',
@@ -371,7 +371,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'String Arrangement', name: 'Freja Lind'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_7',
       title: 'Glacier Resonance (Atmos Mix)',
       artistId: 'artist_nordic',
@@ -400,7 +400,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Dolby Atmos Immersive Mix', name: 'Astrid Nyström'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_8',
       title: 'Fjord Light in D Minor',
       artistId: 'artist_nordic',
@@ -425,7 +425,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'First Violin', name: 'Ingrid Halvorsen'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_9',
       title: 'Polar Night Coda',
       artistId: 'artist_nordic',
@@ -448,7 +448,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Ensemble', name: 'Nordic Chamber Collective'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_10',
       title: 'Brutalist Crown',
       artistId: 'artist_cipher',
@@ -480,7 +480,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Mix Engineer', name: 'J. Morales'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_11',
       title: ' Laser Line Freestyle',
       artistId: 'artist_cipher',
@@ -507,7 +507,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Artist & Producer', name: 'Metro Cipher'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_12',
       title: ' Penthouse Static',
       artistId: 'artist_cipher',
@@ -536,7 +536,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Featured Vocals', name: 'Aria Solis'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_13',
       title: 'Solar Flare Highway',
       artistId: 'artist_helios',
@@ -564,7 +564,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Producer', name: 'Julian Vance'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_14',
       title: 'Eclipse Over Joshua Tree',
       artistId: 'artist_helios',
@@ -588,7 +588,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Band', name: 'Helios Drift'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_15',
       title: 'Nocturne for Felt Piano & Brass',
       artistId: 'artist_nordic',
@@ -613,7 +613,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Spatial Recording Engineer', name: 'Astrid Nyström'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_16',
       title: 'Obsidian Hammers',
       artistId: 'artist_nordic',
@@ -636,7 +636,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Ensemble', name: 'Nordic Chamber Collective'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_17',
       title: 'Tokyo Tunnel 2-Step',
       artistId: 'artist_mira',
@@ -666,7 +666,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Mastering', name: 'Kenji Sato'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_18',
       title: 'Hologram Heartbeat',
       artistId: 'artist_mira',
@@ -693,7 +693,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Modular Synth', name: 'Kael Vance'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_19',
       title: 'Reel One: Studio Midnight (Live)',
       artistId: 'artist_aria',
@@ -722,7 +722,7 @@ abstract final class TidalSeedCatalog {
         TrackCredit(role: 'Tape Machine Operator', name: 'Claire Moreau'),
       ],
     ),
-    TidalTrack(
+    ZaynifyTrack(
       id: 'trk_20',
       title: 'VU Meter Lullaby',
       artistId: 'artist_aria',
@@ -748,8 +748,8 @@ abstract final class TidalSeedCatalog {
     ),
   ];
 
-  static const List<TidalVideo> videos = [
-    TidalVideo(
+  static const List<ZaynifyVideo> videos = [
+    ZaynifyVideo(
       id: 'vid_1',
       title: 'Cyan Monolith (Live Modular Arena Film)',
       artistId: 'artist_kael',
@@ -768,7 +768,7 @@ abstract final class TidalSeedCatalog {
       description:
           'Filmed live in Berlin with a 40-foot LED monolith array and lossless 24-bit board audio.',
     ),
-    TidalVideo(
+    ZaynifyVideo(
       id: 'vid_2',
       title: 'Liquid Gold After Midnight (Official Video)',
       artistId: 'artist_aria',
@@ -787,7 +787,7 @@ abstract final class TidalSeedCatalog {
       description:
           'Shot on 35mm anamorphic film inside Paris’s historic velvet soundstage.',
     ),
-    TidalVideo(
+    ZaynifyVideo(
       id: 'vid_3',
       title: 'Brutalist Crown (Official Music Video)',
       artistId: 'artist_cipher',
@@ -806,7 +806,7 @@ abstract final class TidalSeedCatalog {
       description:
           'Stark monochrome cinematography meets precision laser choreography.',
     ),
-    TidalVideo(
+    ZaynifyVideo(
       id: 'vid_4',
       title: 'Glacier Resonance — 360° Spatial Concert Hall',
       artistId: 'artist_nordic',
@@ -819,13 +819,13 @@ abstract final class TidalSeedCatalog {
       duration: Duration(minutes: 6, seconds: 12),
       releaseYear: 2025,
       resolutionLabel: '4K ATMOS',
-      category: 'TIDAL Original',
+      category: 'Zaynify Original',
       accentColorValue: 0xFF2CE5D8,
       viewsCount: 870000,
       description:
           'Experience Nordic Chamber Collective from the conductor’s podium inside Oslo Concert Hall.',
     ),
-    TidalVideo(
+    ZaynifyVideo(
       id: 'vid_5',
       title: 'Tokyo Tunnel 2-Step (Midnight Drift Film)',
       artistId: 'artist_mira',
@@ -844,7 +844,7 @@ abstract final class TidalSeedCatalog {
       description:
           'High-speed nocturnal cinematography down Tokyo’s Bayshore Route.',
     ),
-    TidalVideo(
+    ZaynifyVideo(
       id: 'vid_6',
       title: '2-Inch Master Sessions: Behind the Tape',
       artistId: 'artist_aria',
@@ -857,16 +857,16 @@ abstract final class TidalSeedCatalog {
       duration: Duration(minutes: 4, seconds: 38),
       releaseYear: 2025,
       resolutionLabel: '4K MASTER',
-      category: 'TIDAL Original',
+      category: 'Zaynify Original',
       accentColorValue: 0xFFF5B642,
       viewsCount: 1120000,
       description:
-          'An intimate TIDAL Original documentary session capturing analog direct-to-tape recording.',
+          'An intimate Zaynify Original documentary session capturing analog direct-to-tape recording.',
     ),
   ];
 
-  static final List<TidalPlaylist> playlists = [
-    TidalPlaylist(
+  static final List<ZaynifyPlaylist> playlists = [
+    ZaynifyPlaylist(
       id: 'pl_daily_discovery',
       title: 'My Daily Discovery',
       subtitle: 'Updated daily • Tailored HiRes picks',
@@ -880,7 +880,7 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFF00FFFF,
       updatedAt: DateTime(2026, 12, 7),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_mix_1',
       title: 'My Mix 1',
       subtitle: 'Kael Vance, Mira Takahashi, Helios Drift',
@@ -894,7 +894,7 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFFE056FD,
       updatedAt: DateTime(2026, 12, 7),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_mix_2',
       title: 'My Mix 2',
       subtitle: 'Aria Solis, Metro Cipher',
@@ -908,7 +908,7 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFFFFD43B,
       updatedAt: DateTime(2026, 12, 7),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_mix_3',
       title: 'My Mix 3',
       subtitle: 'Nordic Chamber Collective • Spatial Focus',
@@ -922,12 +922,12 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFF2CE5D8,
       updatedAt: DateTime(2026, 12, 7),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_hires_masters',
       title: 'HiRes FLAC: Audiophile Reference',
       subtitle: '24-bit / 192 kHz Master Quality',
       description:
-          'Curated by TIDAL sound engineers to showcase studio-grade dynamic range, stereo imaging, and uncompressed clarity.',
+          'Curated by Zaynify sound engineers to showcase studio-grade dynamic range, stereo imaging, and uncompressed clarity.',
       coverUrl: 'assets/images/albums/analog_tape.png',
       trackIds: [
         'trk_1',
@@ -943,7 +943,7 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFFFFD43B,
       updatedAt: DateTime(2026, 12, 6),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_dolby_spatial',
       title: 'Dolby Atmos: 3D Soundstage',
       subtitle: 'Immersive Spatial Audio',
@@ -956,10 +956,10 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFF9B87F5,
       updatedAt: DateTime(2026, 12, 5),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_concrete_beats',
       title: 'Concrete & Sub-Bass',
-      subtitle: 'TIDAL Hip-Hop Editorial',
+      subtitle: 'Zaynify Hip-Hop Editorial',
       description:
           'Heavyweight 808 architecture, raw lyricism, and zero-compression drum knock.',
       coverUrl: 'assets/images/albums/concrete_pulse.png',
@@ -969,7 +969,7 @@ abstract final class TidalSeedCatalog {
       accentColorValue: 0xFF00E5FF,
       updatedAt: DateTime(2026, 12, 4),
     ),
-    TidalPlaylist(
+    ZaynifyPlaylist(
       id: 'pl_golden_hour',
       title: 'Horizon Sunset Drive',
       subtitle: 'Indie Electronic & Dream Pop',
@@ -984,8 +984,8 @@ abstract final class TidalSeedCatalog {
     ),
   ];
 
-  static const List<TidalGenreCategory> genres = [
-    TidalGenreCategory(
+  static const List<ZaynifyGenreCategory> genres = [
+    ZaynifyGenreCategory(
       id: 'cat_hires',
       title: 'HiRes FLAC',
       subtitle: 'Up to 24-bit, 192 kHz',
@@ -993,7 +993,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/analog_tape.png',
       icon: Icons.graphic_eq_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_atmos',
       title: 'Dolby Atmos',
       subtitle: 'Spatial Audio',
@@ -1001,7 +1001,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/symphony_noir.png',
       icon: Icons.surround_sound_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_electronic',
       title: 'Electronic',
       subtitle: 'Modular & Club',
@@ -1009,7 +1009,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/midnight_flac.png',
       icon: Icons.bolt_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_rnb',
       title: 'R&B / Soul',
       subtitle: 'Velvet Grooves',
@@ -1017,7 +1017,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/velvet_gold.png',
       icon: Icons.nightlife_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_hiphop',
       title: 'Hip-Hop',
       subtitle: 'Bars & 808s',
@@ -1025,7 +1025,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/concrete_pulse.png',
       icon: Icons.mic_external_on_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_classical',
       title: 'Classical',
       subtitle: 'Chamber & Noir',
@@ -1033,7 +1033,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/nordic_echoes.png',
       icon: Icons.piano_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_pop',
       title: 'Future Pop',
       subtitle: 'Neon Hooks',
@@ -1041,7 +1041,7 @@ abstract final class TidalSeedCatalog {
       coverUrl: 'assets/images/albums/neon_mirage.png',
       icon: Icons.auto_awesome_rounded,
     ),
-    TidalGenreCategory(
+    ZaynifyGenreCategory(
       id: 'cat_indie',
       title: 'Indie & Alt',
       subtitle: 'Widescreen',

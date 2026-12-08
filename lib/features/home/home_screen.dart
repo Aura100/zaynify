@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/theme/zaynify_colors.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 import '../widgets/media_cards.dart';
 import '../widgets/track_row.dart';
 
-/// Authentic TIDAL Home screen featuring greeting & HiRes status header,
+/// Authentic Zaynify Home screen featuring greeting & HiRes status header,
 /// responsive 2-to-4 column quick-access grid, Featured Hero Master Banner,
 /// and curated horizontal shelves across mixes, HiRes FLAC tracks, 4K videos,
 /// albums, Dolby Atmos playlists, and verified artists.
-class TidalHomeScreen extends StatelessWidget {
-  final TidalAppState appState;
-  final TidalPlayerController player;
+class ZaynifyHomeScreen extends StatelessWidget {
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
 
-  const TidalHomeScreen({
+  const ZaynifyHomeScreen({
     super.key,
     required this.appState,
     required this.player,
@@ -30,14 +30,14 @@ class TidalHomeScreen extends StatelessWidget {
     return 'Good Evening';
   }
 
-  void _playAlbum(TidalAlbum album) {
+  void _playAlbum(ZaynifyAlbum album) {
     final albumTracks = appState.tracksForAlbum(album.id);
     if (albumTracks.isEmpty) return;
     appState.recordRecentTrack(albumTracks.first.id);
     player.playTrack(albumTracks.first, contextQueue: albumTracks);
   }
 
-  void _playPlaylist(TidalPlaylist playlist) {
+  void _playPlaylist(ZaynifyPlaylist playlist) {
     final plTracks = appState.tracksForPlaylist(playlist.id);
     if (plTracks.isEmpty) return;
     appState.recordRecentTrack(plTracks.first.id);
@@ -66,7 +66,7 @@ class TidalHomeScreen extends StatelessWidget {
         return LayoutBuilder(
           builder: (context, constraints) {
             final maxW = constraints.maxWidth;
-            final hPad = TidalBreakpoints.horizontalPadding(maxW);
+            final hPad = ZaynifyBreakpoints.horizontalPadding(maxW);
             final innerW = (maxW - hPad * 2).clamp(240.0, 2560.0);
 
             return SingleChildScrollView(
@@ -99,7 +99,7 @@ class TidalHomeScreen extends StatelessWidget {
                       children: [
                         for (int i = 0; i < mixes.length; i++) ...[
                           if (i > 0) const SizedBox(width: 16),
-                          TidalPlaylistCard(
+                          ZaynifyPlaylistCard(
                             playlist: mixes[i],
                             width: innerW < 400 ? 156 : 182,
                             onTap: () => appState.openPlaylist(mixes[i].id),
@@ -116,7 +116,7 @@ class TidalHomeScreen extends StatelessWidget {
                   _SectionHeader(
                     title: 'HiRes FLAC: Reference Tracks',
                     subtitle: '24-bit / 192 kHz studio master recordings',
-                    badge: const TidalQualityBadge(
+                    badge: const ZaynifyQualityBadge(
                       tier: AudioQualityTier.max,
                       compact: true,
                     ),
@@ -129,14 +129,14 @@ class TidalHomeScreen extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: TidalColors.surface,
+                      color: ZaynifyColors.surface,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: TidalColors.borderSubtle),
+                      border: Border.all(color: ZaynifyColors.borderSubtle),
                     ),
                     child: Column(
                       children: [
                         for (int i = 0; i < hiresReferenceTracks.length; i++)
-                          TidalTrackRow(
+                          ZaynifyTrackRow(
                             track: hiresReferenceTracks[i],
                             contextQueue: hiresReferenceTracks,
                             appState: appState,
@@ -163,7 +163,7 @@ class TidalHomeScreen extends StatelessWidget {
                       children: [
                         for (int i = 0; i < appState.videos.length; i++) ...[
                           if (i > 0) const SizedBox(width: 16),
-                          TidalVideoCard(
+                          ZaynifyVideoCard(
                             video: appState.videos[i],
                             width: innerW < 400 ? 248 : 292,
                             onTap: () => player.playVideo(
@@ -195,7 +195,7 @@ class TidalHomeScreen extends StatelessWidget {
                       children: [
                         for (int i = 0; i < appState.albums.length; i++) ...[
                           if (i > 0) const SizedBox(width: 16),
-                          TidalAlbumCard(
+                          ZaynifyAlbumCard(
                             album: appState.albums[i],
                             width: innerW < 400 ? 156 : 182,
                             onTap: () =>
@@ -215,8 +215,8 @@ class TidalHomeScreen extends StatelessWidget {
                   // 5. Dolby Atmos & Editorial Playlists
                   _SectionHeader(
                     title: 'Dolby Atmos & Editorial Playlists',
-                    subtitle: 'Curated by TIDAL sound engineers',
-                    badge: const TidalQualityBadge(
+                    subtitle: 'Curated by Zaynify sound engineers',
+                    badge: const ZaynifyQualityBadge(
                       tier: AudioQualityTier.dolbyAtmos,
                       compact: true,
                     ),
@@ -230,7 +230,7 @@ class TidalHomeScreen extends StatelessWidget {
                       children: [
                         for (int i = 0; i < editorialCurated.length; i++) ...[
                           if (i > 0) const SizedBox(width: 16),
-                          TidalPlaylistCard(
+                          ZaynifyPlaylistCard(
                             playlist: editorialCurated[i],
                             width: innerW < 400 ? 156 : 182,
                             onTap: () =>
@@ -247,7 +247,7 @@ class TidalHomeScreen extends StatelessWidget {
                   // 6. Artists You Should Know
                   _SectionHeader(
                     title: 'Artists You Should Know',
-                    subtitle: 'Pioneering sound designers & vocalists on TIDAL',
+                    subtitle: 'Pioneering sound designers & vocalists on Zaynify',
                     onViewAll: () => appState.openCollection(tabIndex: 3),
                   ),
                   const SizedBox(height: 16),
@@ -258,7 +258,7 @@ class TidalHomeScreen extends StatelessWidget {
                       children: [
                         for (int i = 0; i < appState.artists.length; i++) ...[
                           if (i > 0) const SizedBox(width: 18),
-                          TidalArtistCircleCard(
+                          ZaynifyArtistCircleCard(
                             artist: appState.artists[i],
                             width: innerW < 400 ? 132 : 152,
                             onTap: () =>
@@ -284,10 +284,10 @@ class TidalHomeScreen extends StatelessWidget {
     final statusChip = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: TidalColors.goldSurface,
+        color: ZaynifyColors.goldSurface,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(
-          color: TidalColors.gold.withValues(alpha: 0.45),
+          color: ZaynifyColors.gold.withValues(alpha: 0.45),
         ),
       ),
       child: const Row(
@@ -296,7 +296,7 @@ class TidalHomeScreen extends StatelessWidget {
           Icon(
             Icons.graphic_eq_rounded,
             size: 14,
-            color: TidalColors.gold,
+            color: ZaynifyColors.gold,
           ),
           SizedBox(width: 6),
           Flexible(
@@ -305,7 +305,7 @@ class TidalHomeScreen extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: TidalColors.gold,
+                color: ZaynifyColors.gold,
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.5,
@@ -325,7 +325,7 @@ class TidalHomeScreen extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 24,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.6,
@@ -345,7 +345,7 @@ class TidalHomeScreen extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: 28,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.7,
@@ -358,7 +358,7 @@ class TidalHomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildQuickAccessGrid(double innerW, List<TidalPlaylist> mixes) {
+  Widget _buildQuickAccessGrid(double innerW, List<ZaynifyPlaylist> mixes) {
     final cols = innerW >= 1120
         ? 4
         : innerW >= 760
@@ -417,8 +417,8 @@ class TidalHomeScreen extends StatelessWidget {
 
   Widget _buildFeaturedHeroBanner({
     required double innerW,
-    required TidalAlbum featuredAlbum,
-    required TidalVideo featuredVideo,
+    required ZaynifyAlbum featuredAlbum,
+    required ZaynifyVideo featuredVideo,
   }) {
     final isWide = innerW >= 680;
 
@@ -427,20 +427,20 @@ class TidalHomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: TidalColors.cyan.withValues(alpha: 0.28),
+          color: ZaynifyColors.cyan.withValues(alpha: 0.28),
         ),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            TidalColors.cyan.withValues(alpha: 0.20),
+            ZaynifyColors.cyan.withValues(alpha: 0.20),
             const Color(0xFF0A141A),
-            TidalColors.pureBlack,
+            ZaynifyColors.pureBlack,
           ],
         ),
         boxShadow: [
           BoxShadow(
-            color: TidalColors.cyan.withValues(alpha: 0.10),
+            color: ZaynifyColors.cyan.withValues(alpha: 0.10),
             blurRadius: 28,
             offset: const Offset(0, 12),
           ),
@@ -472,7 +472,7 @@ class TidalHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: TidalArtwork(
+                      child: ZaynifyArtwork(
                         imageUrl: featuredAlbum.coverUrl,
                         width: innerW >= 960 ? 190 : 160,
                         height: innerW >= 960 ? 190 : 160,
@@ -488,7 +488,7 @@ class TidalHomeScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      TidalArtwork(
+                      ZaynifyArtwork(
                         imageUrl: featuredAlbum.coverUrl,
                         width: 68,
                         height: 68,
@@ -505,13 +505,13 @@ class TidalHomeScreen extends StatelessWidget {
                             Text(
                               'FEATURED MASTER RELEASE',
                               style: TextStyle(
-                                color: TidalColors.cyan,
+                                color: ZaynifyColors.cyan,
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1.1,
                               ),
                             ),
-                            TidalQualityBadge(
+                            ZaynifyQualityBadge(
                               tier: AudioQualityTier.max,
                               compact: true,
                             ),
@@ -533,8 +533,8 @@ class TidalHomeScreen extends StatelessWidget {
   }
 
   Widget _buildHeroTextColumn({
-    required TidalAlbum featuredAlbum,
-    required TidalVideo featuredVideo,
+    required ZaynifyAlbum featuredAlbum,
+    required ZaynifyVideo featuredVideo,
     required bool compact,
   }) {
     return Column(
@@ -549,13 +549,13 @@ class TidalHomeScreen extends StatelessWidget {
               Text(
                 'FEATURED MASTER RELEASE',
                 style: TextStyle(
-                  color: TidalColors.cyan,
+                  color: ZaynifyColors.cyan,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.3,
                 ),
               ),
-              TidalQualityBadge(tier: AudioQualityTier.max),
+              ZaynifyQualityBadge(tier: AudioQualityTier.max),
             ],
           ),
           const SizedBox(height: 12),
@@ -567,7 +567,7 @@ class TidalHomeScreen extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: TidalColors.textPrimary,
+              color: ZaynifyColors.textPrimary,
               fontSize: compact ? 21 : 28,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.6,
@@ -583,7 +583,7 @@ class TidalHomeScreen extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-            color: TidalColors.textSecondary,
+            color: ZaynifyColors.textSecondary,
             fontSize: 13.5,
             height: 1.4,
           ),
@@ -596,8 +596,8 @@ class TidalHomeScreen extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => _playAlbum(featuredAlbum),
               style: FilledButton.styleFrom(
-                backgroundColor: TidalColors.textPrimary,
-                foregroundColor: TidalColors.pureBlack,
+                backgroundColor: ZaynifyColors.textPrimary,
+                foregroundColor: ZaynifyColors.pureBlack,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 12,
@@ -621,10 +621,10 @@ class TidalHomeScreen extends StatelessWidget {
                 openFullscreen: true,
               ),
               style: OutlinedButton.styleFrom(
-                foregroundColor: TidalColors.cyan,
+                foregroundColor: ZaynifyColors.cyan,
                 backgroundColor: Colors.black.withValues(alpha: 0.35),
                 side: BorderSide(
-                  color: TidalColors.cyan.withValues(alpha: 0.6),
+                  color: ZaynifyColors.cyan.withValues(alpha: 0.6),
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -701,18 +701,18 @@ class _QuickAccessPillState extends State<_QuickAccessPill> {
           height: artSize,
           decoration: BoxDecoration(
             color: _hovered
-                ? TidalColors.surfaceHover
-                : TidalColors.surfaceElevated,
+                ? ZaynifyColors.surfaceHover
+                : ZaynifyColors.surfaceElevated,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: _hovered
                   ? widget.item.accentColor.withValues(alpha: 0.45)
-                  : TidalColors.borderSubtle,
+                  : ZaynifyColors.borderSubtle,
             ),
           ),
           child: Row(
             children: [
-              TidalArtwork(
+              ZaynifyArtwork(
                 imageUrl: widget.item.coverUrl,
                 width: artSize,
                 height: artSize,
@@ -726,7 +726,7 @@ class _QuickAccessPillState extends State<_QuickAccessPill> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: TidalColors.textPrimary,
+                    color: ZaynifyColors.textPrimary,
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     height: 1.2,
@@ -741,12 +741,12 @@ class _QuickAccessPillState extends State<_QuickAccessPill> {
                     width: 30,
                     height: 30,
                     decoration: const BoxDecoration(
-                      color: TidalColors.cyan,
+                      color: ZaynifyColors.cyan,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.play_arrow_rounded,
-                      color: TidalColors.pureBlack,
+                      color: ZaynifyColors.pureBlack,
                       size: 18,
                     ),
                   ),
@@ -791,7 +791,7 @@ class _SectionHeader extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: TidalColors.textPrimary,
+                        color: ZaynifyColors.textPrimary,
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.4,
@@ -811,7 +811,7 @@ class _SectionHeader extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: TidalColors.textSecondary,
+                    color: ZaynifyColors.textSecondary,
                     fontSize: 12.5,
                   ),
                 ),
@@ -824,7 +824,7 @@ class _SectionHeader extends StatelessWidget {
           TextButton(
             onPressed: onViewAll,
             style: TextButton.styleFrom(
-              foregroundColor: TidalColors.textSecondary,
+              foregroundColor: ZaynifyColors.textSecondary,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -834,7 +834,7 @@ class _SectionHeader extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
-                color: TidalColors.cyan,
+                color: ZaynifyColors.cyan,
               ),
             ),
           ),

@@ -3,23 +3,23 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import 'player_controller.dart';
 
-/// 16:9 TIDAL HD Music Video surface with native `VideoPlayer` rendering and
-/// an authentic 60fps animated **TIDAL HD Cinema Stage** fallback for Linux
+/// 16:9 Zaynify HD Music Video surface with native `VideoPlayer` rendering and
+/// an authentic 60fps animated **Zaynify HD Cinema Stage** fallback for Linux
 /// desktop, headless tests, or buffering states.
-class TidalVideoSurfaceView extends StatefulWidget {
-  final TidalPlayerController player;
+class ZaynifyVideoSurfaceView extends StatefulWidget {
+  final ZaynifyPlayerController player;
   final bool showControlsOverlay;
   final BorderRadius? borderRadius;
 
-  const TidalVideoSurfaceView({
+  const ZaynifyVideoSurfaceView({
     super.key,
     required this.player,
     this.showControlsOverlay = true,
@@ -27,10 +27,10 @@ class TidalVideoSurfaceView extends StatefulWidget {
   });
 
   @override
-  State<TidalVideoSurfaceView> createState() => _TidalVideoSurfaceViewState();
+  State<ZaynifyVideoSurfaceView> createState() => _ZaynifyVideoSurfaceViewState();
 }
 
-class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
+class _ZaynifyVideoSurfaceViewState extends State<ZaynifyVideoSurfaceView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _stageController;
   bool _hovering = false;
@@ -50,7 +50,7 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
   }
 
   @override
-  void didUpdateWidget(covariant TidalVideoSurfaceView oldWidget) {
+  void didUpdateWidget(covariant ZaynifyVideoSurfaceView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.player != widget.player) {
       oldWidget.player.removeListener(_syncAnimationState);
@@ -99,7 +99,7 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
         final hasNative =
             player.hasNativeVideoTexture && player.videoController != null;
         final accent =
-            video?.accentColor ?? track?.accentColor ?? TidalColors.cyan;
+            video?.accentColor ?? track?.accentColor ?? ZaynifyColors.cyan;
         final controlsShown = widget.showControlsOverlay &&
             (_hovering || _touchControlsVisible || !player.isPlaying);
 
@@ -110,7 +110,7 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
             behavior: HitTestBehavior.opaque,
             onTap: widget.showControlsOverlay
                 ? () {
-                    if (TidalBreakpoints.isDesktopOrWeb) {
+                    if (ZaynifyBreakpoints.isDesktopOrWeb) {
                       player.togglePlayPause();
                     } else {
                       setState(
@@ -123,7 +123,7 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
               borderRadius: radius,
               child: Container(
                 decoration: BoxDecoration(
-                  color: TidalColors.pureBlack,
+                  color: ZaynifyColors.pureBlack,
                   borderRadius: radius,
                   border: Border.all(
                     color: accent.withValues(alpha: 0.24),
@@ -160,15 +160,15 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                               icon: Icons.videocam_rounded,
                               label: (video?.category ?? 'MUSIC VIDEO')
                                   .toUpperCase(),
-                              iconColor: TidalColors.cyan,
+                              iconColor: ZaynifyColors.cyan,
                             ),
                             const SizedBox(width: 8),
                             _CinemaPill(
                               label: player.videoQualityLabel.isNotEmpty
                                   ? player.videoQualityLabel
                                   : (video?.resolutionLabel ?? '4K MASTER'),
-                              accentBorder: TidalColors.gold,
-                              textColor: TidalColors.gold,
+                              accentBorder: ZaynifyColors.gold,
+                              textColor: ZaynifyColors.gold,
                               onTap: widget.showControlsOverlay
                                   ? _cycleResolution
                                   : null,
@@ -180,11 +180,11 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                                 height: 16,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: TidalColors.cyan,
+                                  color: ZaynifyColors.cyan,
                                 ),
                               )
                             else if (player.isPlaying)
-                              TidalEqualizerBars(
+                              ZaynifyEqualizerBars(
                                 isPlaying: player.isPlaying,
                                 color: accent,
                                 size: 14,
@@ -245,7 +245,7 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                                             player.isPlaying
                                                 ? Icons.pause_rounded
                                                 : Icons.play_arrow_rounded,
-                                            color: TidalColors.textPrimary,
+                                            color: ZaynifyColors.textPrimary,
                                             size: 34,
                                           ),
                                         ),
@@ -269,23 +269,23 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                                               Text(
                                                 video?.title ??
                                                     track?.title ??
-                                                    'TIDAL Video',
+                                                    'Zaynify Video',
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
                                                   color:
-                                                      TidalColors.textPrimary,
+                                                      ZaynifyColors.textPrimary,
                                                   fontSize: 13,
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                               ),
                                               Text(
-                                                '${video?.artistName ?? track?.artistName ?? ''} • ${TidalFormatters.duration(player.position)} / ${TidalFormatters.duration(player.duration)}',
+                                                '${video?.artistName ?? track?.artistName ?? ''} • ${ZaynifyFormatters.duration(player.position)} / ${ZaynifyFormatters.duration(player.duration)}',
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
                                                   color:
-                                                      TidalColors.textSecondary,
+                                                      ZaynifyColors.textSecondary,
                                                   fontSize: 11,
                                                 ),
                                               ),
@@ -296,7 +296,7 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                                         // Resolution selector pill
                                         PopupMenuButton<String>(
                                           tooltip: 'Video Quality',
-                                          color: TidalColors.surfaceElevated,
+                                          color: ZaynifyColors.surfaceElevated,
                                           onSelected:
                                               player.setVideoQualityLabel,
                                           itemBuilder: (_) => _resolutions
@@ -315,15 +315,15 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                                                         color: player
                                                                     .videoQualityLabel ==
                                                                 res
-                                                            ? TidalColors.cyan
-                                                            : TidalColors
+                                                            ? ZaynifyColors.cyan
+                                                            : ZaynifyColors
                                                                 .textSecondary,
                                                       ),
                                                       const SizedBox(width: 8),
                                                       Text(
                                                         res,
                                                         style: const TextStyle(
-                                                          color: TidalColors
+                                                          color: ZaynifyColors
                                                               .textPrimary,
                                                           fontSize: 12.5,
                                                           fontWeight:
@@ -346,13 +346,13 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
                                               borderRadius:
                                                   BorderRadius.circular(6),
                                               border: Border.all(
-                                                color: TidalColors.border,
+                                                color: ZaynifyColors.border,
                                               ),
                                             ),
                                             child: Text(
                                               player.videoQualityLabel,
                                               style: const TextStyle(
-                                                color: TidalColors.textPrimary,
+                                                color: ZaynifyColors.textPrimary,
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w800,
                                                 letterSpacing: 0.6,
@@ -413,9 +413,9 @@ class _TidalVideoSurfaceViewState extends State<TidalVideoSurfaceView>
 
 class _CinemaStageCanvas extends StatelessWidget {
   final Animation<double> animation;
-  final TidalPlayerController player;
-  final TidalVideo? video;
-  final TidalTrack? track;
+  final ZaynifyPlayerController player;
+  final ZaynifyVideo? video;
+  final ZaynifyTrack? track;
   final Color accentColor;
 
   const _CinemaStageCanvas({
@@ -446,7 +446,7 @@ class _CinemaStageCanvas extends StatelessWidget {
                 imageFilter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
                 child: Opacity(
                   opacity: 0.58,
-                  child: TidalArtwork(
+                  child: ZaynifyArtwork(
                     imageUrl: thumb,
                     borderRadius: 0,
                     accentColor: accentColor,
@@ -465,7 +465,7 @@ class _CinemaStageCanvas extends StatelessWidget {
                   scale: player.isPlaying ? zoom : 1.0,
                   child: Opacity(
                     opacity: 0.42,
-                    child: TidalArtwork(
+                    child: ZaynifyArtwork(
                       imageUrl: thumb,
                       borderRadius: 12,
                       accentColor: accentColor,
@@ -478,7 +478,7 @@ class _CinemaStageCanvas extends StatelessWidget {
 
             // 60fps Concert Spotlights, Spectrum Bars, Scanlines & Vignette
             CustomPaint(
-              painter: _TidalCinemaStagePainter(
+              painter: _ZaynifyCinemaStagePainter(
                 phase: phase,
                 isPlaying: player.isPlaying,
                 progress: player.progress,
@@ -492,13 +492,13 @@ class _CinemaStageCanvas extends StatelessWidget {
   }
 }
 
-class _TidalCinemaStagePainter extends CustomPainter {
+class _ZaynifyCinemaStagePainter extends CustomPainter {
   final double phase;
   final bool isPlaying;
   final double progress;
   final Color accentColor;
 
-  const _TidalCinemaStagePainter({
+  const _ZaynifyCinemaStagePainter({
     required this.phase,
     required this.isPlaying,
     required this.progress,
@@ -525,7 +525,7 @@ class _TidalCinemaStagePainter extends CustomPainter {
       size,
       origin: Offset(size.width * 0.78, -10),
       targetX: beam2X,
-      color: TidalColors.cyan.withValues(alpha: isPlaying ? 0.18 : 0.08),
+      color: ZaynifyColors.cyan.withValues(alpha: isPlaying ? 0.18 : 0.08),
     );
 
     // 2. Dynamic Waveform / Spectrum Bars along lower cinema floor
@@ -557,7 +557,7 @@ class _TidalCinemaStagePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          TidalColors.cyan.withValues(alpha: 0.88),
+          ZaynifyColors.cyan.withValues(alpha: 0.88),
           accentColor.withValues(alpha: 0.42),
         ],
       ).createShader(rect.outerRect);
@@ -614,7 +614,7 @@ class _TidalCinemaStagePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _TidalCinemaStagePainter oldDelegate) {
+  bool shouldRepaint(covariant _ZaynifyCinemaStagePainter oldDelegate) {
     return oldDelegate.phase != phase ||
         oldDelegate.isPlaying != isPlaying ||
         oldDelegate.progress != progress ||
@@ -647,7 +647,7 @@ class _CinemaPill extends StatelessWidget {
         color: Colors.black.withValues(alpha: 0.72),
         borderRadius: BorderRadius.circular(5),
         border: Border.all(
-          color: (accentBorder ?? TidalColors.border).withValues(alpha: 0.65),
+          color: (accentBorder ?? ZaynifyColors.border).withValues(alpha: 0.65),
           width: 0.9,
         ),
       ),
@@ -655,13 +655,13 @@ class _CinemaPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 12, color: iconColor ?? TidalColors.cyan),
+            Icon(icon, size: 12, color: iconColor ?? ZaynifyColors.cyan),
             const SizedBox(width: 4),
           ],
           Text(
             label,
             style: TextStyle(
-              color: textColor ?? TidalColors.textPrimary,
+              color: textColor ?? ZaynifyColors.textPrimary,
               fontSize: 9.5,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.65,
@@ -705,19 +705,19 @@ class _OverlayIconBtn extends StatelessWidget {
             height: 30,
             decoration: BoxDecoration(
               color: active
-                  ? TidalColors.cyanSurface
+                  ? ZaynifyColors.cyanSurface
                   : Colors.black.withValues(alpha: 0.65),
               borderRadius: BorderRadius.circular(7),
               border: Border.all(
                 color: active
-                    ? TidalColors.cyan.withValues(alpha: 0.6)
-                    : TidalColors.border,
+                    ? ZaynifyColors.cyan.withValues(alpha: 0.6)
+                    : ZaynifyColors.border,
               ),
             ),
             child: Icon(
               icon,
               size: 17,
-              color: active ? TidalColors.cyan : TidalColors.textPrimary,
+              color: active ? ZaynifyColors.cyan : ZaynifyColors.textPrimary,
             ),
           ),
         ),
@@ -727,11 +727,11 @@ class _OverlayIconBtn extends StatelessWidget {
 }
 
 /// Floating bottom-right Picture-in-Picture mini video player overlay.
-class TidalMiniVideoPipOverlay extends StatelessWidget {
-  final TidalPlayerController player;
-  final TidalAppState appState;
+class ZaynifyMiniVideoPipOverlay extends StatelessWidget {
+  final ZaynifyPlayerController player;
+  final ZaynifyAppState appState;
 
-  const TidalMiniVideoPipOverlay({
+  const ZaynifyMiniVideoPipOverlay({
     super.key,
     required this.player,
     required this.appState,
@@ -749,7 +749,7 @@ class TidalMiniVideoPipOverlay extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
-        final isCompact = TidalBreakpoints.isCompact(context);
+        final isCompact = ZaynifyBreakpoints.isCompact(context);
         final cardWidth = isCompact ? 220.0 : 280.0;
         final cardHeight = isCompact ? 145.0 : 185.0;
 
@@ -759,7 +759,7 @@ class TidalMiniVideoPipOverlay extends StatelessWidget {
             width: cardWidth,
             height: cardHeight,
             decoration: BoxDecoration(
-              color: TidalColors.surfaceElevated,
+              color: ZaynifyColors.surfaceElevated,
               borderRadius: BorderRadius.circular(13),
               border: Border.all(
                 color: video.accentColor.withValues(alpha: 0.42),
@@ -783,7 +783,7 @@ class TidalMiniVideoPipOverlay extends StatelessWidget {
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          TidalVideoSurfaceView(
+                          ZaynifyVideoSurfaceView(
                             player: player,
                             showControlsOverlay: false,
                             borderRadius: BorderRadius.zero,
@@ -816,7 +816,7 @@ class TidalMiniVideoPipOverlay extends StatelessWidget {
                   Container(
                     height: isCompact ? 34 : 38,
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    color: TidalColors.playerBar,
+                    color: ZaynifyColors.playerBar,
                     child: Row(
                       children: [
                         Expanded(
@@ -825,7 +825,7 @@ class TidalMiniVideoPipOverlay extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: isCompact ? 11 : 12,
                               fontWeight: FontWeight.w700,
                             ),
@@ -840,7 +840,7 @@ class TidalMiniVideoPipOverlay extends StatelessWidget {
                               player.isPlaying
                                   ? Icons.pause_rounded
                                   : Icons.play_arrow_rounded,
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               size: isCompact ? 19 : 21,
                             ),
                           ),
@@ -909,7 +909,7 @@ class _PipControlBtn extends StatelessWidget {
                 width: 0.8,
               ),
             ),
-            child: Icon(icon, size: 13.5, color: TidalColors.textPrimary),
+            child: Icon(icon, size: 13.5, color: ZaynifyColors.textPrimary),
           ),
         ),
       ),

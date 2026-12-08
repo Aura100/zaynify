@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model — TIDAL Music & Video Streaming Application
+// Assumed Data Model — Zaynify Music & Video Streaming Application
 // ===============================================================
 //
 // This security rules file enforces the following data structures:
@@ -76,8 +76,8 @@ rules_version = '2';
 //      - displayName: string|null (optional, 0..100 chars)
 //      - email: email string|null (optional, <= 320 chars)
 //      - avatarUrl: URL string|null (optional, <= 2048 chars)
-//      - streamingQuality: enum string (optional, valid TIDAL quality tier)
-//      - wifiQuality: enum string (optional, valid TIDAL quality tier)
+//      - streamingQuality: enum string (optional, valid Zaynify quality tier)
+//      - wifiQuality: enum string (optional, valid Zaynify quality tier)
 //      - normalizeVolume: bool (optional)
 //      - autoplay: bool (optional)
 //      - likedArtistIds: list<string> (optional, max 500 items)
@@ -246,7 +246,7 @@ service cloud.firestore {
          request.resource.data.createdAt == resource.data.createdAt);
     }
 
-    // Allowed TIDAL streaming/Wi-Fi quality values
+    // Allowed Zaynify streaming/Wi-Fi quality values
     function isValidAudioQuality(quality) {
       return quality is string &&
         quality in [

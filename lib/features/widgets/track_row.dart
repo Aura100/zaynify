@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../core/theme/tidal_colors.dart';
+import '../../core/theme/zaynify_colors.dart';
 import '../../core/utils/formatters.dart';
-import '../../core/widgets/tidal_artwork.dart';
-import '../../core/widgets/tidal_badges.dart';
-import '../../data/models/tidal_models.dart';
-import '../../data/state/tidal_app_state.dart';
+import '../../core/widgets/zaynify_artwork.dart';
+import '../../core/widgets/zaynify_badges.dart';
+import '../../data/models/zaynify_models.dart';
+import '../../data/state/zaynify_app_state.dart';
 import '../player/player_controller.dart';
 
 /// Displays an adaptive dialog (desktop/tablet) or modal bottom sheet (compact)
@@ -13,18 +13,18 @@ import '../player/player_controller.dart';
 /// playlist inline with [track] pre-added.
 Future<void> showAddToPlaylistModal(
   BuildContext context, {
-  required TidalAppState appState,
-  required TidalTrack track,
+  required ZaynifyAppState appState,
+  required ZaynifyTrack track,
 }) async {
-  final isCompact = TidalBreakpoints.isCompact(context);
+  final isCompact = ZaynifyBreakpoints.isCompact(context);
   if (isCompact) {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: TidalColors.surfaceElevated,
+      backgroundColor: ZaynifyColors.surfaceElevated,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-        side: BorderSide(color: TidalColors.border),
+        side: BorderSide(color: ZaynifyColors.border),
       ),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
@@ -37,10 +37,10 @@ Future<void> showAddToPlaylistModal(
     await showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: TidalColors.surfaceElevated,
+        backgroundColor: ZaynifyColors.surfaceElevated,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: TidalColors.border),
+          side: const BorderSide(color: ZaynifyColors.border),
         ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440, maxHeight: 540),
@@ -52,8 +52,8 @@ Future<void> showAddToPlaylistModal(
 }
 
 class _AddToPlaylistSheet extends StatefulWidget {
-  final TidalAppState appState;
-  final TidalTrack track;
+  final ZaynifyAppState appState;
+  final ZaynifyTrack track;
 
   const _AddToPlaylistSheet({
     required this.appState,
@@ -106,7 +106,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
               children: [
                 Row(
                   children: [
-                    TidalArtwork(
+                    ZaynifyArtwork(
                       imageUrl: widget.track.coverUrl,
                       width: 44,
                       height: 44,
@@ -121,7 +121,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                           const Text(
                             'ADD TO PLAYLIST',
                             style: TextStyle(
-                              color: TidalColors.cyan,
+                              color: ZaynifyColors.cyan,
                               fontSize: 10.5,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.0,
@@ -133,7 +133,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: TidalColors.textPrimary,
+                              color: ZaynifyColors.textPrimary,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -143,7 +143,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: TidalColors.textSecondary,
+                              color: ZaynifyColors.textSecondary,
                               fontSize: 12.5,
                             ),
                           ),
@@ -154,7 +154,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(
                         Icons.close_rounded,
-                        color: TidalColors.textSecondary,
+                        color: ZaynifyColors.textSecondary,
                         size: 20,
                       ),
                       tooltip: 'Close',
@@ -172,17 +172,17 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: TidalColors.cyanSurface,
+                        color: ZaynifyColors.cyanSurface,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: TidalColors.cyan.withValues(alpha: 0.4),
+                          color: ZaynifyColors.cyan.withValues(alpha: 0.4),
                         ),
                       ),
                       child: const Row(
                         children: [
                           Icon(
                             Icons.add_circle_outline_rounded,
-                            color: TidalColors.cyan,
+                            color: ZaynifyColors.cyan,
                             size: 20,
                           ),
                           SizedBox(width: 10),
@@ -192,7 +192,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: TidalColors.cyan,
+                                color: ZaynifyColors.cyan,
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -206,9 +206,9 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: TidalColors.surface,
+                      color: ZaynifyColors.surface,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: TidalColors.border),
+                      border: Border.all(color: ZaynifyColors.border),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -217,18 +217,18 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                           controller: _titleController,
                           autofocus: true,
                           style: const TextStyle(
-                            color: TidalColors.textPrimary,
+                            color: ZaynifyColors.textPrimary,
                             fontSize: 14,
                           ),
                           onSubmitted: (_) => _createAndAdd(),
                           decoration: InputDecoration(
                             hintText: 'Playlist title...',
                             hintStyle: const TextStyle(
-                              color: TidalColors.textTertiary,
+                              color: ZaynifyColors.textTertiary,
                             ),
                             isDense: true,
                             filled: true,
-                            fillColor: TidalColors.surfaceElevated,
+                            fillColor: ZaynifyColors.surfaceElevated,
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 10,
@@ -236,19 +236,19 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: const BorderSide(
-                                color: TidalColors.border,
+                                color: ZaynifyColors.border,
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: const BorderSide(
-                                color: TidalColors.border,
+                                color: ZaynifyColors.border,
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: const BorderSide(
-                                color: TidalColors.cyan,
+                                color: ZaynifyColors.cyan,
                               ),
                             ),
                           ),
@@ -265,15 +265,15 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                               child: const Text(
                                 'Cancel',
                                 style: TextStyle(
-                                  color: TidalColors.textSecondary,
+                                  color: ZaynifyColors.textSecondary,
                                 ),
                               ),
                             ),
                             FilledButton.icon(
                               onPressed: _createAndAdd,
                               style: FilledButton.styleFrom(
-                                backgroundColor: TidalColors.cyan,
-                                foregroundColor: TidalColors.pureBlack,
+                                backgroundColor: ZaynifyColors.cyan,
+                                foregroundColor: ZaynifyColors.pureBlack,
                               ),
                               icon: const Icon(Icons.check_rounded, size: 17),
                               label: const Text(
@@ -287,7 +287,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                     ),
                   ),
                 const SizedBox(height: 14),
-                const Divider(height: 1, color: TidalColors.border),
+                const Divider(height: 1, color: ZaynifyColors.border),
                 const SizedBox(height: 10),
                 if (playlists.isEmpty)
                   const Padding(
@@ -297,7 +297,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                         'No custom playlists yet. Create your first one above.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: TidalColors.textSecondary,
+                          color: ZaynifyColors.textSecondary,
                           fontSize: 13,
                         ),
                       ),
@@ -341,7 +341,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                             ),
                             child: Row(
                               children: [
-                                TidalArtwork(
+                                ZaynifyArtwork(
                                   imageUrl: pl.coverUrl,
                                   width: 40,
                                   height: 40,
@@ -359,7 +359,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
-                                          color: TidalColors.textPrimary,
+                                          color: ZaynifyColors.textPrimary,
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -369,7 +369,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
-                                          color: TidalColors.textSecondary,
+                                          color: ZaynifyColors.textSecondary,
                                           fontSize: 12,
                                         ),
                                       ),
@@ -381,8 +381,8 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                                       ? Icons.check_circle_rounded
                                       : Icons.add_rounded,
                                   color: alreadyIn
-                                      ? TidalColors.cyan
-                                      : TidalColors.textSecondary,
+                                      ? ZaynifyColors.cyan
+                                      : ZaynifyColors.textSecondary,
                                   size: 20,
                                 ),
                               ],
@@ -412,20 +412,20 @@ enum _TrackMenuAction {
   goToAlbum,
 }
 
-/// Authentic responsive TIDAL track row supporting hover states, active
+/// Authentic responsive Zaynify track row supporting hover states, active
 /// equalizer animation, direct music video launch, adaptive columns, favorite
 /// toggle, and context menu actions across 320px–2560px viewports.
-class TidalTrackRow extends StatefulWidget {
-  final TidalTrack track;
-  final List<TidalTrack> contextQueue;
-  final TidalAppState appState;
-  final TidalPlayerController player;
+class ZaynifyTrackRow extends StatefulWidget {
+  final ZaynifyTrack track;
+  final List<ZaynifyTrack> contextQueue;
+  final ZaynifyAppState appState;
+  final ZaynifyPlayerController player;
   final int? displayIndex;
   final bool showAlbumColumn;
   final bool showCover;
   final String? removableFromPlaylistId;
 
-  const TidalTrackRow({
+  const ZaynifyTrackRow({
     super.key,
     required this.track,
     required this.contextQueue,
@@ -438,10 +438,10 @@ class TidalTrackRow extends StatefulWidget {
   });
 
   @override
-  State<TidalTrackRow> createState() => _TidalTrackRowState();
+  State<ZaynifyTrackRow> createState() => _ZaynifyTrackRowState();
 }
 
-class _TidalTrackRowState extends State<TidalTrackRow> {
+class _ZaynifyTrackRowState extends State<ZaynifyTrackRow> {
   bool _hovered = false;
   bool _artistHovered = false;
   bool _albumHovered = false;
@@ -544,9 +544,9 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                   ),
                   decoration: BoxDecoration(
                     color: _hovered
-                        ? TidalColors.surfaceHover
+                        ? ZaynifyColors.surfaceHover
                         : isActive
-                            ? TidalColors.cyanSurface.withValues(alpha: 0.08)
+                            ? ZaynifyColors.cyanSurface.withValues(alpha: 0.08)
                             : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -566,7 +566,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
 
                       // Optional 42x42 Cover Thumbnail
                       if (widget.showCover) ...[
-                        TidalArtwork(
+                        ZaynifyArtwork(
                           imageUrl: track.coverUrl,
                           width: 42,
                           height: 42,
@@ -592,8 +592,8 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       color: isActive
-                                          ? TidalColors.cyan
-                                          : TidalColors.textPrimary,
+                                          ? ZaynifyColors.cyan
+                                          : ZaynifyColors.textPrimary,
                                       fontSize: 14,
                                       fontWeight: isActive
                                           ? FontWeight.w700
@@ -603,7 +603,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                 ),
                                 if (track.explicit) ...[
                                   const SizedBox(width: 6),
-                                  const TidalExplicitBadge(),
+                                  const ZaynifyExplicitBadge(),
                                 ],
                                 if (showVideoPillInTitle) ...[
                                   const SizedBox(width: 6),
@@ -612,7 +612,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                     child: GestureDetector(
                                       behavior: HitTestBehavior.opaque,
                                       onTap: _launchTrackVideo,
-                                      child: const TidalVideoBadge(
+                                      child: const ZaynifyVideoBadge(
                                         label: 'VIDEO',
                                       ),
                                     ),
@@ -636,13 +636,13 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     color: _artistHovered
-                                        ? TidalColors.textPrimary
-                                        : TidalColors.textSecondary,
+                                        ? ZaynifyColors.textPrimary
+                                        : ZaynifyColors.textSecondary,
                                     fontSize: 12.5,
                                     decoration: _artistHovered
                                         ? TextDecoration.underline
                                         : TextDecoration.none,
-                                    decorationColor: TidalColors.textPrimary,
+                                    decorationColor: ZaynifyColors.textPrimary,
                                   ),
                                 ),
                               ),
@@ -673,13 +673,13 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     color: _albumHovered
-                                        ? TidalColors.textPrimary
-                                        : TidalColors.textSecondary,
+                                        ? ZaynifyColors.textPrimary
+                                        : ZaynifyColors.textSecondary,
                                     fontSize: 13,
                                     decoration: _albumHovered
                                         ? TextDecoration.underline
                                         : TextDecoration.none,
-                                    decorationColor: TidalColors.textPrimary,
+                                    decorationColor: ZaynifyColors.textPrimary,
                                   ),
                                 ),
                               ),
@@ -695,7 +695,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                           width: 88,
                           child: Align(
                             alignment: Alignment.centerRight,
-                            child: TidalQualityBadge(
+                            child: ZaynifyQualityBadge(
                               tier: track.quality,
                               compact: true,
                             ),
@@ -722,10 +722,10 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
                             color: isFav
-                                ? TidalColors.cyan
+                                ? ZaynifyColors.cyan
                                 : (_hovered
-                                    ? TidalColors.textSecondary
-                                    : TidalColors.textTertiary),
+                                    ? ZaynifyColors.textSecondary
+                                    : ZaynifyColors.textTertiary),
                           ),
                         ),
                       ),
@@ -734,12 +734,12 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                       SizedBox(
                         width: isUltraCompact ? 38 : 46,
                         child: Text(
-                          TidalFormatters.duration(track.duration),
+                          ZaynifyFormatters.duration(track.duration),
                           textAlign: TextAlign.right,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: TidalColors.textSecondary,
+                            color: ZaynifyColors.textSecondary,
                             fontSize: 12.5,
                             fontFeatures: [FontFeature.tabularFigures()],
                           ),
@@ -759,8 +759,8 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                             Icons.more_horiz_rounded,
                             size: 19,
                             color: _hovered
-                                ? TidalColors.textPrimary
-                                : TidalColors.textSecondary,
+                                ? ZaynifyColors.textPrimary
+                                : ZaynifyColors.textSecondary,
                           ),
                           onSelected: _handleMenuAction,
                           itemBuilder: (context) => [
@@ -791,7 +791,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                 child: _MenuRow(
                                   icon: Icons.videocam_rounded,
                                   label: 'Watch Music Video',
-                                  accent: TidalColors.cyan,
+                                  accent: ZaynifyColors.cyan,
                                 ),
                               ),
                             const PopupMenuDivider(),
@@ -808,7 +808,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
                                 child: _MenuRow(
                                   icon: Icons.remove_circle_outline_rounded,
                                   label: 'Remove from Playlist',
-                                  accent: TidalColors.danger,
+                                  accent: ZaynifyColors.danger,
                                 ),
                               ),
                             const PopupMenuDivider(),
@@ -848,13 +848,13 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
       return Icon(
         isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
         size: 20,
-        color: isActive ? TidalColors.cyan : TidalColors.textPrimary,
+        color: isActive ? ZaynifyColors.cyan : ZaynifyColors.textPrimary,
       );
     }
     if (isActive) {
-      return TidalEqualizerBars(
+      return ZaynifyEqualizerBars(
         isPlaying: isPlaying,
-        color: TidalColors.cyan,
+        color: ZaynifyColors.cyan,
         size: 15,
       );
     }
@@ -864,7 +864,7 @@ class _TidalTrackRowState extends State<TidalTrackRow> {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
-        color: TidalColors.textTertiary,
+        color: ZaynifyColors.textTertiary,
         fontSize: 13,
         fontWeight: FontWeight.w600,
         fontFeatures: [FontFeature.tabularFigures()],
@@ -886,10 +886,10 @@ class _MenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = accent ?? TidalColors.textPrimary;
+    final fg = accent ?? ZaynifyColors.textPrimary;
     return Row(
       children: [
-        Icon(icon, size: 18, color: accent ?? TidalColors.textSecondary),
+        Icon(icon, size: 18, color: accent ?? ZaynifyColors.textSecondary),
         const SizedBox(width: 10),
         Expanded(
           child: Text(

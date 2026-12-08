@@ -1,0 +1,605 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — TIDAL Music & Video Streaming Application
+// ===============================================================
+//
+// This security rules file enforces the following data structures:
+//
+// 1. Collection: /artists/{artistId}
+//    Access: Publicly readable (signed-in & anonymous/demo browse);
+//            writes restricted strictly to admins (request.auth.token.admin == true).
+//    Fields:
+//      - name: string (required, 1..200 chars)
+//      - id: string (optional, 1..128 chars)
+//      - bio: string (optional, 0..5000 chars)
+//      - imageUrl, coverUrl, bannerUrl, avatarUrl: URL string (optional, <= 2048 chars)
+//      - genre: string (optional, 0..80 chars)
+//      - genres, roles, similarArtistIds: list<string> (optional, bounded size)
+//      - monthlyListeners, followersCount: int (optional, >= 0)
+//      - popularity: int|float (optional, 0..1000)
+//      - verified, featured: bool (optional)
+//      - createdAt: timestamp (optional, immutable once set)
+//      - updatedAt: timestamp (optional)
+//
+// 2. Collection: /albums/{albumId}
+//    Access: Publicly readable; writes restricted strictly to admins.
+//    Fields:
+//      - title: string (required, 1..200 chars)
+//      - artistId: string (required, 1..128 chars)
+//      - id, artistName, releaseDate, genre, quality, audioQuality, type,
+//        albumType, copyright, label, description: string (optional, size-bounded)
+//      - coverUrl, imageUrl, bannerUrl: URL string (optional, <= 2048 chars)
+//      - artistIds, genres, trackIds: list<string> (optional, bounded size)
+//      - releaseYear, trackCount, durationSeconds, durationMs: int (optional, >= 0)
+//      - popularity: int|float (optional, 0..1000)
+//      - explicit, featured: bool (optional)
+//      - createdAt: timestamp (optional, immutable once set)
+//      - updatedAt: timestamp (optional)
+//
+// 3. Collection: /tracks/{trackId}
+//    Access: Publicly readable; writes restricted strictly to admins.
+//    Fields:
+//      - title: string (required, 1..200 chars)
+//      - artistId: string (required, 1..128 chars)
+//      - id, artistName, albumId, albumTitle, quality, audioQuality, key,
+//        lyrics, genre, isrc: string (optional, size-bounded)
+//      - coverUrl, imageUrl, audioUrl, streamUrl, previewUrl: URL string (optional, <= 2048 chars)
+//      - artistIds, genres: list<string> (optional, bounded size)
+//      - durationSeconds, durationMs, trackNumber, discNumber, bpm,
+//        playCount, releaseYear: int (optional, >= 0)
+//      - popularity: int|float (optional, 0..1000)
+//      - explicit, featured: bool (optional)
+//      - createdAt: timestamp (optional, immutable once set)
+//      - updatedAt: timestamp (optional)
+//
+// 4. Collection: /videos/{videoId}
+//    Access: Publicly readable; writes restricted strictly to admins.
+//    Fields:
+//      - title: string (required, 1..200 chars)
+//      - artistId: string (required, 1..128 chars)
+//      - id, artistName, albumId, quality, resolution, category, genre,
+//        releaseDate, description: string (optional, size-bounded)
+//      - thumbnailUrl, coverUrl, imageUrl, videoUrl, streamUrl: URL string (optional, <= 2048 chars)
+//      - artistIds, genres: list<string> (optional, bounded size)
+//      - durationSeconds, durationMs, releaseYear, views, playCount: int (optional, >= 0)
+//      - popularity: int|float (optional, 0..1000)
+//      - explicit, featured: bool (optional)
+//      - createdAt: timestamp (optional, immutable once set)
+//      - updatedAt: timestamp (optional)
+//
+// 5. Collection: /users/{userId}
+//    Access: Strictly owner-only read/write (request.auth.uid == userId).
+//            Contains PII (email) and private playback preferences.
+//    Fields:
+//      - uid: string (optional, immutable, must equal userId)
+//      - displayName: string|null (optional, 0..100 chars)
+//      - email: email string|null (optional, <= 320 chars)
+//      - avatarUrl: URL string|null (optional, <= 2048 chars)
+//      - streamingQuality: enum string (optional, valid TIDAL quality tier)
+//      - wifiQuality: enum string (optional, valid TIDAL quality tier)
+//      - normalizeVolume: bool (optional)
+//      - autoplay: bool (optional)
+//      - likedArtistIds: list<string> (optional, max 500 items)
+//      - createdAt: timestamp (optional, immutable once set)
+//      - updatedAt: timestamp (required)
+//
+// 6. Subcollection: /users/{userId}/favorites/{itemId}
+//    Access: Strictly owner-only read/create/delete (no updates).
+//    Fields:
+//      - itemId: string (required, 1..128 chars)
+//      - itemType: string (required, in ['track', 'album', 'artist', 'video', 'playlist'])
+//      - addedAt: timestamp (required)
+//      - title, subtitle: string (optional, 0..200 chars)
+//      - imageUrl, coverUrl: URL string (optional, <= 2048 chars)
+//
+// 7. Subcollection: /users/{userId}/history/{entryId}
+//    Access: Strictly owner-only read/create/delete (no updates).
+//    Fields:
+//      - itemId: string (required, 1..128 chars)
+//      - itemType: string (required, in ['track', 'album', 'artist', 'video', 'playlist'])
+//      - playedAt: timestamp (required)
+//      - durationMs: int (required, 0..86400000)
+//      - title, subtitle: string (optional, 0..200 chars)
+//      - imageUrl, coverUrl: URL string (optional, <= 2048 chars)
+//
+// 8. Collection: /playlists/{playlistId}
+//    Access: Read if isPublic == true OR ownerId == request.auth.uid;
+//            Create/Update/Delete restricted to authenticated owner (ownerId immutable).
+//    Fields:
+//      - ownerId: string (required, immutable, == request.auth.uid)
+//      - title: string (required, 1..120 chars)
+//      - description: string (optional, 0..500 chars)
+//      - trackIds: list<string> (required, max 500 items)
+//      - isPublic: bool (required)
+//      - createdAt: timestamp (required, immutable)
+//      - updatedAt: timestamp (required)
+//      - id, ownerName, creatorName, category: string (optional, size-bounded)
+//      - coverUrl, imageUrl: URL string (optional, <= 2048 chars)
+//      - isEditorial: bool (optional, true allowed only for admins)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user matches the target userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user holds the trusted admin custom claim
+    function isAdmin() {
+      return isAuthenticated() &&
+        'admin' in request.auth.token &&
+        request.auth.token.admin == true;
+    }
+
+    // Validate that all required fields exist on the document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Enforce strict schema (reject unknown/extraneous fields)
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate a required string within character length bounds
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    // Validate an optional non-nullable string field
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate an optional nullable string field
+    function isValidNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate HTTP/HTTPS URL format and length (<= 2048 chars)
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() >= 8 &&
+        url.size() <= 2048 &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Validate optional URL field (allows empty string or null when unset)
+    function isValidOptionalUrl(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        data[field] == "" ||
+        isValidUrl(data[field]);
+    }
+
+    // Validate email format and RFC max length (<= 320 chars)
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 320 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate optional email field (allows empty string or null for anonymous users)
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        data[field] == "" ||
+        isValidEmail(data[field]);
+    }
+
+    // Validate a bounded list of string IDs/tags
+    function isValidStringList(items, maxSize, maxItemLen) {
+      return items is list &&
+        items.size() <= maxSize &&
+        (items.size() == 0 || (
+          isValidString(items[0], 1, maxItemLen) &&
+          isValidString(items[items.size() - 1], 1, maxItemLen)
+        ));
+    }
+
+    // Validate optional non-negative integer field within upper bound
+    function isValidOptionalInt(data, field, maxVal) {
+      return !(field in data) ||
+        (data[field] is int && data[field] >= 0 && data[field] <= maxVal);
+    }
+
+    // Validate optional numeric score/popularity field
+    function isValidOptionalScore(data, field, maxVal) {
+      return !(field in data) ||
+        ((data[field] is int || data[field] is float) &&
+         data[field] >= 0 &&
+         data[field] <= maxVal);
+    }
+
+    // Validate optional boolean field
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    // Validate optional timestamp field
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // Ensure createdAt cannot be altered once set on a document
+    function createdAtUnchanged() {
+      return !('createdAt' in resource.data) ||
+        ('createdAt' in request.resource.data &&
+         request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // Allowed TIDAL streaming/Wi-Fi quality values
+    function isValidAudioQuality(quality) {
+      return quality is string &&
+        quality in [
+          'low', 'normal', 'high', 'lossless', 'hires', 'hiRes',
+          'hires_lossless', 'hiResLossless', 'max', 'master',
+          'dolbyAtmos', 'dolby_atmos',
+          'LOW', 'NORMAL', 'HIGH', 'LOSSLESS', 'HIRES',
+          'HIRES_LOSSLESS', 'MAX', 'MASTER', 'DOLBY_ATMOS',
+          'Low', 'Normal', 'High', 'Lossless', 'HiRes', 'Hi-Res', 'Max', 'Master'
+        ];
+    }
+
+    // Allowed media item types for favorites and playback history
+    function isValidItemType(itemType) {
+      return itemType is string &&
+        itemType in ['track', 'album', 'artist', 'video', 'playlist'];
+    }
+
+    // ===============================================================
+    // Domain Validators (Invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidArtist(data) {
+      return hasRequiredFields(data, ['name']) &&
+        hasOnlyAllowedFields(data, [
+          'id', 'name', 'bio', 'imageUrl', 'coverUrl', 'bannerUrl', 'avatarUrl',
+          'genre', 'genres', 'monthlyListeners', 'followersCount', 'verified',
+          'featured', 'popularity', 'roles', 'similarArtistIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.name, 1, 200) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidOptionalString(data, 'bio', 0, 5000) &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalUrl(data, 'coverUrl') &&
+        isValidOptionalUrl(data, 'bannerUrl') &&
+        isValidOptionalUrl(data, 'avatarUrl') &&
+        isValidOptionalString(data, 'genre', 0, 80) &&
+        (!('genres' in data) || isValidStringList(data.genres, 30, 80)) &&
+        (!('roles' in data) || isValidStringList(data.roles, 20, 80)) &&
+        (!('similarArtistIds' in data) || isValidStringList(data.similarArtistIds, 50, 128)) &&
+        isValidOptionalInt(data, 'monthlyListeners', 2000000000) &&
+        isValidOptionalInt(data, 'followersCount', 2000000000) &&
+        isValidOptionalScore(data, 'popularity', 1000) &&
+        isValidOptionalBool(data, 'verified') &&
+        isValidOptionalBool(data, 'featured') &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidAlbum(data) {
+      return hasRequiredFields(data, ['title', 'artistId']) &&
+        hasOnlyAllowedFields(data, [
+          'id', 'title', 'artistId', 'artistName', 'artistIds',
+          'coverUrl', 'imageUrl', 'bannerUrl', 'releaseDate', 'releaseYear',
+          'genre', 'genres', 'quality', 'audioQuality', 'trackCount', 'trackIds',
+          'durationSeconds', 'durationMs', 'explicit', 'type', 'albumType',
+          'featured', 'popularity', 'copyright', 'label', 'description',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.title, 1, 200) &&
+        isValidString(data.artistId, 1, 128) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidOptionalString(data, 'artistName', 0, 200) &&
+        (!('artistIds' in data) || isValidStringList(data.artistIds, 30, 128)) &&
+        isValidOptionalUrl(data, 'coverUrl') &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalUrl(data, 'bannerUrl') &&
+        isValidOptionalString(data, 'releaseDate', 0, 40) &&
+        isValidOptionalInt(data, 'releaseYear', 3000) &&
+        isValidOptionalString(data, 'genre', 0, 80) &&
+        (!('genres' in data) || isValidStringList(data.genres, 30, 80)) &&
+        isValidOptionalString(data, 'quality', 0, 40) &&
+        isValidOptionalString(data, 'audioQuality', 0, 40) &&
+        isValidOptionalInt(data, 'trackCount', 1000) &&
+        (!('trackIds' in data) || isValidStringList(data.trackIds, 500, 128)) &&
+        isValidOptionalInt(data, 'durationSeconds', 864000) &&
+        isValidOptionalInt(data, 'durationMs', 864000000) &&
+        isValidOptionalBool(data, 'explicit') &&
+        isValidOptionalString(data, 'type', 0, 32) &&
+        isValidOptionalString(data, 'albumType', 0, 32) &&
+        isValidOptionalBool(data, 'featured') &&
+        isValidOptionalScore(data, 'popularity', 1000) &&
+        isValidOptionalString(data, 'copyright', 0, 300) &&
+        isValidOptionalString(data, 'label', 0, 200) &&
+        isValidOptionalString(data, 'description', 0, 5000) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidTrack(data) {
+      return hasRequiredFields(data, ['title', 'artistId']) &&
+        hasOnlyAllowedFields(data, [
+          'id', 'title', 'artistId', 'artistName', 'artistIds',
+          'albumId', 'albumTitle', 'coverUrl', 'imageUrl',
+          'audioUrl', 'streamUrl', 'previewUrl',
+          'durationSeconds', 'durationMs', 'trackNumber', 'discNumber',
+          'quality', 'audioQuality', 'bpm', 'key', 'explicit', 'lyrics',
+          'genre', 'genres', 'featured', 'popularity', 'playCount', 'isrc',
+          'releaseYear', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.title, 1, 200) &&
+        isValidString(data.artistId, 1, 128) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidOptionalString(data, 'artistName', 0, 200) &&
+        (!('artistIds' in data) || isValidStringList(data.artistIds, 30, 128)) &&
+        isValidOptionalString(data, 'albumId', 0, 128) &&
+        isValidOptionalString(data, 'albumTitle', 0, 200) &&
+        isValidOptionalUrl(data, 'coverUrl') &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalUrl(data, 'audioUrl') &&
+        isValidOptionalUrl(data, 'streamUrl') &&
+        isValidOptionalUrl(data, 'previewUrl') &&
+        isValidOptionalInt(data, 'durationSeconds', 86400) &&
+        isValidOptionalInt(data, 'durationMs', 86400000) &&
+        isValidOptionalInt(data, 'trackNumber', 1000) &&
+        isValidOptionalInt(data, 'discNumber', 100) &&
+        isValidOptionalString(data, 'quality', 0, 40) &&
+        isValidOptionalString(data, 'audioQuality', 0, 40) &&
+        isValidOptionalInt(data, 'bpm', 500) &&
+        isValidOptionalString(data, 'key', 0, 20) &&
+        isValidOptionalBool(data, 'explicit') &&
+        isValidOptionalString(data, 'lyrics', 0, 20000) &&
+        isValidOptionalString(data, 'genre', 0, 80) &&
+        (!('genres' in data) || isValidStringList(data.genres, 30, 80)) &&
+        isValidOptionalBool(data, 'featured') &&
+        isValidOptionalScore(data, 'popularity', 1000) &&
+        isValidOptionalInt(data, 'playCount', 100000000000) &&
+        isValidOptionalString(data, 'isrc', 0, 32) &&
+        isValidOptionalInt(data, 'releaseYear', 3000) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidVideo(data) {
+      return hasRequiredFields(data, ['title', 'artistId']) &&
+        hasOnlyAllowedFields(data, [
+          'id', 'title', 'artistId', 'artistName', 'artistIds', 'albumId',
+          'thumbnailUrl', 'coverUrl', 'imageUrl', 'videoUrl', 'streamUrl',
+          'durationSeconds', 'durationMs', 'quality', 'resolution',
+          'explicit', 'category', 'genre', 'genres', 'releaseDate', 'releaseYear',
+          'featured', 'views', 'playCount', 'popularity', 'description',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.title, 1, 200) &&
+        isValidString(data.artistId, 1, 128) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidOptionalString(data, 'artistName', 0, 200) &&
+        (!('artistIds' in data) || isValidStringList(data.artistIds, 30, 128)) &&
+        isValidOptionalString(data, 'albumId', 0, 128) &&
+        isValidOptionalUrl(data, 'thumbnailUrl') &&
+        isValidOptionalUrl(data, 'coverUrl') &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalUrl(data, 'videoUrl') &&
+        isValidOptionalUrl(data, 'streamUrl') &&
+        isValidOptionalInt(data, 'durationSeconds', 86400) &&
+        isValidOptionalInt(data, 'durationMs', 86400000) &&
+        isValidOptionalString(data, 'quality', 0, 40) &&
+        isValidOptionalString(data, 'resolution', 0, 40) &&
+        isValidOptionalBool(data, 'explicit') &&
+        isValidOptionalString(data, 'category', 0, 80) &&
+        isValidOptionalString(data, 'genre', 0, 80) &&
+        (!('genres' in data) || isValidStringList(data.genres, 30, 80)) &&
+        isValidOptionalString(data, 'releaseDate', 0, 40) &&
+        isValidOptionalInt(data, 'releaseYear', 3000) &&
+        isValidOptionalBool(data, 'featured') &&
+        isValidOptionalInt(data, 'views', 100000000000) &&
+        isValidOptionalInt(data, 'playCount', 100000000000) &&
+        isValidOptionalScore(data, 'popularity', 1000) &&
+        isValidOptionalString(data, 'description', 0, 5000) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return hasRequiredFields(data, ['updatedAt']) &&
+        hasOnlyAllowedFields(data, [
+          'uid',
+          'displayName',
+          'email',
+          'avatarUrl',
+          'streamingQuality',
+          'wifiQuality',
+          'normalizeVolume',
+          'autoplay',
+          'likedArtistIds',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        (!('uid' in data) || (data.uid is string && data.uid == userId)) &&
+        isValidNullableString(data, 'displayName', 0, 100) &&
+        isValidOptionalEmail(data, 'email') &&
+        isValidOptionalUrl(data, 'avatarUrl') &&
+        (!('streamingQuality' in data) || isValidAudioQuality(data.streamingQuality)) &&
+        (!('wifiQuality' in data) || isValidAudioQuality(data.wifiQuality)) &&
+        isValidOptionalBool(data, 'normalizeVolume') &&
+        isValidOptionalBool(data, 'autoplay') &&
+        (!('likedArtistIds' in data) || isValidStringList(data.likedArtistIds, 500, 128)) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFavorite(data) {
+      return hasRequiredFields(data, ['itemId', 'itemType', 'addedAt']) &&
+        hasOnlyAllowedFields(data, [
+          'itemId', 'itemType', 'addedAt',
+          'title', 'subtitle', 'imageUrl', 'coverUrl'
+        ]) &&
+        isValidString(data.itemId, 1, 128) &&
+        isValidItemType(data.itemType) &&
+        data.addedAt is timestamp &&
+        isValidOptionalString(data, 'title', 0, 200) &&
+        isValidOptionalString(data, 'subtitle', 0, 200) &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalUrl(data, 'coverUrl');
+    }
+
+    function isValidHistoryEntry(data) {
+      return hasRequiredFields(data, ['itemId', 'itemType', 'playedAt', 'durationMs']) &&
+        hasOnlyAllowedFields(data, [
+          'itemId', 'itemType', 'playedAt', 'durationMs',
+          'title', 'subtitle', 'imageUrl', 'coverUrl'
+        ]) &&
+        isValidString(data.itemId, 1, 128) &&
+        isValidItemType(data.itemType) &&
+        data.playedAt is timestamp &&
+        data.durationMs is int &&
+        data.durationMs >= 0 &&
+        data.durationMs <= 86400000 &&
+        isValidOptionalString(data, 'title', 0, 200) &&
+        isValidOptionalString(data, 'subtitle', 0, 200) &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalUrl(data, 'coverUrl');
+    }
+
+    function isValidPlaylist(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'title', 'trackIds', 'isPublic', 'createdAt', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'id', 'ownerId', 'ownerName', 'creatorName',
+          'title', 'description', 'coverUrl', 'imageUrl',
+          'trackIds', 'isPublic', 'isEditorial', 'category',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.ownerId, 1, 128) &&
+        isValidString(data.title, 1, 120) &&
+        isValidOptionalString(data, 'description', 0, 500) &&
+        isValidStringList(data.trackIds, 500, 128) &&
+        data.isPublic is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidOptionalString(data, 'ownerName', 0, 100) &&
+        isValidOptionalString(data, 'creatorName', 0, 100) &&
+        isValidOptionalUrl(data, 'coverUrl') &&
+        isValidOptionalUrl(data, 'imageUrl') &&
+        isValidOptionalString(data, 'category', 0, 60) &&
+        (!('isEditorial' in data) ||
+          (data.isEditorial is bool && (data.isEditorial == false || isAdmin())));
+    }
+
+    // ===============================================================
+    // 1. Public Media Catalog Collections (Admin-Only Writes)
+    // ===============================================================
+
+    match /artists/{artistId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidArtist(request.resource.data);
+      allow update: if isAdmin() && isValidArtist(request.resource.data) && createdAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /albums/{albumId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidAlbum(request.resource.data);
+      allow update: if isAdmin() && isValidAlbum(request.resource.data) && createdAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /tracks/{trackId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidTrack(request.resource.data);
+      allow update: if isAdmin() && isValidTrack(request.resource.data) && createdAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /videos/{videoId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidVideo(request.resource.data);
+      allow update: if isAdmin() && isValidVideo(request.resource.data) && createdAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // 2. Private User Profile & Library Subcollections
+    // ===============================================================
+
+    match /users/{userId} {
+      // Strictly owner-only access to protect PII (email) and private preferences
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        isValidUserProfile(request.resource.data, userId) &&
+        (!('uid' in resource.data) || request.resource.data.uid == resource.data.uid) &&
+        createdAtUnchanged();
+      allow delete: if isOwner(userId);
+
+      // Favorites subcollection: owner-only read, create, and delete
+      match /favorites/{itemId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidFavorite(request.resource.data);
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+
+      // Playback history subcollection: owner-only read, create, and delete
+      match /history/{entryId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidHistoryEntry(request.resource.data);
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // ===============================================================
+    // 3. User & Editorial Playlists
+    // ===============================================================
+
+    match /playlists/{playlistId} {
+      allow read: if resource.data.isPublic == true ||
+        (isAuthenticated() && resource.data.ownerId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.ownerId == request.auth.uid &&
+        isValidPlaylist(request.resource.data);
+
+      allow update: if isAuthenticated() &&
+        resource.data.ownerId == request.auth.uid &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        isValidPlaylist(request.resource.data);
+
+      allow delete: if isAuthenticated() &&
+        resource.data.ownerId == request.auth.uid;
+    }
+
+    // ===============================================================
+    // 4. Default Deny All Unmatched Paths
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

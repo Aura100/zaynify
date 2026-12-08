@@ -211,17 +211,6 @@ class _ZaynifyAppShellState extends State<ZaynifyAppShell> {
 
           return Scaffold(
             backgroundColor: ZaynifyColors.pureBlack,
-            endDrawer: !dockPanel
-                ? Drawer(
-                    width: width < 420 ? width : 380,
-                    backgroundColor: ZaynifyColors.surface,
-                    child: ZaynifySidePanel(
-                      appState: app,
-                      player: player,
-                      onClose: () => Navigator.of(context).maybePop(),
-                    ),
-                  )
-                : null,
             body: Stack(
               children: [
                 Column(
@@ -257,6 +246,28 @@ class _ZaynifyAppShellState extends State<ZaynifyAppShell> {
                       ),
                   ],
                 ),
+                if (!dockPanel && app.isSidePanelOpen) ...[
+                  Positioned.fill(
+                    child: GestureDetector(
+                      onTap: app.closeSidePanel,
+                      child: Container(color: Colors.black54),
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    bottom: compact ? 80 : 88,
+                    width: width < 420 ? width : 360,
+                    child: SafeArea(
+                      bottom: false,
+                      child: ZaynifySidePanel(
+                        appState: app,
+                        player: player,
+                        onClose: app.closeSidePanel,
+                      ),
+                    ),
+                  ),
+                ],
                 Positioned(
                   right: 16,
                   bottom: compact ? 150 : 104,

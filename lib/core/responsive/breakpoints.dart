@@ -8,7 +8,7 @@ enum ZaynifyScreenSize { compact, medium, expanded }
 abstract final class ZaynifyBreakpoints {
   static const double compactMaxWidth = 640;
   static const double mediumMaxWidth = 1040;
-  static const double widePanelMinWidth = 1320;
+  static const double widePanelMinWidth = 1100;
 
   static ZaynifyScreenSize ofWidth(double width) {
     if (width < compactMaxWidth) return ZaynifyScreenSize.compact;
